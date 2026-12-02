@@ -11,13 +11,19 @@ import {buildWebRelease} from '../scripts/build-web-v76.mjs';
 const web = await buildWebRelease();
 const prefix = '/dev/v5.0.0-dev.2/';
 const assets = new URL('../dist/dev/v5.0.0-dev.2/', import.meta.url);
-const mime = {'.html':'text/html', '.js':'text/javascript', '.json':'application/json',
+let previousRelease=true;
+const mime = {'.html':'text/html', '.js':'text/javascript', '.css':'text/css', '.json':'application/json',
   '.webmanifest':'application/manifest+json', '.png':'image/png', '.webp':'image/webp'};
 const http = createServer(async (req, res) => {
   const route = new URL(req.url, 'http://localhost').pathname;
   if (!route.startsWith(prefix)) { res.writeHead(404).end(); return; }
   const file = route.slice(prefix.length) || 'index.html';
   try {
+    if(previousRelease){
+      const data=await readFile(new URL(file,assets));
+      res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream','Cache-Control':'no-store'}).end(data);
+      return;
+    }
     const data = web.files.get(file) ?? (file.startsWith('art/') || file.startsWith('icons/') ? await readFile(new URL(file, assets)) : null);
     if (data === null) { res.writeHead(404).end(); return; }
     res.writeHead(200, {'Content-Type':mime[path.extname(file)], 'Content-Security-Policy':web.policy, 'Cache-Control':'no-cache'}).end(data);
@@ -86,6 +92,23 @@ try {
     addEventListener('securitypolicyviolation', e=>__issues.push(e.violatedDirective+' '+e.blockedURI));
   `});
   await command('Page.navigate', {url:origin + prefix});
+  await until('document.readyState==="complete"');
+  await evaluate('navigator.serviceWorker.register("./sw.js",{scope:"./"}).then(()=>true)');
+  await until('!!navigator.serviceWorker.controller');
+  const oldCache = await evaluate('caches.keys().then(names=>names.find(name=>name.startsWith("salarymate-v5-full-")))');
+  assert.ok(oldCache && oldCache !== 'salarymate-v5-full-'+web.build);
+  await evaluate('localStorage.setItem("salarymate_upgrade_probe","saved")');
+  previousRelease=false;
+  await evaluate('navigator.serviceWorker.getRegistration().then(async reg=>{await reg.update();return true})');
+  await until(`caches.keys().then(keys=>keys.includes('salarymate-v5-full-${web.build}')&&!keys.includes('${oldCache}'))`);
+  await command('Page.navigate',{url:origin+prefix});
+  assert.equal(await evaluate('localStorage.getItem("salarymate_upgrade_probe")'),'saved');
+  // Old versions may initialize an empty default book and choose v5 automatically.
+  // Use a fresh synthetic profile state for the initial-picker scenario only.
+  await until('window.SalaryMateShell?.version==="7.6.0"');
+  await evaluate('localStorage.clear()');
+  await command('Page.navigate',{url:origin+prefix});
+  console.log('PASS upgrade from the previous production worker, cache migration and retained storage');
   await until('document.querySelectorAll("[data-sx-pick]").length === 3');
   await evaluate('document.querySelector("[data-sx-pick=v7]").click()');
   await until('window.SalaryMateShell?.current==="v7" && document.querySelector("#mainViewport")?.children.length');

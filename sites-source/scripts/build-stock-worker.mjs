@@ -39,13 +39,16 @@ const intraday=(await readFile(path.join(root,'server/intraday-nav.mjs'),'utf8')
 const portable=(await readFile(path.join(root,'server/portable-market.mjs'),'utf8')).replace('export function createPortableMarket','function createPortableMarket');
 const android=(await readFile(path.join(root,'server/android-download.mjs'),'utf8')).replace(/^export /gm,'');
 const reference=(await readFile(path.join(root,'server/reference-api.mjs'),'utf8')).replace(/^export /gm,'');
+const fxSnapshot=(await readFile(path.join(root,'server/fx-snapshot.mjs'),'utf8')).replace(/^export /gm,'');
+const fxData=JSON.parse(await readFile(path.join(root,'server/fx-observations.json'),'utf8'));
 const runtime=`
 function decodeStaticBody(encoded){
  const binary=atob(encoded),bytes=new Uint8Array(binary.length);
  for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
  return bytes;
 }
-const handleReference=createReferenceApi();
+${fxSnapshot}
+const handleReference=createReferenceApi({snapshot:createFxSnapshot(${JSON.stringify(fxData)})});
 const handleMarket=createStockMarket();
 const handlePortable=createPortableMarket(handleMarket);
 const DEV_SECURITY_HEADERS=${JSON.stringify({'content-security-policy':web.policy,'permissions-policy':'camera=(), microphone=(), geolocation=()'})};

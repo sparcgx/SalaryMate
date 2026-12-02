@@ -1,5 +1,5 @@
 // Public FX only. No payroll, balances, transaction amounts or account identifiers.
-export function createReferenceApi({fetcher=fetch,now=()=>Date.now()}={}){
+export function createReferenceApi({fetcher=fetch,now=()=>Date.now(),snapshot=null}={}){
  const cache=new Map(),pending=new Map(),limits=new Map();
  const currencies=new Set(['TWD','USD','EUR','JPY','GBP','CNY','HKD','AUD','CAD','CHF','SGD','KRW']);
  const validDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;
@@ -18,6 +18,8 @@ export function createReferenceApi({fetcher=fetch,now=()=>Date.now()}={}){
   const key=[date,base,quote].join(':'),hit=cache.get(key);
   if(hit&&now()-hit.time<86400000)return reply(hit.value);
   if(base===quote)return reply({date,requestedDate:date,base,quote,rate:1,source:'identity'});
+  const archived=snapshot?.(date,base,quote);
+  if(archived)return reply(archived);
   let task=pending.get(key);
   if(!task){
    if(pending.size>=8)return reply({error:'Busy; retry later'},503);
