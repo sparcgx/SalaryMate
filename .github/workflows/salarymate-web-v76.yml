@@ -8,6 +8,7 @@ on:
       - 'sites-source/scripts/build-web-v76.mjs'
       - 'sites-source/scripts/build-stock-worker.mjs'
       - 'sites-source/server/security-policy.mjs'
+      - 'sites-source/server/reference-api.mjs'
       - 'sites-source/tests/web-v76*'
   workflow_dispatch:
 permissions:
@@ -25,7 +26,7 @@ jobs:
         with:
           node-version: '24'
       - name: Verify salary, investments, shared data and market API
-        run: node --test tests/web-v76.test.mjs tests/v5-r42-company-pay.test.mjs tests/v5-r46-market-sync.test.mjs tests/v5-r65-pages.test.mjs
+        run: node --test tests/web-v76.test.mjs tests/web-v76-fx.test.mjs tests/v5-r42-company-pay.test.mjs tests/v5-r46-market-sync.test.mjs tests/v5-r65-pages.test.mjs
       - name: Build portable release and Pages assets
         run: |
           python releases/web/v7.6.0/build.py "$RUNNER_TEMP/SalaryMate_v7.6.html"

@@ -22,12 +22,26 @@ export function createReferenceApi({fetcher=fetch,now=()=>Date.now()}={}){
   if(!task){
    if(pending.size>=8)return reply({error:'Busy; retry later'},503);
    task=(async()=>{
-    const response=await fetcher(`https://api.frankfurter.dev/v2/rate/${base.toLowerCase()}/${quote.toLowerCase()}?date=${date}`,{signal:AbortSignal.timeout(12000),headers:{accept:'application/json'},redirect:'error'});
-    if(!response.ok)throw Error('Source unavailable');
-    const text=await response.text();if(text.length>4096)throw Error('Oversized result');
-    const data=JSON.parse(text);
-    if(data.base!==base||data.quote!==quote||!validDate(data.date)||data.date>date||Date.parse(date)-Date.parse(data.date)>7*86400000||typeof data.rate!=='number'||!Number.isFinite(data.rate)||data.rate<=0)throw Error('Invalid rate');
-    const value={date:data.date,requestedDate:date,base,quote,rate:data.rate,source:'Frankfurter',retrievedAt:new Date(now()).toISOString()};
+    const options=()=>({signal:AbortSignal.timeout(9000),headers:{accept:'application/json'},redirect:'error'});
+    const positive=rate=>typeof rate==='number'&&Number.isFinite(rate)&&rate>0;
+    let observation;
+    try{
+     const response=await fetcher(`https://api.frankfurter.dev/v2/rate/${base.toLowerCase()}/${quote.toLowerCase()}?date=${date}`,options());
+     if(!response.ok)throw Error('Source unavailable');
+     const text=await response.text();if(text.length>4096)throw Error('Oversized result');
+     const data=JSON.parse(text);
+     if(data.base!==base||data.quote!==quote||!validDate(data.date)||data.date>date||Date.parse(date)-Date.parse(data.date)>7*86400000||!positive(data.rate))throw Error('Invalid rate');
+     observation={date:data.date,rate:data.rate,source:'Frankfurter'};
+    }catch{
+     // Dated archive. Never substitute today's quote for a historical observation.
+     const response=await fetcher(`https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@${date}/v1/currencies/${base.toLowerCase()}.json`,options());
+     if(!response.ok)throw Error('Historical archive unavailable');
+     const text=await response.text();if(text.length>65536)throw Error('Oversized archive');
+     const data=JSON.parse(text),rate=data[base.toLowerCase()]?.[quote.toLowerCase()];
+     if(data.date!==date||!positive(rate))throw Error('Invalid dated archive');
+     observation={date,rate,source:'Currency API (dated archive)'};
+    }
+    const value={...observation,requestedDate:date,base,quote,retrievedAt:new Date(now()).toISOString()};
     cache.set(key,{time:now(),value});while(cache.size>100)cache.delete(cache.keys().next().value);return value;
    })();pending.set(key,task);task.finally(()=>pending.delete(key)).catch(()=>{});
   }
