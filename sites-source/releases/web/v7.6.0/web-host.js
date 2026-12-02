@@ -68,6 +68,17 @@
     view(code, source) { document.write(window.SalaryMateWebView.prepareView(code, source)); },
     standalone
   });
+  window.addEventListener('load', () => {
+    const panel = document.createElement('details');
+    panel.id = 'salarymate-release-notes';
+    panel.style.cssText = 'margin:1.5rem auto;padding:1rem;max-width:min(92vw,48rem);border:1px solid currentColor;border-radius:.75rem;text-align:start;box-sizing:border-box;font-size:1rem;line-height:1.6';
+    panel.innerHTML = '<summary style="cursor:pointer;font-weight:700">版本更新說明 · v7.6.0</summary>' +
+      '<ul><li>可在 7.0 薪資單與資產帳本、6.0 柔和卡片工作台及 5.0 既有介面間切換。三套介面共用同一份 Schema 15 帳本。</li>' +
+      '<li>修正部分舊帳本在開啟 6.0 或 7.0 時可能被清除的問題。</li>' +
+      '<li>保留台股、美股行情及歷史匯率查詢。歷史匯率會顯示實際觀測日期與資料來源。</li>' +
+      '<li>網站離線快取準備完成後，可離線切換介面。也可從快速選單下載完整單一網頁，或匯出 JSON 備份。</li></ul>';
+    document.body.append(panel);
+  }, { once: true });
   window.addEventListener('click', event => {
     const button = event.target.closest?.('[data-action="download-self-html"]');
     if (!button) return;
