@@ -1,0 +1,36 @@
+name: SalaryMate web verification
+on:
+  push:
+    branches: [dev/v5.0.0-dev.2]
+    paths:
+      - '.github/workflows/salarymate-web-v76.yml'
+      - 'sites-source/releases/web/v7.6.0/**'
+      - 'sites-source/scripts/build-web-v76.mjs'
+      - 'sites-source/scripts/build-stock-worker.mjs'
+      - 'sites-source/server/security-policy.mjs'
+      - 'sites-source/tests/web-v76*'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: sites-source
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify salary, investments, shared data and market API
+        run: node --test tests/web-v76.test.mjs tests/v5-r42-company-pay.test.mjs tests/v5-r46-market-sync.test.mjs tests/v5-r65-pages.test.mjs
+      - name: Build portable release and Pages assets
+        run: |
+          python releases/web/v7.6.0/build.py "$RUNNER_TEMP/SalaryMate_v7.6.html"
+          node scripts/build-web-v76.mjs "$RUNNER_TEMP/pages"
+      - name: Build production Worker
+        run: node scripts/build-stock-worker.mjs --use-built-assets
+      - name: Check actual Chromium rendering, downloads and offline use
+        run: node tests/web-v76-browser.mjs

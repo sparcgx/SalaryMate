@@ -1,0 +1,85 @@
+(function () {
+  'use strict';
+  const directory = new URL('./', document.currentScript.src);
+  const app = new URL('../', directory);
+  const release = ['v7', 'v6', 'v5'];
+  let downloadPending = false;
+
+  async function resource(url, type) {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error('無法讀取 ' + new URL(url).pathname.split('/').pop());
+    return response[type]();
+  }
+
+  async function sha256(bytes) {
+    const hash = await crypto.subtle.digest('SHA-256', bytes);
+    return Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  function asBase64(bytes) {
+    const chunks = [];
+    for (let i = 0; i < bytes.length; i += 0x6000) {
+      chunks.push(btoa(String.fromCharCode(...bytes.subarray(i, i + 0x6000))));
+    }
+    return chunks.join('');
+  }
+
+  async function standalone() {
+    const recipe = await resource(new URL('recipe.json', directory), 'json');
+    let html = recipe.template;
+    for (const code of release) {
+      const source = await resource(new URL(code + '.js', directory), 'text');
+      const prefix = 'SalaryMateWeb.view("' + code + '",';
+      if (!source.startsWith(prefix) || !source.endsWith(');\n')) throw new Error('介面來源格式有誤');
+      let encoded = source.slice(prefix.length, -3);
+      if (code === 'v5') {
+        for (const asset of recipe.assets) {
+          const bytes = await resource(new URL('art/' + asset.file, app), 'arrayBuffer');
+          if (await sha256(bytes) !== asset.sha256) throw new Error('素材校驗失敗 ' + asset.file);
+          encoded = encoded.replace('@@SMX_ART:' + asset.file + '@@', () => 'data:' + asset.mime + ';base64,' + asBase64(new Uint8Array(bytes)));
+        }
+      }
+      html = html.replace('@@SMX_UI_' + code + '@@', () => encoded);
+    }
+    const shell = await resource(new URL('shell.js', directory), 'text');
+    html = html.replace('@@SMX_SHELL@@', () => shell);
+    const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    if (await sha256(await blob.arrayBuffer()) !== recipe.release_sha256) throw new Error('HTML 校驗失敗');
+    return blob;
+  }
+
+  async function download() {
+    if (downloadPending) return;
+    downloadPending = true;
+    try {
+      const file = await standalone();
+      const url = URL.createObjectURL(file);
+      const link = Object.assign(document.createElement('a'), { href: url, download: window.SalaryMateShell.downloadName });
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+    } catch (error) {
+      window.alert('完整網頁下載失敗。請連線後再試一次。\n' + error.message);
+    } finally { downloadPending = false; }
+  }
+
+  window.SalaryMateWeb = Object.freeze({
+    view(code, source) { document.write(window.SalaryMateWebView.prepareView(code, source)); },
+    standalone
+  });
+  window.addEventListener('click', event => {
+    const button = event.target.closest?.('[data-action="download-self-html"]');
+    if (!button) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    download();
+  }, true);
+  if ('serviceWorker' in navigator && window.isSecureContext) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register(new URL('sw.js', app), { scope: app.href, updateViaCache: 'none' }).catch(error => {
+        console.warn('SalaryMate 離線快取暫時無法使用', error.message);
+      });
+    }, { once: true });
+  }
+})();

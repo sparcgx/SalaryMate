@@ -1,22 +1,27 @@
 import {readFile,readdir,mkdir,writeFile} from 'node:fs/promises';
 import path from 'node:path';
-import {createHash} from 'node:crypto';
-import {salaryMateCsp} from '../server/security-policy.mjs';
+import {buildWebRelease} from './build-web-v76.mjs';
 import './build-locales.mjs';
 import './build-public-reference.mjs';
 import './build-market-hours.mjs';
-import {buildStartupBundle} from './lib/startup-bundle.mjs';
 const root=path.resolve(import.meta.dirname,'..'),dist=path.join(root,'dist'),files={};
 const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg','.jpeg':'image/jpeg','.ico':'image/x-icon'};
 async function scan(dir,prefix='') {for(const entry of await readdir(dir,{withFileTypes:true})){if(entry.name==='server'||entry.name.startsWith('.'))continue;const rel=prefix+'/'+entry.name,full=path.join(dir,entry.name);if(entry.isDirectory())await scan(full,rel);else{const bytes=await readFile(full);files[rel]={body:bytes.toString('base64'),type:types[path.extname(entry.name)]||'application/octet-stream'};}}}
-await buildStartupBundle(path.join(dist,'dev/v5.0.0-dev.2'));
+if (process.argv.includes('--use-built-assets')) {
+ // A web-only promotion can package the existing, tracked v5 desktop baseline.
+ await readFile(path.join(dist,'dev/v5.0.0-dev.2/startup.js'));
+} else {
+ const {buildStartupBundle}=await import('./lib/startup-bundle.mjs');
+ await buildStartupBundle(path.join(dist,'dev/v5.0.0-dev.2'));
+}
 await scan(dist);
 const devBase='/dev/v5.0.0-dev.2/';
 const devHtml=await readFile(path.join(dist,devBase,'index.html'),'utf8');
-const serviceVersion=(await readFile(path.join(dist,devBase,'app.js'),'utf8')).match(/const APP_VERSION = '([^']+)'/)?.[1];
-if(!serviceVersion)throw Error('Missing development service version');
-// HTML parsing normalizes CRLF/CR before CSP hashes are checked in the browser.
-const scriptHashes=[...devHtml.matchAll(/<script\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)].map(match=>"'sha256-"+createHash('sha256').update(match[1].replace(/\r\n?/g,'\n')).digest('base64')+"'");
+const web=await buildWebRelease();
+for(const [name,content] of web.files){
+ files[devBase+name]={body:Buffer.from(content).toString('base64'),type:types[path.extname(name)]};
+}
+const serviceVersion=web.version;
 const versionedUrls=[...devHtml.matchAll(/(?:href|src)="\.\/([^"?]+\.(?:js|css))\?v=([^"]+)"/g)].map(match=>devBase+match[1]+'?v='+match[2]);
 const swSource=await readFile(path.join(dist,devBase,'sw.js'),'utf8');
 const optionalMatch=swSource.match(/const OPTIONAL=(\[[^\n;]*\]);/);
@@ -43,7 +48,7 @@ function decodeStaticBody(encoded){
 const handleReference=createReferenceApi();
 const handleMarket=createStockMarket();
 const handlePortable=createPortableMarket(handleMarket);
-const DEV_SECURITY_HEADERS=${JSON.stringify({'content-security-policy':salaryMateCsp({scriptHashes}),'permissions-policy':'camera=(), microphone=(), geolocation=()'})};
+const DEV_SECURITY_HEADERS=${JSON.stringify({'content-security-policy':web.policy,'permissions-policy':'camera=(), microphone=(), geolocation=()'})};
 const IMMUTABLE_ART=new Set(${JSON.stringify(immutableArt)});
 const VERSIONED_ASSETS=new Set(${JSON.stringify(versionedUrls)});
 export default {async fetch(request){
@@ -66,7 +71,7 @@ export default {async fetch(request){
  const route=url.pathname.endsWith('/')?url.pathname+'index.html':url.pathname;
  const file=STATIC_FILES[route];if(!file)return new Response('Not found',{status:404});
  const headers={'content-type':file.type,'cache-control':'no-cache','x-content-type-options':'nosniff','referrer-policy':'strict-origin-when-cross-origin'};
- if(IMMUTABLE_ART.has(route)||VERSIONED_ASSETS.has(route+url.search))headers['cache-control']='public, max-age=31536000, immutable';
+ if(route.startsWith(${JSON.stringify(devBase+web.folder)})||IMMUTABLE_ART.has(route)||VERSIONED_ASSETS.has(route+url.search))headers['cache-control']='public, max-age=31536000, immutable';
  if(route.startsWith('/dev/v5.0.0-dev.2/'))Object.assign(headers,DEV_SECURITY_HEADERS);
  const body=request.method==='HEAD'?null:decodeStaticBody(file.body);
  return new Response(body,{headers});
