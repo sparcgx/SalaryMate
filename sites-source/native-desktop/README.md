@@ -1,4 +1,6 @@
-# SalaryMate v5.3.2 正式版 · Windows / macOS
+# SalaryMate 桌面版
+
+Windows x64 版本為 v7.6.0（桌面封裝 1，build 7060001）。三套介面共用原有帳本。Windows 的安裝、更新與回復步驟見 [版本更新說明](RELEASE-NOTES.md)。macOS 的最新安裝包仍為下列 v5.3.2。
 
 v5.3.2 桌面封裝 1，build 5030201，新增股票／ETF 漲跌額與版本中心。v5.3.1 桌面封裝 3 可使用差異更新套件；封裝 1／2 需完整安裝檔升級一次。保留小圖示、星期六預設 8 小時及更新、啟動與還原修正。資料 KEY `salarymate_v5_full_state`、Schema 15 維持一致。
 

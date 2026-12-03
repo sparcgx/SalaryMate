@@ -1,4 +1,15 @@
-# SalaryMate v5.3.2 桌面封裝 1
+# SalaryMate v7.6.0｜Windows x64 桌面封裝 1
+
+Windows 安裝檔為 `SalaryMate_v7.6.0_win_x64.exe`，build 7060001。
+
+- 可切換 7.0 薪資單與資產帳本、6.0 柔和卡片工作台及 5.0 經典介面。三套介面隨安裝檔提供，並共用原有 Schema 15 帳本。
+- 可從視窗上方「桌面工具」開啟快捷登記、自動備份、年度 PDF 與更新中心。這些工具會開在 5.0 介面，處理完可按「切換介面」返回。
+- 5.0 版本中心加入本次更新紀錄。歷史匯率查詢可使用封裝內的歷史觀測資料，並顯示觀測日期及來源。
+- 從 v5.3.2 升級時，先匯出完整 JSON 或加密備份，關閉程式，再執行新版 EXE。安裝程式沿用原來的使用者資料目錄。本機與網站資料可用備份匯出／匯入轉移。Drive 備份可選 Google Drive 電腦版的同步資料夾。
+- 安裝檔未具發行者簽章。可用 PowerShell 執行 `Get-FileHash .\SalaryMate_v7.6.0_win_x64.exe -Algorithm SHA256`，對照同頁的 `SHA256SUMS-win32-x64.txt`。
+- 若需回復，先另存 v7.6 帳本，再關閉程式並安裝[前一版 Windows x64 安裝檔](https://github.com/sparcgx/SalaryMate/releases/download/v5.3.2-desktop.1/SalaryMate_v5.3.2_win_x64.exe)。如需還原資料，使用升級前保存的備份。
+
+## 先前版本 · v5.3.2 桌面封裝 1
 
 股票／ETF 行情新增漲跌額，並加入版本中心，build 5030201。
 

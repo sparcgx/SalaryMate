@@ -99,7 +99,7 @@
  },true);
  const unsubscribe=bridge.onDesktopAction(name=>{void action(name);});
  root.addEventListener('pagehide',()=>{clearTimeout(timer);unsubscribe();});
- root.SalaryMateDesktopFeatures=Object.freeze({sectionHTML,savePdf,changed(){revision++;},async beforeImport(){
+ root.SalaryMateDesktopFeatures=Object.freeze({sectionHTML,savePdf,openAction:name=>action(name),changed(){revision++;},async beforeImport(){
    if(!options)try{options=(await bridge.featuresState()).options;}catch(e){notice(message(e),true);return false;}
    if(!options.enabled)return true;
    try{await capture('before-import');return true;}catch(e){notice(message(e),true);return false;}

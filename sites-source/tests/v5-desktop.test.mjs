@@ -69,7 +69,7 @@ test('native import enforces UTF-8 and size without changing any application sta
 });
 test('snapshot contains current calendar, every offline scene and original payroll/stock modules',async()=>{
  const manifest=JSON.parse(await read('native-desktop/www/desktop-asset-manifest.json'));
- assert.equal(manifest.version,'5.3.2');assert.equal(manifest.schema,15);assert.equal(manifest.stateKey,'salarymate_v5_full_state');
+ assert.equal(manifest.version,'7.6.0');assert.equal(manifest.schema,15);assert.equal(manifest.stateKey,'salarymate_v5_full_state');
  for(const f of manifest.files){const bytes=await fs.readFile(path.join(root,'native-desktop/www',f.path));assert.equal(bytes.length,f.bytes,f.path);assert.equal(sha(bytes),f.sha256,f.path);}
  for(const name of ['app.js','bootstrap.js','stocks.js','backup.js','reconcile.js','comp-time.js','annual-analysis.js','reference-data.js','styles.css','styles-core.css','ornate-flight.js'])assert.equal(await read('native-desktop/www/'+name),await read('dist/dev/v5.0.0-dev.2/'+name),name);
  for(const f of manifest.api)assert.equal(sha(await fs.readFile(path.join(root,'server',f.path))),f.sha256,f.path);
@@ -79,11 +79,14 @@ test('snapshot contains current calendar, every offline scene and original payro
  assert.match(await read('native-desktop/www/app.js'),/officeCalendarBadge/);
  const startup=await read('native-desktop/www/startup.js'),history=await read('dist/dev/v5.0.0-dev.2/release-history.js');
  for(const [,tag]of history.matchAll(/tag:'([^']+)'/g))assert.ok(startup.includes(`tag:'${tag}'`),'Historical release remains exact: '+tag);
- assert.ok(startup.includes('releases/download/v5.3.2-desktop.1/SalaryMate_v5.3.2_win_x64.exe'));
+ assert.ok(startup.includes('releases/download/v7.6.0-desktop.1/SalaryMate_v7.6.0_win_x64.exe'));
+ assert.ok(startup.includes('releases/download/v5.3.2-desktop.1/SalaryMate_v5.3.2_mac_arm64.dmg'));
 });
 test('desktop scripts pass syntax and exact CSP without enabling Node in renderer',async()=>{
  const html=await read('native-desktop/www/index.html'),manifest=JSON.parse(await read('native-desktop/www/desktop-asset-manifest.json'));
- for(const m of html.matchAll(/<script\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)){
+ const classic=JSON.parse(html.match(/id="smx-ui-v5">([^<]+)<\/script>/)[1]);
+ assert.ok(classic.includes('desktop-features.js') && classic.includes('data-smx-ui="open"'));
+ for(const m of classic.matchAll(/<script\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)){
   new vm.Script(m[1]);assert.ok(manifest.csp.includes("'sha256-"+createHash('sha256').update(m[1].replace(/\r\n?/g,'\n')).digest('base64')+"'"));
  }
  assert.match(manifest.csp,/connect-src 'self'/);assert.doesNotMatch(manifest.csp,/unsafe-eval|script-src[^;]*unsafe-inline/);
@@ -110,7 +113,7 @@ test('installer settings retain profile, target Windows x64 / Mac arm64, and exp
  const pkg=JSON.parse(await read('native-desktop/package.json'));
  assert.equal(pkg.build.nsis.deleteAppDataOnUninstall,false);assert.equal(pkg.build.nsis.runAfterFinish,false);
  assert.equal(pkg.build.mac.identity,'-');assert.equal(pkg.build.mac.notarize,false);
- const flow=await read('.github/workflows/salarymate-desktop.yml');assert.match(flow,/arch: arm64/);assert.match(flow,/arch: x64/);assert.doesNotMatch(flow,/playwright|puppeteer|xvfb/i);
+ const flow=await read('.github/workflows/salarymate-desktop.yml');assert.doesNotMatch(flow,/os: macos-/);assert.match(flow,/arch: x64/);assert.doesNotMatch(flow,/playwright|puppeteer|xvfb/i);
  assert.equal((flow.match(/arch: x64/g)||[]).length,1);assert.ok(flow.includes(`tag=v${pkg.version}-desktop.${pkg.desktopRelease}`));
 });
 
@@ -149,7 +152,7 @@ test('truncated/growing/failed temporary read never replaces the destination',as
 
 test('public data initializes only the requested handler and coalesces concurrent first requests',async()=>{
  const loads=[],counts={stock:0,reference:0};
- const api=createPublicApis('/test-app',async url=>{loads.push(url);return {createStockMarket(){counts.stock++;return async r=>r+':stock';},createReferenceApi(){counts.reference++;return async r=>r+':reference';}};});
+ const api=createPublicApis('/test-app',async url=>{loads.push(url);return {createStockMarket(){counts.stock++;return async r=>r+':stock';},createReferenceApi(){counts.reference++;return async r=>r+':reference';}};},async()=>()=>null);
  assert.deepEqual(loads,[]);assert.deepEqual(await Promise.all(Array.from({length:8},(_,i)=>api.stock(i))),Array.from({length:8},(_,i)=>i+':stock'));
  assert.equal(loads.length,1);assert.deepEqual(counts,{stock:1,reference:0});
  assert.equal(await api.reference('fx'),'fx:reference');assert.equal(loads.length,2);
@@ -161,7 +164,7 @@ test('failed public data initialization can retry without poisoning the other fe
  const api=createPublicApis('/test-app',async url=>{
   if(url.endsWith('stock-market.mjs')&&++attempts===1)throw Error('temporary');
   return {createStockMarket:()=>async()=> 'stock',createReferenceApi:()=>async()=> 'reference'};
- });
+ },async()=>()=>null);
  const failed=await Promise.allSettled([api.stock(),api.stock()]);assert.ok(failed.every(r=>r.status==='rejected'));assert.equal(attempts,1);
  assert.equal(await api.reference(),'reference');assert.equal(await api.stock(),'stock');assert.equal(attempts,2);
 });
