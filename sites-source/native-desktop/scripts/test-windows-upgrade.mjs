@@ -44,11 +44,13 @@ async function launch() {
   const pending=new Map(); let seq=0;
   ws.onmessage=({data})=>{
     const msg=JSON.parse(data), waiter=pending.get(msg.id);
+    if(msg.method==='Runtime.exceptionThrown') console.log('Renderer exception',msg.params.exceptionDetails.exception?.description||msg.params.exceptionDetails.text);
     if(!waiter)return;
     pending.delete(msg.id);
     if(msg.error || msg.result?.exceptionDetails) waiter.reject(Error(JSON.stringify(msg.error||msg.result.exceptionDetails)));
     else waiter.resolve(msg.result?.result?.value);
   };
+  ws.send(JSON.stringify({id:++seq,method:'Runtime.enable'}));
   function evaluate(expression) {
     return new Promise((resolve,reject)=>{
       pending.set(++seq,{resolve,reject});
@@ -91,7 +93,13 @@ for (const ui of ['v5','v7','v6','v5']) {
   assert.deepEqual(record,[15,'comp_demo_tw','salary01',500,'retained']);
   visited.push(ui);
 }
-await app.evaluate("SalaryMateDesktopFeatures.openAction('quick');true");
+console.log('Classic state before quick entry',await app.evaluate(`({
+  startup:document.body.dataset.startup, data:document.body.dataset.dataState,
+  scope:SalaryMateData.operationalScope(), dialog:document.querySelector('#appDialog')?.open,
+  title:document.querySelector('#dialogTitle')?.textContent, tools:!!window.SalaryMateDesktopFeatures
+})`));
+await app.evaluate("SalaryMateDesktopFeatures.openAction('quick')");
+console.log('Quick entry result',await app.evaluate("({toast:document.querySelector('#toast')?.textContent, title:document.querySelector('#dialogTitle')?.textContent, opened:document.querySelector('#appDialog')?.open})"));
 await until(()=>app.evaluate("!!document.querySelector('#desktopQuickPanel')"),'Quick entry unavailable');
 const fx=await app.evaluate("fetch('/api/reference/fx?date=2026-11-02&base=USD&quote=TWD').then(async r=>({status:r.status,body:await r.json()}))");
 assert.equal(fx.status,200,JSON.stringify(fx)); assert.ok(fx.body.rate>0);
