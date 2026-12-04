@@ -77,6 +77,12 @@
       '<li>修正部分舊帳本在開啟 6.0 或 7.0 時可能被清除的問題。</li>' +
       '<li>保留台股、美股行情及歷史匯率查詢。歷史匯率會顯示實際觀測日期與資料來源。</li>' +
       '<li>網站離線快取準備完成後，可離線切換介面。也可從快速選單下載完整單一網頁，或匯出 JSON 備份。</li></ul>';
+    const windows = document.createElement('a');
+    windows.href = 'https://github.com/sparcgx/SalaryMate/releases/download/v7.6.0-desktop.1/SalaryMate_v7.6.0_win_x64.exe';
+    windows.textContent = '下載 Windows 64 位元安裝版 · v7.6.0';
+    windows.target = '_blank';
+    windows.rel = 'noopener noreferrer';
+    panel.append(windows);
     document.body.append(panel);
   }, { once: true });
   window.addEventListener('click', event => {

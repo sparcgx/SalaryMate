@@ -124,6 +124,12 @@ try {
       assert.ok(info.count > 5, code);
       assert.ok(info.scroll <= info.width + 2, code + ' horizontal overflow ' + JSON.stringify(info));
       assert.deepEqual(info.errors.filter(x => /script-src|Uncaught/.test(x)), [], code);
+      const windowsInstaller = 'https://github.com/sparcgx/SalaryMate/releases/download/v7.6.0-desktop.1/SalaryMate_v7.6.0_win_x64.exe';
+      await until(`document.querySelector('#salarymate-release-notes a')?.href === ${JSON.stringify(windowsInstaller)}`);
+      if (code === 'v5') {
+        assert.equal(await evaluate(`document.querySelector('.app-downloads a[href$=".exe"]')?.href`),windowsInstaller);
+        assert.match(await evaluate(`document.querySelector('.app-downloads a[href$=".dmg"]')?.href`),/v5\.3\.2-desktop\.1/);
+      }
       console.log('PASS', code, width + 'x' + height);
     }
   }
