@@ -21,7 +21,7 @@
   "build": {
     "appId": "com.salarymate.personal.desktop",
     "productName": "SalaryMate",
-    "buildVersion": "7060101",
+    "buildVersion": "7060102",
     "asar": true,
     "npmRebuild": false,
     "directories": {
@@ -92,5 +92,5 @@
       ]
     }
   },
-  "desktopRelease": 1
+  "desktopRelease": 2
 }

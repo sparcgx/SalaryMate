@@ -4,6 +4,7 @@ import {createServer} from 'node:http';
 import {mkdtemp, readFile, rm} from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
+import {pathToFileURL} from 'node:url';
 import {once} from 'node:events';
 import {buildWebRelease} from '../scripts/build-web-v76.mjs';
 
@@ -124,7 +125,7 @@ try {
       assert.ok(info.count > 5, code);
       assert.ok(info.scroll <= info.width + 2, code + ' horizontal overflow ' + JSON.stringify(info));
       assert.deepEqual(info.errors.filter(x => /script-src|Uncaught/.test(x)), [], code);
-      const windowsInstaller = 'https://github.com/sparcgx/SalaryMate/releases/download/v7.6.1-desktop.1/SalaryMate_v7.6.1_win_x64.exe';
+      const windowsInstaller = 'https://github.com/sparcgx/SalaryMate/releases/download/v7.6.1-desktop.2/SalaryMate_v7.6.1_win_x64.exe';
       await until(`document.querySelector('#salarymate-release-notes a')?.href === ${JSON.stringify(windowsInstaller)}`);
       if (code === 'v5') {
         assert.equal(await evaluate(`document.querySelector('.app-downloads a[href$=".exe"]')?.href`),windowsInstaller);
@@ -194,7 +195,7 @@ try {
   console.log('PASS separate year-end and raise pages, seven editable levels, threshold, empty/zero, company ledger and cross-view saves');
   const src = await evaluate(`(async()=>{const file=await SalaryMateWeb.standalone();const b=await crypto.subtle.digest('SHA-256', await file.arrayBuffer());
     return [file.size,[...new Uint8Array(b)].map(n=>n.toString(16).padStart(2,'0')).join('')]})()`);
-  assert.deepEqual(src,[33711623,'b6f4d34fb4e13f4534ce71881cb0d1b28235697003787642522898ecf89eeee4']);
+  assert.deepEqual(src,[33711623,'702a336d5631b9d3cfe7ef8ad97fd47b63d2467f46699da067e2f63ab863d21f']);
   console.log('PASS self-contained HTML export, including all artwork');
   await until('navigator.serviceWorker.controller && navigator.serviceWorker.controller.state==="activated"');
   const cache = await evaluate(`(async()=>{const c=await caches.open('salarymate-v5-full-${web.build}');return (await c.keys()).length})()`);
@@ -204,6 +205,19 @@ try {
   await switchUi('v6');
   await switchUi('v5');
   console.log('PASS installed worker, core cache, offline view switching');
+  if (process.env.SALARYMATE_OFFLINE_HTML) {
+    const fileUrl = pathToFileURL(process.env.SALARYMATE_OFFLINE_HTML);
+    fileUrl.searchParams.set('ui', 'v5');
+    await command('Page.navigate',{url:fileUrl.href});
+    await until('window.SalaryMateShell?.current==="v5" && document.querySelector("#mainContent")?.children.length');
+    await click('[data-tab="tax"]');
+    await click('[data-v5="annual-tab"][data-value="tools"]');
+    await click('[data-salary-tab="yearend"]');
+    await until('document.querySelector("[data-salary-tab=yearend]")?.getAttribute("aria-selected")==="true"');
+    assert.deepEqual(await evaluate('__issues.filter(x => /script-src|Uncaught/.test(x))'), []);
+    console.log('PASS downloaded standalone HTML opens from disk offline with working 5.0 payroll navigation and CSP');
+  }
+
 } finally {
   if (chrome.exitCode === null) {
     const ended = once(chrome, 'exit').catch(()=>{});

@@ -27,6 +27,10 @@ jobs:
           node-version: '24'
       - name: Verify salary, investments, shared data and market API
         run: node --test tests/web-v76.test.mjs tests/web-v76-fx.test.mjs tests/v5-r42-company-pay.test.mjs tests/v5-r46-market-sync.test.mjs tests/v5-r65-pages.test.mjs
+      - name: Verify Google Drive authorization, backup and restore using synthetic requests
+        run: |
+          npm install --prefix "$RUNNER_TEMP/salarymate-dom" --no-audit --no-fund --ignore-scripts --no-save jsdom@26.1.0
+          SALARYMATE_DOM_MODULE="$RUNNER_TEMP/salarymate-dom/node_modules/jsdom/lib/api.js" node --test tests/v5-web-drive-lifecycle.test.mjs
       - name: Build portable release and Pages assets
         run: |
           python releases/web/v7.6.1/build.py "$RUNNER_TEMP/SalaryMate_v7.6.1.html"
@@ -34,4 +38,4 @@ jobs:
       - name: Build production Worker
         run: node scripts/build-stock-worker.mjs --use-built-assets
       - name: Check actual Chromium rendering, downloads and offline use
-        run: node tests/web-v76-browser.mjs
+        run: SALARYMATE_OFFLINE_HTML="$RUNNER_TEMP/SalaryMate_v7.6.1.html" node tests/web-v76-browser.mjs

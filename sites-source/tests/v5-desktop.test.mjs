@@ -79,7 +79,7 @@ test('snapshot contains current calendar, every offline scene and original payro
  assert.match(await read('native-desktop/www/app.js'),/officeCalendarBadge/);
  const startup=await read('native-desktop/www/startup.js'),history=await read('dist/dev/v5.0.0-dev.2/release-history.js');
  for(const [,tag]of history.matchAll(/tag:'([^']+)'/g))assert.ok(startup.includes(`tag:'${tag}'`),'Historical release remains exact: '+tag);
- assert.ok(startup.includes('releases/download/v7.6.1-desktop.1/SalaryMate_v7.6.1_win_x64.exe'));
+ assert.ok(startup.includes('releases/download/v7.6.1-desktop.2/SalaryMate_v7.6.1_win_x64.exe'));
  assert.ok(startup.includes('releases/download/v5.3.2-desktop.1/SalaryMate_v5.3.2_mac_arm64.dmg'));
 });
 test('desktop scripts pass syntax and exact CSP without enabling Node in renderer',async()=>{

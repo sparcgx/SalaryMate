@@ -4,6 +4,7 @@ import argparse
 import base64
 import hashlib
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -22,6 +23,13 @@ def build(art):
                     raise ValueError("Artwork mismatch: " + item["file"])
                 uri = "data:" + item["mime"] + ";base64," + base64.b64encode(data).decode("ascii")
                 view = view.replace(token, uri)
+            policy = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)"', view)[1]
+            scripts = re.findall(r"<script\b[^>]*>([\s\S]*?)</script>", view, re.IGNORECASE)
+            allowed = set(re.search(r"(?:^|;)\s*script-src ([^;]+)", policy)[1].split())
+            for script in scripts:
+                digest = base64.b64encode(hashlib.sha256(script.encode("utf-8")).digest()).decode("ascii")
+                if "'sha256-" + digest + "'" not in allowed:
+                    raise ValueError("Offline v5 inline script fails its content security policy")
         document = document.replace("@@SMX_UI_" + code + "@@", json.dumps(view).replace("<", "\\u003c"), 1)
     shell = (ROOT / "src/shell.js").read_text(encoding="utf-8")
     shell = (ROOT / "src/pay-tables.js").read_text(encoding="utf-8") + "\n" + shell

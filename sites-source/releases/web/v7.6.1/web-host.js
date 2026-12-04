@@ -73,14 +73,14 @@
     panel.id = 'salarymate-release-notes';
     panel.style.cssText = 'margin:1.5rem auto;padding:1rem;max-width:min(92vw,48rem);border:1px solid currentColor;border-radius:.75rem;text-align:start;box-sizing:border-box;font-size:1rem;line-height:1.6';
     panel.innerHTML = '<summary style="cursor:pointer;font-weight:700">版本更新說明 · v7.6.1</summary>' +
-      '<ul><li>年終與調薪分頁顯示。年終總表可比較各級距的固定獎金、績效獎金、預扣與實領。</li>' +
+      '<ul><li>完整離線網頁可使用 5.0 既有桌面介面。</li><li>年終與調薪分頁顯示。年終總表可比較各級距的固定獎金、績效獎金、預扣與實領。</li>' +
       '<li>歷年調薪總表可填寫七個自訂級距、起薪、加給與晉升生效日。總表依公司保存，個人調薪仍由原有紀錄登記。</li>' +
       '<li>可在 7.0 薪資單與資產帳本、6.0 柔和卡片工作台及 5.0 既有介面間切換。三套介面共用同一份 Schema 15 帳本。</li>' +
       '<li>修正部分舊帳本在開啟 6.0 或 7.0 時可能被清除的問題。</li>' +
       '<li>保留台股、美股行情及歷史匯率查詢。歷史匯率會顯示實際觀測日期與資料來源。</li>' +
       '<li>網站離線快取準備完成後，可離線切換介面。也可從快速選單下載完整單一網頁，或匯出 JSON 備份。</li></ul>';
     const windows = document.createElement('a');
-    windows.href = 'https://github.com/sparcgx/SalaryMate/releases/download/v7.6.1-desktop.1/SalaryMate_v7.6.1_win_x64.exe';
+    windows.href = 'https://github.com/sparcgx/SalaryMate/releases/download/v7.6.1-desktop.2/SalaryMate_v7.6.1_win_x64.exe';
     windows.textContent = '下載 Windows 64 位元安裝版 · v7.6.1';
     windows.target = '_blank';
     windows.rel = 'noopener noreferrer';
