@@ -63,6 +63,9 @@ const csp=await buildInterfaces(stage,html,desktopPolicy,pkg);
 const zhOld='資料預設儲存在目前瀏覽器；啟用 Google Drive 備份後，備份會傳至你授權的 Google 帳戶。';
 const zhNew='桌面版資料儲存在此電腦，與網站及 Android 分開。一般／加密備份可手動搬移；Drive 備份請選自己的 Drive 電腦版同步資料夾。';
 let startup=await fs.readFile(path.join(stage,'startup.js'),'utf8');
+// Classic dialogs load mount/stop on demand. The three-interface shell already
+// owns SalaryMateReference for calendar updates and exposes a different API.
+startup=startup.replace(/\bSalaryMateReference\b/g,'SalaryMateClassicReference');
 // Only current installer URLs are adapted. Historical release tags must retain
 // their original version so the version center opens the matching release.
 startup=desktopReleaseLinks(startup);
@@ -88,6 +91,7 @@ startup=once(startup,'    window.SalaryMateStartup?.complete();',hooks+'\n    wi
 startup+='\nObject.assign(window.SalaryMateEnglish,'+JSON.stringify({[zhNew]:'Desktop data is stored on this computer, separately from the website and Android. Transfer records with a plain or encrypted backup. For Drive, choose your own Drive for desktop sync folder.'})+');\n';
 new vm.Script(startup);await fs.writeFile(path.join(stage,'startup.js'),startup);
 let reference=await fs.readFile(path.join(stage,'reference-tools.js'),'utf8');
+reference=once(reference,'root.SalaryMateReference=','root.SalaryMateClassicReference=');
 reference=once(reference,'root.SalaryMatePortable?.marketOrigin||location.origin',"'salarymate://app'");await fs.writeFile(path.join(stage,'reference-tools.js'),reference);
 const apiFiles=['price-history.mjs','stock-market.mjs','market-hours.mjs','dividend-market.mjs','intraday-nav.mjs','twse-close.mjs','reference-api.mjs','fx-snapshot.mjs','fx-observations.json'];
 await fs.mkdir(path.join(native,'api'),{recursive:true});

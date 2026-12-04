@@ -93,17 +93,15 @@ for (const ui of ['v5','v7','v6','v5']) {
   assert.deepEqual(record,[15,'comp_demo_tw','salary01',500,'retained']);
   visited.push(ui);
 }
-console.log('Classic state before quick entry',await app.evaluate(`({
-  startup:document.body.dataset.startup, data:document.body.dataset.dataState,
-  scope:SalaryMateData.operationalScope(), dialog:document.querySelector('#appDialog')?.open,
-  title:document.querySelector('#dialogTitle')?.textContent, tools:!!window.SalaryMateDesktopFeatures
-})`));
 await app.evaluate("SalaryMateDesktopFeatures.openAction('quick')");
-console.log('Quick entry result',await app.evaluate("({toast:document.querySelector('#toast')?.textContent, title:document.querySelector('#dialogTitle')?.textContent, opened:document.querySelector('#appDialog')?.open})"));
 await until(()=>app.evaluate("!!document.querySelector('#desktopQuickPanel')"),'Quick entry unavailable');
+await app.evaluate("SalaryMateData.handleBackButton();document.querySelector('[data-tab=settings]').click();true");
+await until(()=>app.evaluate("!!document.querySelector('[data-action=open-reference-fx]')"),'Historical FX settings unavailable');
+await app.evaluate("document.querySelector('[data-action=open-reference-fx]').click();true");
+await until(()=>app.evaluate("!!document.querySelector('#publicReferenceTools [data-reference-tab=fx][aria-pressed=true]')"),'Classic reference tools failed to load');
 const fx=await app.evaluate("fetch('/api/reference/fx?date=2026-11-02&base=USD&quote=TWD').then(async r=>({status:r.status,body:await r.json()}))");
 assert.equal(fx.status,200,JSON.stringify(fx)); assert.ok(fx.body.rate>0);
 await app.quit();
 await writeFile('release/windows-upgrade.json',JSON.stringify({from:'5.3.2',to:pkg.version,visited,schema:15,
-  retainedSalary:true,retainedUnknownField:true,nativeQuickEntry:true,fxDate:fx.body.date,fxSource:fx.body.source,
+  retainedSalary:true,retainedUnknownField:true,nativeQuickEntry:true,classicFxDialog:true,fxDate:fx.body.date,fxSource:fx.body.source,
   sourceCommit:process.env.GITHUB_SHA,environment:'Windows Server 2022 GitHub-hosted runner, real NSIS upgrade and Electron renderer'},null,2)+'\n');
