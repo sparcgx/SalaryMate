@@ -6167,6 +6167,7 @@ root.SalaryMateMarketHours=Object.freeze({MARKET_CALENDARS,MARKET_ZONES,marketLo
       const employmentMode = normalizeEmploymentMode(company.employmentMode);
       return {
         id: company.id === '' ? '' : String(company.id || newId('company')),
+        ...(company.annualPayTables && typeof company.annualPayTables === 'object' && !Array.isArray(company.annualPayTables) ? { annualPayTables: company.annualPayTables } : {}),
         name: String(company.name || '未命名公司'),
         position: String(company.position || ''),
         isCurrent: company.isCurrent === true || company.isCurrent === 'true',
@@ -8220,6 +8221,13 @@ root.SalaryMateMarketHours=Object.freeze({MARKET_CALENDARS,MARKET_ZONES,marketLo
         <button class="btn btn-small btn-danger" type="button" data-action="remove-yearend-grade" data-index="${index}" aria-label="移除績效等級">×</button>
       </div>`).join('');
 
+    const classicPayTable = (kind, company, draft) => window.SalaryMatePayTables?.render(kind, {
+      company, year: ui.selectedYear, adjustments: state.salaryAdjustments,
+      base: draft ? yearEndMetrics(draft, company).baseAmount : null,
+      threshold: draft?.withholdingThreshold, rate: draft?.withholdingRate,
+      save: next => commitStateMutation(() => { getCompany(company.id).annualPayTables = next; }, '總表未儲存。', 'pay-table:' + company.id, false)
+    }) || '';
+
     const renderYearEndPanel = () => {
       const company = preferredCompany(ui.yearEndCompanyId);
       if (!company) return `<div class="salary-tab-panel">${emptyPanel('終', '尚未建立任職公司', '請先建立公司，才能依薪資基礎進行年終試算。', '<button class="btn btn-primary" type="button" data-action="manage-companies">新增公司</button>')}</div>`;
@@ -8230,6 +8238,7 @@ root.SalaryMateMarketHours=Object.freeze({MARKET_CALENDARS,MARKET_ZONES,marketLo
       const gradeOptions = normalizeYearEndGrades(draft.gradeRules).map((grade) => `<option value="${escapeAttr(grade.id)}" ${grade.id === draft.selectedGradeId ? 'selected' : ''}>${userHtml(grade.name)}｜${rateNumber(grade.multiplier)} 個月</option>`).join('');
       return `<div class="salary-tab-panel">
         <article class="card toolbar"><div><b>年終試算</b><div class="profile-source">${ui.selectedYear} 年｜${profile.source === 'adjustment' ? `套用 ${escapeHtml(profile.effectiveDate)} 調薪後薪資` : '套用公司起始薪資'}</div></div><div class="page-actions"><select id="yearEndCompany" class="field-select" aria-label="選擇年終試算公司">${companyOptions}</select></div></article>
+        ${classicPayTable('bonus', company, draft)}
         <div class="year-end-layout">
           <form id="yearEndForm" class="card card-pad">
             <div class="section-title"><div><h3>年終條件</h3><p>固定年終與績效級距可分開設定</p></div><span class="soft-badge">自訂試算</span></div>
@@ -8275,6 +8284,7 @@ root.SalaryMateMarketHours=Object.freeze({MARKET_CALENDARS,MARKET_ZONES,marketLo
       const growthPercent = baseTotal ? growth / baseTotal * 100 : 0;
       return `<div class="salary-tab-panel">
         <article class="card toolbar"><div><b>每年加薪紀錄</b><div class="profile-source">調薪只影響之後新增的薪資預設，不改寫既有薪資或每日加班時薪</div></div><div class="page-actions"><select id="raiseCompany" class="field-select" aria-label="選擇加薪紀錄公司">${companyOptions}</select><button class="btn btn-primary" type="button" data-action="add-salary-adjustment">＋ 新增調薪</button></div></article>
+        ${classicPayTable('raise', company)}
         <div class="metric-grid three">
           <article class="card metric"><div class="metric-label"><span>起始固定薪資</span><span class="metric-icon">起</span></div><div class="metric-value">$${money(baseTotal)}</div><div class="metric-note">公司最初預設薪資組合</div></article>
           <article class="card metric green"><div class="metric-label"><span>目前生效固定薪資</span><span class="metric-icon">現</span></div><div class="metric-value">$${money(currentTotal)}</div><div class="metric-note">${currentProfile.source === 'adjustment' ? `${escapeHtml(currentProfile.effectiveDate)} 起生效` : '尚無已生效調薪'}</div></article>
@@ -8295,8 +8305,8 @@ root.SalaryMateMarketHours=Object.freeze({MARKET_CALENDARS,MARKET_ZONES,marketLo
         <div class="hero-panel"><div class="page-head"><div><h2 id="salaryCalcTitle">薪資成長與試算</h2><p>整合加班費、年終與每年加薪紀錄；每日加班時薪採每筆獨立快照，不會因調薪回溯變動。</p></div></div></div>
         <div class="salary-tabs" role="tablist" aria-label="薪資試算功能">
           <button class="salary-tab ${ui.salaryCalcTab === 'overtime' ? 'active' : ''}" type="button" role="tab" aria-selected="${ui.salaryCalcTab === 'overtime'}" data-salary-tab="overtime">加班費試算</button>
-          <button class="salary-tab ${ui.salaryCalcTab === 'yearend' ? 'active' : ''}" type="button" role="tab" aria-selected="${ui.salaryCalcTab === 'yearend'}" data-salary-tab="yearend">年終試算</button>
-          <button class="salary-tab ${ui.salaryCalcTab === 'raises' ? 'active' : ''}" type="button" role="tab" aria-selected="${ui.salaryCalcTab === 'raises'}" data-salary-tab="raises">加薪紀錄</button>
+          <button class="salary-tab ${ui.salaryCalcTab === 'yearend' ? 'active' : ''}" type="button" role="tab" aria-selected="${ui.salaryCalcTab === 'yearend'}" data-salary-tab="yearend">年終</button>
+          <button class="salary-tab ${ui.salaryCalcTab === 'raises' ? 'active' : ''}" type="button" role="tab" aria-selected="${ui.salaryCalcTab === 'raises'}" data-salary-tab="raises">調薪</button>
         </div>
         ${activePanel}
       </section>`;
@@ -10685,7 +10695,11 @@ root.SalaryMateMarketHours=Object.freeze({MARKET_CALENDARS,MARKET_ZONES,marketLo
       const draft = collectYearEndDraft();
       const company = getCompany(draft?.companyId);
       const results = $('#yearEndResults');
-      if (results && draft && company) results.innerHTML = yearEndResultsHtml(draft, company);
+      if (results && draft && company) {
+        results.innerHTML = yearEndResultsHtml(draft, company);
+        const overview = document.querySelector('[data-pay-page="bonus"]');
+        if (overview) overview.outerHTML = classicPayTable('bonus', company, draft);
+      }
       const customBase = $('#yearEndCustomBase');
       if (customBase && draft) customBase.hidden = draft.baseMode !== 'custom';
     };

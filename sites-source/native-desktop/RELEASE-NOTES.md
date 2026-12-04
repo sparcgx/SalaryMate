@@ -1,4 +1,12 @@
-# SalaryMate v7.6.0｜Windows x64 桌面封裝 1
+# SalaryMate v7.6.1 桌面版 · 年終與調薪總表
+
+- 在薪資功能內分別開啟「年終」與「調薪」。三套介面的總表共用同一份帳本。
+- 年終可逐級比較固定及績效月數、獎金、人數占比、預扣與實領。依公司的計算基數與年度條件試算。
+- 調薪可對照歷年新進起薪、第 1～7 級的底薪／額外／全勤、各項加給與入職或晉升日期。級距名稱可修改，空白及零分別顯示。
+- 表格獨立保存。要讓調薪生效，請使用原有「登記調薪」功能。
+- Windows x64 安裝檔為 `SalaryMate_v7.6.1_win_x64.exe`。校驗碼見同一發布頁的 `SHA256SUMS-win32-x64.txt`。回復時先匯出帳本，再使用 [v7.6.0 安裝檔](https://github.com/sparcgx/SalaryMate/releases/download/v7.6.0-desktop.1/SalaryMate_v7.6.0_win_x64.exe) 與升級前備份。
+
+## SalaryMate v7.6.0｜Windows x64 桌面封裝 1
 
 Windows 安裝檔為 `SalaryMate_v7.6.0_win_x64.exe`，build 7060001。
 

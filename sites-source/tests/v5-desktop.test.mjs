@@ -69,7 +69,7 @@ test('native import enforces UTF-8 and size without changing any application sta
 });
 test('snapshot contains current calendar, every offline scene and original payroll/stock modules',async()=>{
  const manifest=JSON.parse(await read('native-desktop/www/desktop-asset-manifest.json'));
- assert.equal(manifest.version,'7.6.0');assert.equal(manifest.schema,15);assert.equal(manifest.stateKey,'salarymate_v5_full_state');
+ assert.equal(manifest.version,'7.6.1');assert.equal(manifest.schema,15);assert.equal(manifest.stateKey,'salarymate_v5_full_state');
  for(const f of manifest.files){const bytes=await fs.readFile(path.join(root,'native-desktop/www',f.path));assert.equal(bytes.length,f.bytes,f.path);assert.equal(sha(bytes),f.sha256,f.path);}
  for(const name of ['app.js','bootstrap.js','stocks.js','backup.js','reconcile.js','comp-time.js','annual-analysis.js','reference-data.js','styles.css','styles-core.css','ornate-flight.js'])assert.equal(await read('native-desktop/www/'+name),await read('dist/dev/v5.0.0-dev.2/'+name),name);
  for(const f of manifest.api)assert.equal(sha(await fs.readFile(path.join(root,'server',f.path))),f.sha256,f.path);
@@ -79,7 +79,7 @@ test('snapshot contains current calendar, every offline scene and original payro
  assert.match(await read('native-desktop/www/app.js'),/officeCalendarBadge/);
  const startup=await read('native-desktop/www/startup.js'),history=await read('dist/dev/v5.0.0-dev.2/release-history.js');
  for(const [,tag]of history.matchAll(/tag:'([^']+)'/g))assert.ok(startup.includes(`tag:'${tag}'`),'Historical release remains exact: '+tag);
- assert.ok(startup.includes('releases/download/v7.6.0-desktop.1/SalaryMate_v7.6.0_win_x64.exe'));
+ assert.ok(startup.includes('releases/download/v7.6.1-desktop.1/SalaryMate_v7.6.1_win_x64.exe'));
  assert.ok(startup.includes('releases/download/v5.3.2-desktop.1/SalaryMate_v5.3.2_mac_arm64.dmg'));
 });
 test('desktop scripts pass syntax and exact CSP without enabling Node in renderer',async()=>{

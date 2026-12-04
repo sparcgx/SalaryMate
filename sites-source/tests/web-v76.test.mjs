@@ -5,7 +5,7 @@ import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {buildWebRelease} from '../scripts/build-web-v76.mjs';
 
-const root = new URL('../releases/web/v7.6.0/', import.meta.url);
+const root = new URL('../releases/web/v7.6.1/', import.meta.url);
 const source = file => readFile(new URL(file, root),'utf8');
 const blocks = html => Array.from(html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi), m=>m[1]);
 const shell = await source('src/shell.js');

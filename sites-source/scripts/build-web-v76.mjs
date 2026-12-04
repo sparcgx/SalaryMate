@@ -3,10 +3,10 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { salaryMateCsp } from '../server/security-policy.mjs';
-import '../releases/web/v7.6.0/web-view.js';
+import '../releases/web/v7.6.1/web-view.js';
 
 const root = path.resolve(import.meta.dirname, '..');
-const release = path.join(root, 'releases/web/v7.6.0');
+const release = path.join(root, 'releases/web/v7.6.1');
 const legacy = path.join(root, 'dist/dev/v5.0.0-dev.2');
 const read = file => readFile(path.join(release, file), 'utf8');
 const digest = value => createHash('sha256').update(value);
@@ -33,7 +33,7 @@ function serviceWorker(source, build, core) {
 export async function buildWebRelease() {
   const manifest = JSON.parse(await read('manifest.json'));
   const template = await read('src/index.template.html');
-  const shell = await read('src/shell.js');
+  const shell = await read('src/pay-tables.js') + '\n' + await read('src/shell.js');
   const host = await read('web-host.js');
   const transforms = await read('web-view.js');
   const views = await Promise.all(codes.map(code => read('src/' + code + '.html')));

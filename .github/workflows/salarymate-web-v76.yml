@@ -4,7 +4,7 @@ on:
     branches: [dev/v5.0.0-dev.2]
     paths:
       - '.github/workflows/salarymate-web-v76.yml'
-      - 'sites-source/releases/web/v7.6.0/**'
+      - 'sites-source/releases/web/v7.6.1/**'
       - 'sites-source/scripts/build-web-v76.mjs'
       - 'sites-source/scripts/build-stock-worker.mjs'
       - 'sites-source/server/security-policy.mjs'
@@ -29,7 +29,7 @@ jobs:
         run: node --test tests/web-v76.test.mjs tests/web-v76-fx.test.mjs tests/v5-r42-company-pay.test.mjs tests/v5-r46-market-sync.test.mjs tests/v5-r65-pages.test.mjs
       - name: Build portable release and Pages assets
         run: |
-          python releases/web/v7.6.0/build.py "$RUNNER_TEMP/SalaryMate_v7.6.html"
+          python releases/web/v7.6.1/build.py "$RUNNER_TEMP/SalaryMate_v7.6.1.html"
           node scripts/build-web-v76.mjs "$RUNNER_TEMP/pages"
       - name: Build production Worker
         run: node scripts/build-stock-worker.mjs --use-built-assets

@@ -1,8 +1,8 @@
 {
   "name": "salarymate-desktop",
-  "version": "7.6.0",
+  "version": "7.6.1",
   "private": true,
-  "description": "SalaryMate v7.6.0 個人薪資與投資管理",
+  "description": "SalaryMate v7.6.1 個人薪資與投資管理",
   "author": "SalaryMate",
   "license": "UNLICENSED",
   "main": "src/main.cjs",
@@ -21,7 +21,7 @@
   "build": {
     "appId": "com.salarymate.personal.desktop",
     "productName": "SalaryMate",
-    "buildVersion": "7060001",
+    "buildVersion": "7060101",
     "asar": true,
     "npmRebuild": false,
     "directories": {

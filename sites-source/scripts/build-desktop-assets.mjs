@@ -69,7 +69,7 @@ startup=startup.replace(/\bSalaryMateReference\b/g,'SalaryMateClassicReference')
 // Only current installer URLs are adapted. Historical release tags must retain
 // their original version so the version center opens the matching release.
 startup=desktopReleaseLinks(startup);
-startup=once(startup, "  {version:'5.3.2',date:", "  {version:'7.6.0',package:1,date:'2026-12-04',tag:'"+desktopTag+"',title:['三套介面共用帳本','Three views, one ledger'],items:[['新增 7.0 與 6.0 介面，可切回 5.0 桌面工具，沿用 Schema 15。','Adds the 7.0 and 6.0 interfaces alongside the classic desktop tools on Schema 15.']]},\n  {version:'5.3.2',date:");
+startup=once(startup, "  {version:'5.3.2',date:", "  {version:'7.6.1',package:1,date:'2026-12-04',tag:'"+desktopTag+"',title:['年終與調薪總表','Year-end and raise tables'],items:[['年終可逐級比較實領，調薪可跨年度比較七個自訂級距。','Compare net bonuses by grade and seven customizable raise bands across years.']]},\n  {version:'7.6.0',package:1,date:'2026-12-04',tag:'v7.6.0-desktop.1',title:['三套介面共用帳本','Three views, one ledger'],items:[['新增 7.0 與 6.0 介面，可切回 5.0 桌面工具，沿用 Schema 15。','Adds the 7.0 and 6.0 interfaces alongside the classic desktop tools on Schema 15.']]},\n  {version:'5.3.2',date:");
 startup=once(startup,'SalaryMateReleaseHistory.render(APP_VERSION)', 'SalaryMateReleaseHistory.render('+JSON.stringify(pkg.version)+')');
 startup=once(startup,'        if (encrypted) payload = await', '        payload = window.SalaryMateShell.completeExport(payload);\n        if (encrypted) payload = await');
 startup=once(startup,'        commitBackupImport(planned.next);', '        window.SalaryMateShell.commitImport(form.elements.mode.value);\n        commitBackupImport(planned.next);');
@@ -113,7 +113,7 @@ for(const file of retired){const bytes=await fs.readFile(path.join(stage,file));
 const files=[];
 async function collect(dir,prefix=''){for(const entry of (await fs.readdir(dir,{withFileTypes:true})).sort((a,b)=>a.name.localeCompare(b.name))){const key=prefix+entry.name,full=path.join(dir,entry.name);if(entry.isDirectory())await collect(full,key+'/');else if(entry.isFile()){const bytes=await fs.readFile(full);files.push({path:key,bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')});}else throw Error('Non-regular asset');}}
 await collect(stage);
-const manifest={version:pkg.version,desktopBuild:pkg.build.buildVersion,desktopRelease:pkg.desktopRelease,source:'releases/web/v7.6.0 + dist/dev/v5.0.0-dev.2',stateKey:'salarymate_v5_full_state',schema:15,csp,files,omitted,api:await Promise.all(apiFiles.map(async file=>({path:file,sha256:createHash('sha256').update(await fs.readFile(path.join(native,'api',file))).digest('hex')})))};
+const manifest={version:pkg.version,desktopBuild:pkg.build.buildVersion,desktopRelease:pkg.desktopRelease,source:'releases/web/v7.6.1 + dist/dev/v5.0.0-dev.2',stateKey:'salarymate_v5_full_state',schema:15,csp,files,omitted,api:await Promise.all(apiFiles.map(async file=>({path:file,sha256:createHash('sha256').update(await fs.readFile(path.join(native,'api',file))).digest('hex')})))};
 await fs.writeFile(path.join(stage,'desktop-asset-manifest.json'),JSON.stringify(manifest,null,2)+'\n');
 await fs.rm(target,{recursive:true,force:true});await fs.rename(stage,target);
 console.log(JSON.stringify({version:pkg.version,files:files.length,bytes:files.reduce((s,f)=>s+f.bytes,0),firstScreen:'local; optional content stays lazy'}));
