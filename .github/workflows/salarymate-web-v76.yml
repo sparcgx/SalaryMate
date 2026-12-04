@@ -36,6 +36,8 @@ jobs:
           python releases/web/v7.6.1/build.py "$RUNNER_TEMP/SalaryMate_v7.6.1.html"
           node scripts/build-web-v76.mjs "$RUNNER_TEMP/pages"
       - name: Build production Worker
-        run: node scripts/build-stock-worker.mjs --use-built-assets
+        run: |
+          node scripts/build-stock-worker.mjs --use-built-assets
+          node --test tests/web-v76-worker.test.mjs
       - name: Check actual Chromium rendering, downloads and offline use
         run: SALARYMATE_OFFLINE_HTML="$RUNNER_TEMP/SalaryMate_v7.6.1.html" node tests/web-v76-browser.mjs

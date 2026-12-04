@@ -1,5 +1,6 @@
 import {readFile,readdir,mkdir,writeFile} from 'node:fs/promises';
 import path from 'node:path';
+import {gzipSync} from 'node:zlib';
 import {buildWebRelease} from './build-web-v76.mjs';
 import './build-locales.mjs';
 import './build-public-reference.mjs';
@@ -21,6 +22,16 @@ const web=await buildWebRelease();
 for(const [name,content] of web.files){
  files[devBase+name]={body:Buffer.from(content).toString('base64'),type:types[path.extname(name)]};
 }
+// A Worker isolate only needs the bytes of the requested asset. Keep asset bodies
+// in lazy functions and compress text at build time to reduce startup parsing.
+const assetEntries=Object.entries(files).map(([route,file])=>{
+  const textAsset=/^(text\/|application\/(json|manifest\+json)|image\/svg\+xml)/.test(file.type);
+  const bytes=Buffer.from(file.body,'base64');
+  const zipped=textAsset && bytes.length>=1024 ? gzipSync(bytes,{level:9}) : null;
+  const compressed=zipped && zipped.length<bytes.length;
+  const body=compressed ? zipped.toString('base64') : file.body;
+  return JSON.stringify(route)+':{type:'+JSON.stringify(file.type)+',gzip:'+Boolean(compressed)+',body:()=>'+JSON.stringify(body)+'}';
+});
 const serviceVersion=web.version;
 const versionedUrls=[...devHtml.matchAll(/(?:href|src)="\.\/([^"?]+\.(?:js|css))\?v=([^"]+)"/g)].map(match=>devBase+match[1]+'?v='+match[2]);
 const swSource=await readFile(path.join(dist,devBase,'sw.js'),'utf8');
@@ -48,7 +59,11 @@ function decodeStaticBody(encoded){
  return bytes;
 }
 ${fxSnapshot}
-const handleReference=createReferenceApi({snapshot:createFxSnapshot(${JSON.stringify(fxData)})});
+let referenceApi;
+function handleReference(request){
+ if(!referenceApi) referenceApi=createReferenceApi({snapshot:createFxSnapshot(${JSON.stringify(fxData)})});
+ return referenceApi(request);
+}
 const handleMarket=createStockMarket();
 const handlePortable=createPortableMarket(handleMarket);
 const DEV_SECURITY_HEADERS=${JSON.stringify({'content-security-policy':web.policy,'permissions-policy':'camera=(), microphone=(), geolocation=()'})};
@@ -76,9 +91,13 @@ export default {async fetch(request){
  const headers={'content-type':file.type,'cache-control':'no-cache','x-content-type-options':'nosniff','referrer-policy':'strict-origin-when-cross-origin'};
  if(route.startsWith(${JSON.stringify(devBase+web.folder)})||IMMUTABLE_ART.has(route)||VERSIONED_ASSETS.has(route+url.search))headers['cache-control']='public, max-age=31536000, immutable';
  if(route.startsWith('/dev/v5.0.0-dev.2/'))Object.assign(headers,DEV_SECURITY_HEADERS);
- const body=request.method==='HEAD'?null:decodeStaticBody(file.body);
+ const body=request.method==='HEAD'?null:decodeStaticBody(file.body());
+ if(body && file.gzip){
+  const decoded=new Response(body).body.pipeThrough(new DecompressionStream('gzip'));
+  return new Response(decoded,{headers});
+ }
  return new Response(body,{headers});
 }};`;
 await mkdir(path.join(dist,'server'),{recursive:true});
-await writeFile(path.join(dist,'server/index.js'),`const STATIC_FILES=${JSON.stringify(files)};\n${hours}\n${dividends}\n${intraday}\n${twseClose}\n${history}\n${market}\n${portable}\n${android}\n${reference}\n${runtime}`);
+await writeFile(path.join(dist,'server/index.js'),`const STATIC_FILES={${assetEntries.join(',\n')}};\n${hours}\n${dividends}\n${intraday}\n${twseClose}\n${history}\n${market}\n${portable}\n${android}\n${reference}\n${runtime}`);
 console.log(`Stock API + ${Object.keys(files).length} existing static assets packaged.`);
