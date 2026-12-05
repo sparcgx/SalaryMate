@@ -80,7 +80,7 @@ test('snapshot contains current calendar, every offline scene and original payro
  const startup=await read('native-desktop/www/startup.js'),history=await read('dist/dev/v5.0.0-dev.2/release-history.js');
  for(const [,tag]of history.matchAll(/tag:'([^']+)'/g))assert.ok(startup.includes(`tag:'${tag}'`),'Historical release remains exact: '+tag);
  assert.ok(startup.includes('releases/download/v7.6.1-desktop.2/SalaryMate_v7.6.1_win_x64.exe'));
- assert.ok(startup.includes('releases/download/v5.3.2-desktop.1/SalaryMate_v5.3.2_mac_arm64.dmg'));
+ assert.ok(startup.includes('releases/download/v7.6.1-desktop.3/SalaryMate_v7.6.1_mac_arm64.dmg'));
 });
 test('desktop scripts pass syntax and exact CSP without enabling Node in renderer',async()=>{
  const html=await read('native-desktop/www/index.html'),manifest=JSON.parse(await read('native-desktop/www/desktop-asset-manifest.json'));
@@ -113,8 +113,8 @@ test('installer settings retain profile, target Windows x64 / Mac arm64, and exp
  const pkg=JSON.parse(await read('native-desktop/package.json'));
  assert.equal(pkg.build.nsis.deleteAppDataOnUninstall,false);assert.equal(pkg.build.nsis.runAfterFinish,false);
  assert.equal(pkg.build.mac.identity,'-');assert.equal(pkg.build.mac.notarize,false);
- const flow=await read('.github/workflows/salarymate-desktop.yml');assert.doesNotMatch(flow,/os: macos-/);assert.match(flow,/arch: x64/);assert.doesNotMatch(flow,/playwright|puppeteer|xvfb/i);
- assert.equal((flow.match(/arch: x64/g)||[]).length,1);assert.ok(flow.includes(`tag=v${pkg.version}-desktop.${pkg.desktopRelease}`));
+ const flow=await read('.github/workflows/salarymate-desktop.yml');assert.match(flow,/os: macos-15/);assert.match(flow,/arch: arm64/);assert.doesNotMatch(flow,/playwright|puppeteer|xvfb/i);
+ assert.doesNotMatch(flow,/os: windows-/);assert.ok(flow.includes(`tag=v${pkg.version}-desktop.${pkg.desktopRelease}`));
 });
 
 test('binary bridge rejects invalid/shared/oversized input and preserves typed-array slices after cloning',()=>{

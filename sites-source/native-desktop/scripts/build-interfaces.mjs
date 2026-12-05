@@ -16,10 +16,10 @@ export async function buildInterfaces(stage, classic, desktopPolicy, pkg) {
   for (const [name, content] of web.files) {
     if (name.startsWith(web.folder)) await writeFile(path.join(stage, name), content);
   }
-  const winShell = web.files.get(web.folder+'shell.js').replaceAll('https://salarymate.sparcgx2420.chatgpt.site/api/stocks/portable/', 'salarymate://app/api/stocks/');
-  await writeFile(path.join(folder,'windows-shell.js'), winShell);
+  const desktopShell = web.files.get(web.folder+'shell.js').replaceAll('https://salarymate.sparcgx2420.chatgpt.site/api/stocks/portable/', 'salarymate://app/api/stocks/');
+  await writeFile(path.join(folder,'desktop-shell.js'), desktopShell);
   const host = web.files.get(web.folder+'web-host.js').replace("if ('serviceWorker' in navigator", "if (location.protocol === 'https:' && 'serviceWorker' in navigator")
-    .replace('網站離線快取準備完成後，可離線切換介面。','Windows 版內建三套介面，離線也能切換。桌面工具選單可開啟快捷登記、自動備份、年度 PDF 與更新中心。');
+    .replace('網站離線快取準備完成後，可離線切換介面。','桌面版內建三套介面，離線也能切換。桌面工具選單可開啟快捷登記、自動備份、年度 PDF 與更新中心。');
   await writeFile(path.join(folder,'web-host.js'), host);
   await writeFile(path.join(folder,'web-bridge.js'), await readFile(new URL('../renderer/web-bridge.js',import.meta.url)));
   const classicBlock = JSON.stringify(classic.replace(/^<!doctype html>\s*<html[^>]*>\s*<head>/i, '')).replaceAll('<','\\u003c');
@@ -27,7 +27,7 @@ export async function buildInterfaces(stage, classic, desktopPolicy, pkg) {
   entry = entry.replace(/(<script type="application\/json" id="smx-ui-v5">)[^<]+/, (_,open) => open + classicBlock)
     .replace(/<meta http-equiv="Content-Security-Policy"[^>]+>/, () => '<meta http-equiv="Content-Security-Policy" content="'+csp+'">')
     .replace(/<link rel="manifest"[^>]+>/, '')
-    .replace('./'+web.folder+'shell.js"></script>', './'+web.folder+'web-bridge.js"></script>\n<script src="./'+web.folder+'windows-shell.js"></script>');
+    .replace('./'+web.folder+'shell.js"></script>', './'+web.folder+'web-bridge.js"></script>\n<script src="./'+web.folder+'desktop-shell.js"></script>');
   await writeFile(path.join(stage,'index.html'), entry);
   return csp;
 }

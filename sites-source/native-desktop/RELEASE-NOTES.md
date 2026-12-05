@@ -1,4 +1,12 @@
-# SalaryMate v7.6.1 桌面封裝 2 · 年終與調薪總表
+# SalaryMate v7.6.1 桌面封裝 3 · Mac M 系列
+
+- Apple Silicon（arm64）安裝檔為 `SalaryMate_v7.6.1_mac_arm64.dmg`。支援 macOS 13 以上。下載後關閉舊版 SalaryMate，開啟 DMG，將 SalaryMate 拖進「應用程式」並取代舊版。
+- 7.0、6.0 與 5.0 可離線切換，共用原有帳本。新增獨立的「年終」及「調薪」頁面，可比較年終各級距的實領金額，或對照歷年七個可改名的調薪級距。
+- 沿用原應用程式識別與帳本目錄。建議升級前從舊版匯出帳本。Mac 採 ad-hoc 簽署，未經 Apple 公證。請以同頁 `SHA256SUMS-darwin-arm64.txt` 核對 DMG。
+- 舊版 Mac 如需回復，可安裝 [v5.3.2 Mac 安裝檔](https://github.com/sparcgx/SalaryMate/releases/download/v5.3.2-desktop.1/SalaryMate_v5.3.2_mac_arm64.dmg) 並使用升級前備份。
+- 本次提供可相容的桌面內容更新。舊版 Windows 更新中心需要完整安裝檔時，使用已發布的封裝 2 EXE，兩處的 SHA-256 相同。
+
+## SalaryMate v7.6.1 桌面封裝 2 · 年終與調薪總表
 
 本次修正完整離線網頁的 5.0 啟動校驗，並保留各級距總表與升級流程。
 

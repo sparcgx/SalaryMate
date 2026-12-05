@@ -21,7 +21,7 @@
   "build": {
     "appId": "com.salarymate.personal.desktop",
     "productName": "SalaryMate",
-    "buildVersion": "7060102",
+    "buildVersion": "7060103",
     "asar": true,
     "npmRebuild": false,
     "directories": {
@@ -77,7 +77,7 @@
       "hardenedRuntime": true
     },
     "dmg": {
-      "title": "SalaryMate v5.3.2 正式版",
+      "title": "SalaryMate v7.6.1",
       "contents": [
         {
           "x": 140,
@@ -92,5 +92,5 @@
       ]
     }
   },
-  "desktopRelease": 2
+  "desktopRelease": 3
 }

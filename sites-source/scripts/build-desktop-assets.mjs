@@ -47,14 +47,15 @@ let html=await fs.readFile(path.join(stage,'index.html'),'utf8');
 const previousRelease='https://github.com/sparcgx/SalaryMate/releases/';
 const desktopTag='v'+pkg.version+'-desktop.'+pkg.desktopRelease;
 const desktopReleaseLinks=value=>value
-  .replaceAll(previousRelease+'download/v5.3.2-desktop.1/SalaryMate_v5.3.2_win_x64.exe',previousRelease+'download/'+desktopTag+'/SalaryMate_v'+pkg.version+'_win_x64.exe')
+  .replaceAll(previousRelease+'download/v5.3.2-desktop.1/SalaryMate_v5.3.2_win_x64.exe',previousRelease+'download/v7.6.1-desktop.2/SalaryMate_v7.6.1_win_x64.exe')
+  .replaceAll(previousRelease+'download/v5.3.2-desktop.1/SalaryMate_v5.3.2_mac_arm64.dmg',previousRelease+'download/'+desktopTag+'/SalaryMate_v'+pkg.version+'_mac_arm64.dmg')
   .replaceAll(previousRelease+'tag/v5.3.2-desktop.1',previousRelease+'tag/'+desktopTag);
 html=desktopReleaseLinks(html);
 const entry=html.match(/<script defer src="\.\/startup\.js\?v=[^"]+"><\/script>/)?.[0];if(!entry)throw Error('Missing startup entry');
 html=once(html,entry,'<script defer src="./desktop-runtime.js"></script>\n  <script defer src="./desktop-legacy-backup.js"></script>\n  <script defer src="./desktop-updates.js"></script>\n  <script defer src="./desktop-features.js"></script>\n  '+entry);
 html=html.replace(/\s*<link rel="manifest"[^>]*>/,'');
 html=once(html,'accept="application/json,.json"','accept="application/json,application/octet-stream,.json,.salarymate"');
-html=html.replaceAll('v5.3.2 正式版', 'v'+pkg.version+' Windows 版');
+html=html.replaceAll('v5.3.2 正式版', 'v'+pkg.version+' 桌面版');
 html=once(html,'<span>資料預設存於此瀏覽器</span>','<button type="button" class="btn btn-small" data-smx-ui="open">切換介面</button><span>資料儲存在這台電腦</span>');
 const hashes=[...html.matchAll(/<script\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)].map(m=>"'sha256-"+createHash('sha256').update(m[1].replace(/\r\n?/g,'\n')).digest('base64')+"'");
 const desktopPolicy=["default-src 'self'","script-src 'self' "+hashes.join(' '),"script-src-attr 'none'","style-src 'self' 'unsafe-inline'","img-src 'self' data: blob:","font-src 'self' data:","connect-src 'self'","frame-src 'none'","object-src 'none'","base-uri 'none'","form-action 'none'","worker-src 'none'"].join('; ');
@@ -69,7 +70,7 @@ startup=startup.replace(/\bSalaryMateReference\b/g,'SalaryMateClassicReference')
 // Only current installer URLs are adapted. Historical release tags must retain
 // their original version so the version center opens the matching release.
 startup=desktopReleaseLinks(startup);
-startup=once(startup, "  {version:'5.3.2',date:", "  {version:'7.6.1',package:2,date:'2026-12-05',tag:'"+desktopTag+"',title:['年終與調薪總表','Year-end and raise tables'],items:[['年終可逐級比較實領，調薪可跨年度比較七個自訂級距。','Compare net bonuses by grade and seven customizable raise bands across years.']]},\n  {version:'7.6.0',package:1,date:'2026-12-04',tag:'v7.6.0-desktop.1',title:['三套介面共用帳本','Three views, one ledger'],items:[['新增 7.0 與 6.0 介面，可切回 5.0 桌面工具，沿用 Schema 15。','Adds the 7.0 and 6.0 interfaces alongside the classic desktop tools on Schema 15.']]},\n  {version:'5.3.2',date:");
+startup=once(startup, "  {version:'5.3.2',date:", "  {version:'7.6.1',package:3,date:'2026-12-05',tag:'"+desktopTag+"',title:['Mac M 系列更新','Apple Silicon update'],items:[['Mac 可離線使用三套介面，並共用年終與調薪總表。','All three views and annual pay tables are available offline on Apple Silicon.']]},\n  {version:'7.6.1',package:2,date:'2026-12-05',tag:'v7.6.1-desktop.2',title:['年終與調薪總表','Year-end and raise tables'],items:[['年終可逐級比較實領，調薪可跨年度比較七個自訂級距。','Compare net bonuses by grade and seven customizable raise bands across years.']]},\n  {version:'7.6.0',package:1,date:'2026-12-04',tag:'v7.6.0-desktop.1',title:['三套介面共用帳本','Three views, one ledger'],items:[['新增 7.0 與 6.0 介面，可切回 5.0 桌面工具，沿用 Schema 15。','Adds the 7.0 and 6.0 interfaces alongside the classic desktop tools on Schema 15.']]},\n  {version:'5.3.2',date:");
 startup=once(startup,'SalaryMateReleaseHistory.render(APP_VERSION)', 'SalaryMateReleaseHistory.render('+JSON.stringify(pkg.version)+')');
 startup=once(startup,'        if (encrypted) payload = await', '        payload = window.SalaryMateShell.completeExport(payload);\n        if (encrypted) payload = await');
 startup=once(startup,'        commitBackupImport(planned.next);', '        window.SalaryMateShell.commitImport(form.elements.mode.value);\n        commitBackupImport(planned.next);');

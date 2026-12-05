@@ -127,9 +127,11 @@ try {
       assert.deepEqual(info.errors.filter(x => /script-src|Uncaught/.test(x)), [], code);
       const windowsInstaller = 'https://github.com/sparcgx/SalaryMate/releases/download/v7.6.1-desktop.2/SalaryMate_v7.6.1_win_x64.exe';
       await until(`document.querySelector('#salarymate-release-notes a')?.href === ${JSON.stringify(windowsInstaller)}`);
+      const macInstaller = 'https://github.com/sparcgx/SalaryMate/releases/download/v7.6.1-desktop.3/SalaryMate_v7.6.1_mac_arm64.dmg';
+      assert.equal(await evaluate(`document.querySelector('#salarymate-release-notes a[href$=".dmg"]')?.href`),macInstaller);
       if (code === 'v5') {
         assert.equal(await evaluate(`document.querySelector('.app-downloads a[href$=".exe"]')?.href`),windowsInstaller);
-        assert.match(await evaluate(`document.querySelector('.app-downloads a[href$=".dmg"]')?.href`),/v5\.3\.2-desktop\.1/);
+        assert.equal(await evaluate(`document.querySelector('.app-downloads a[href$=".dmg"]')?.href`),macInstaller);
       }
       console.log('PASS', code, width + 'x' + height);
     }
@@ -195,7 +197,7 @@ try {
   console.log('PASS separate year-end and raise pages, seven editable levels, threshold, empty/zero, company ledger and cross-view saves');
   const src = await evaluate(`(async()=>{const file=await SalaryMateWeb.standalone();const b=await crypto.subtle.digest('SHA-256', await file.arrayBuffer());
     return [file.size,[...new Uint8Array(b)].map(n=>n.toString(16).padStart(2,'0')).join('')]})()`);
-  assert.deepEqual(src,[33711623,'702a336d5631b9d3cfe7ef8ad97fd47b63d2467f46699da067e2f63ab863d21f']);
+  assert.deepEqual(src,[33711623,'785ace7e720d6ef8d3a3a87d81c290d51763ecfd130845ebf0f8f5e82f735739']);
   console.log('PASS self-contained HTML export, including all artwork');
   await until('navigator.serviceWorker.controller && navigator.serviceWorker.controller.state==="activated"');
   const cache = await evaluate(`(async()=>{const c=await caches.open('salarymate-v5-full-${web.build}');return (await c.keys()).length})()`);
