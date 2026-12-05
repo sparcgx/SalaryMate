@@ -1,4 +1,4 @@
-const CACHE='salarymate-v5-full-7.6.1-362a29b3db51';
+const CACHE='salarymate-v5-full-7.6.1-31b71d25c1df';
 const BASE=new URL('./',self.location.href);
 const SCENE_CACHE='salarymate-v5-backgrounds-r79';
 const SCENES=new Map(['canyon','forest','harbor','aurora','sky','macaron'].map(id=>[id,new URL(`./art/background-${id}-r79.webp`,BASE).href]));
@@ -38,7 +38,7 @@ self.addEventListener('message',event=>{
 });
 const LOCALES=[];
 const STOCKS=[];
-const SHELL=["./","./index.html","./manifest.webmanifest","./icons/icon-192.png","./icons/icon-512.png","./v7.6-362a29b3db51/v7.js","./v7.6-362a29b3db51/v6.js","./v7.6-362a29b3db51/v5.js","./v7.6-362a29b3db51/shell.js","./v7.6-362a29b3db51/web-view.js","./v7.6-362a29b3db51/web-host.js","./v7.6-362a29b3db51/recipe.json"];
+const SHELL=["./","./index.html","./manifest.webmanifest","./icons/icon-192.png","./icons/icon-512.png","./v7.6-31b71d25c1df/v7.js","./v7.6-31b71d25c1df/v6.js","./v7.6-31b71d25c1df/v5.js","./v7.6-31b71d25c1df/shell.js","./v7.6-31b71d25c1df/web-view.js","./v7.6-31b71d25c1df/web-host.js","./v7.6-31b71d25c1df/recipe.json"];
 const OPTIONAL=["./legal-data.js?v=5.3.2-release1","./reference-data.js?v=5.3.2-release1","./reference-tools.js?v=5.3.2-release1"];
 const STYLE_PACKS=["./styles.css?v=5.3.2-release1","./ornate-flight.js?v=5.3.2-release1"];
 const VERSIONED_URLS=new Set([...SHELL,...STOCKS,...LOCALES,...OPTIONAL,...STYLE_PACKS].filter(path=>path.includes('?v=')||path.startsWith('./v7.6-')).map(path=>new URL(path,BASE).href));
