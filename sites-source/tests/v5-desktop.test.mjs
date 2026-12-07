@@ -79,8 +79,15 @@ test('snapshot contains current calendar, every offline scene and original payro
  assert.match(await read('native-desktop/www/app.js'),/officeCalendarBadge/);
  const startup=await read('native-desktop/www/startup.js'),history=await read('dist/dev/v5.0.0-dev.2/release-history.js');
  for(const [,tag]of history.matchAll(/tag:'([^']+)'/g))assert.ok(startup.includes(`tag:'${tag}'`),'Historical release remains exact: '+tag);
- assert.ok(startup.includes('releases/download/v7.6.1-desktop.2/SalaryMate_v7.6.1_win_x64.exe'));
- assert.ok(startup.includes('releases/download/v7.6.1-desktop.3/SalaryMate_v7.6.1_mac_arm64.dmg'));
+ const tag='v'+manifest.version+'-desktop.'+manifest.desktopRelease;
+ const hostFile=manifest.files.find(f=>f.path.endsWith('/web-host.js'));
+ const host=await read('native-desktop/www/'+hostFile.path);
+ for(const file of ['win_x64.exe','mac_arm64.dmg']){
+  const suffix=tag+'/SalaryMate_v'+manifest.version+'_'+file;
+  assert.ok(startup.includes('releases/download/'+suffix));
+  assert.ok(host.includes(suffix));
+ }
+ assert.ok(startup.includes("package:3,date:'2026-12-05',tag:'v7.6.1-desktop.3'"));
 });
 test('desktop scripts pass syntax and exact CSP without enabling Node in renderer',async()=>{
  const html=await read('native-desktop/www/index.html'),manifest=JSON.parse(await read('native-desktop/www/desktop-asset-manifest.json'));
@@ -114,7 +121,7 @@ test('installer settings retain profile, target Windows x64 / Mac arm64, and exp
  assert.equal(pkg.build.nsis.deleteAppDataOnUninstall,false);assert.equal(pkg.build.nsis.runAfterFinish,false);
  assert.equal(pkg.build.mac.identity,'-');assert.equal(pkg.build.mac.notarize,false);
  const flow=await read('.github/workflows/salarymate-desktop.yml');assert.match(flow,/os: macos-15/);assert.match(flow,/arch: arm64/);assert.doesNotMatch(flow,/playwright|puppeteer|xvfb/i);
- assert.doesNotMatch(flow,/os: windows-/);assert.ok(flow.includes(`tag=v${pkg.version}-desktop.${pkg.desktopRelease}`));
+ assert.match(flow,/os: windows-2022\s+platform: win\s+arch: x64/);assert.doesNotMatch(flow,/gh release download/);assert.ok(flow.includes(`tag=v${pkg.version}-desktop.${pkg.desktopRelease}`));
 });
 
 test('binary bridge rejects invalid/shared/oversized input and preserves typed-array slices after cloning',()=>{

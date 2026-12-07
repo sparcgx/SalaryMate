@@ -40,7 +40,35 @@ async function check(archive,report){
   await fs.writeFile(report,JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));
  }finally{await fs.rm(temp,{recursive:true,force:true});}
 }
+async function checkPublishedDelta(archive,metaFile,expectedTag,report){
+ assert.ok(process.versions.electron);
+ const {checkedManifest,createContentService,verifyDirectory}=require(path.join(archive,'src/content-updates.cjs'));
+ const base=checkedManifest(JSON.parse(await fs.readFile(path.join(archive,'content-manifest.json'),'utf8')));
+ assert.equal(base.tag,expectedTag);
+ const metadata=JSON.parse(await fs.readFile(metaFile,'utf8'));
+ const userData=await fs.mkdtemp(path.join(os.tmpdir(),'salarymate-release-delta-'));
+ try{
+  const config={userData,baseDirectory:archive,runtimeId:base.runtimeId};
+  const service=createContentService(config);await service.start();
+  const release={tag:metadata.tag,contentAssets:metadata.packages};
+  const {kind,asset}=service.choose(metadata,release);
+  assert.equal(kind,'content');assert.equal(asset.delta,true);
+  assert.equal(asset.baseTag,base.tag);assert.equal(asset.baseContentHash,base.contentHash);
+  await service.stage(path.join(path.dirname(metaFile),asset.name),asset);
+  const next=createContentService(config),active=await next.start();
+  assert.equal(active.manifest.tag,metadata.tag);assert.equal(active.manifest.contentHash,metadata.contentHash);
+  await verifyDirectory(active.directory,active.manifest);
+  await next.ready();assert.equal(next.status().canRollback,true);
+  await next.rollback();
+  const restored=await createContentService(config).start();
+  assert.equal(restored.manifest.tag,base.tag);assert.equal(restored.manifest.contentHash,base.contentHash);
+  const result={platform:process.platform,arch:process.arch,from:base.tag,to:metadata.tag,asset:asset.name,
+   size:asset.size,sha256:asset.sha256,contentHash:metadata.contentHash,verified:true,rollback:true,sourceCommit:process.env.GITHUB_SHA};
+  await fs.writeFile(report,JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));
+ }finally{await fs.rm(userData,{recursive:true,force:true});}
+}
 async function main(){
+ if(process.argv[2]==='--release-delta')return checkPublishedDelta(...process.argv.slice(3));
  if(process.argv[2]==='--child')return check(path.resolve(process.argv[3]),path.resolve(process.argv[4]));
  const arch=process.argv[2];assert.ok(['x64','arm64'].includes(arch));
  const root=path.resolve(__dirname,'..'),win=process.platform==='win32';

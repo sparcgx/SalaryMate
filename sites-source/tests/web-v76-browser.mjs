@@ -109,6 +109,43 @@ async function switchUi(code) {
   await evaluate('window.SalaryMateShell.switchTo(' + JSON.stringify(code) + ')');
   await until('window.SalaryMateShell?.current===' + JSON.stringify(code) + ' && (document.querySelector("#mainViewport, #mainContent")?.children.length > 0)');
 }
+async function click(selector) {
+  await until('!!document.querySelector('+JSON.stringify(selector)+')');
+  await evaluate('document.querySelector('+JSON.stringify(selector)+').click()');
+}
+async function verifyStandalone() {
+  assert.ok(process.env.SALARYMATE_OFFLINE_HTML,'Pass the standalone HTML file to test');
+  const fileUrl = pathToFileURL(process.env.SALARYMATE_OFFLINE_HTML);
+  fileUrl.searchParams.set('ui','v5');
+  await command('Network.enable');
+  await command('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
+  await command('Page.navigate',{url:fileUrl.href});
+  await until('window.SalaryMateShell?.current==="v5" && document.querySelector("#mainContent")?.children.length');
+  await click('[data-tab="tax"]');
+  await click('[data-v5="annual-tab"][data-value="tools"]');
+  await click('[data-salary-tab="yearend"]');
+  await until('document.querySelector("[data-salary-tab=yearend]")?.getAttribute("aria-selected")==="true"');
+  await evaluate(`(()=>{
+    const data=JSON.parse(SalaryMateData.exportPayload());
+    data.companies=[{id:'offline-co',name:'單檔測試公司',isCurrent:true,employmentMode:'monthly',baseSalary:42000,workHoursPerDay:8}];
+    data.records=[{id:'offline-salary',companyId:'offline-co',year:2026,month:9,baseSalary:42000}];
+    const transfer=new DataTransfer();transfer.items.add(new File([JSON.stringify(data)],'qa.json',{type:'application/json'}));
+    const input=document.getElementById('jsonImport');input.files=transfer.files;
+    input.dispatchEvent(new Event('change',{bubbles:true}));return true;
+  })()`);
+  await click('#backupImportForm [data-action="confirm-action"]:not(:disabled)');
+  const record='JSON.parse(localStorage.getItem("salarymate_v5_full_state")).records.find(r=>r.id==="offline-salary")?.baseSalary===42000';
+  await until(record);
+  for(const code of ['v6','v7','v5']){
+    await switchUi(code);
+    assert.equal(await evaluate(record),true,code);
+    assert.deepEqual(await evaluate('__issues.filter(x => /script-src|Uncaught/.test(x))'),[],code);
+  }
+  const exported=await evaluate('JSON.parse(SalaryMateData.exportPayload()).records.find(r=>r.id==="offline-salary")');
+  assert.equal(exported.companyId,'offline-co');assert.equal(exported.baseSalary,42000);
+  console.log('PASS single HTML from disk, offline 5 → 6 → 7 → 5, JSON file import, persisted salary, export and CSP');
+}
+
 async function verify() {
   const target = (await command('Target.createTarget', {url:'about:blank'})).targetId;
   sessionId = (await command('Target.attachToTarget', {targetId:target, flatten:true})).sessionId;
@@ -118,6 +155,7 @@ async function verify() {
     addEventListener('error', e=>{if(e.message)__issues.push(e.message)});
     addEventListener('securitypolicyviolation', e=>__issues.push(e.violatedDirective+' '+e.blockedURI));
   `});
+  if(process.argv.includes('--single-file'))return verifyStandalone();
   await command('Page.navigate', {url:origin + prefix});
   await until('document.readyState==="complete"');
   await evaluate('navigator.serviceWorker.register("./sw.js",{scope:"./"}).then(()=>true)');
@@ -194,9 +232,9 @@ async function verify() {
       assert.ok(info.count > 5, code);
       assert.ok(info.scroll <= info.width + 2, code + ' horizontal overflow ' + JSON.stringify(info));
       assert.deepEqual(info.errors.filter(x => /script-src|Uncaught/.test(x)), [], code);
-      const windowsInstaller = 'https://github.com/sparcgx/SalaryMate/releases/download/v7.6.1-desktop.2/SalaryMate_v7.6.1_win_x64.exe';
+      const windowsInstaller = 'https://github.com/sparcgx/SalaryMate/releases/download/v7.6.1-desktop.4/SalaryMate_v7.6.1_win_x64.exe';
       await until(`document.querySelector('#salarymate-release-notes a')?.href === ${JSON.stringify(windowsInstaller)}`);
-      const macInstaller = 'https://github.com/sparcgx/SalaryMate/releases/download/v7.6.1-desktop.3/SalaryMate_v7.6.1_mac_arm64.dmg';
+      const macInstaller = 'https://github.com/sparcgx/SalaryMate/releases/download/v7.6.1-desktop.4/SalaryMate_v7.6.1_mac_arm64.dmg';
       assert.equal(await evaluate(`document.querySelector('#salarymate-release-notes a[href$=".dmg"]')?.href`),macInstaller);
       if (code === 'v5') {
         assert.equal(await evaluate(`document.querySelector('.app-downloads a[href$=".exe"]')?.href`),windowsInstaller);
@@ -211,10 +249,6 @@ async function verify() {
     employmentMode:'monthly',baseSalary:37000,employmentStartDate:'2020-02-24'}], records:[], salaryAdjustments:[],
     yearEndEstimates:[],uiPreferences:{companyFilter:'qa-bands',selectedYear:2026}}))`);
   await command('Page.navigate',{url:origin+prefix+'?ui=v7'});
-  async function click(selector) {
-    await until('!!document.querySelector('+JSON.stringify(selector)+')');
-    await evaluate('document.querySelector('+JSON.stringify(selector)+').click()');
-  }
   async function payroll(code,kind) {
     const tab=kind==='bonus'?'yearend':'raises';
     if(code==='v7') {
@@ -278,18 +312,7 @@ async function verify() {
   await switchUi('v7');
   assert.equal((await ledger()).companies.find(c=>c.id==='qa-bands').annualPayTables.years[2025].raise.bands[0][0],500);
   console.log('PASS installed worker, core cache, offline 6 → 5 → 7 switching and saved payroll');
-  if (process.env.SALARYMATE_OFFLINE_HTML) {
-    const fileUrl = pathToFileURL(process.env.SALARYMATE_OFFLINE_HTML);
-    fileUrl.searchParams.set('ui', 'v5');
-    await command('Page.navigate',{url:fileUrl.href});
-    await until('window.SalaryMateShell?.current==="v5" && document.querySelector("#mainContent")?.children.length');
-    await click('[data-tab="tax"]');
-    await click('[data-v5="annual-tab"][data-value="tools"]');
-    await click('[data-salary-tab="yearend"]');
-    await until('document.querySelector("[data-salary-tab=yearend]")?.getAttribute("aria-selected")==="true"');
-    assert.deepEqual(await evaluate('__issues.filter(x => /script-src|Uncaught/.test(x))'), []);
-    console.log('PASS downloaded standalone HTML opens from disk offline with working 5.0 payroll navigation and CSP');
-  }
+  if (process.env.SALARYMATE_OFFLINE_HTML) await verifyStandalone();
 
 }
 try {

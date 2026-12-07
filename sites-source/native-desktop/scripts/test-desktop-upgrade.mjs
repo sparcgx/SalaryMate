@@ -76,33 +76,39 @@ async function launch() {
     await Promise.race([closed,sleep(10000,undefined,{ref:false}).then(()=>{throw Error('Application did not quit');})]);
   }};
 }
-async function install(file, previous) {
+async function install(file, stage, version) {
   if(!mac) {execFileSync(file,['/S','/D='+installDir],{timeout:150000,windowsHide:true});return;}
-  const mount=path.join(temp,previous?'old-volume':'new-volume');
+  const mount=path.join(temp,stage+'-volume');
   await mkdir(mount);await mkdir(installDir,{recursive:true});
   execFileSync('hdiutil',['verify',file],{timeout:150000});
   execFileSync('hdiutil',['attach','-readonly','-nobrowse','-mountpoint',mount,file],{timeout:120000});
   try {
-    if(!previous) await rename(bundle,path.join(installDir,'previous-SalaryMate.app'));
+    if(stage!=='classic') await rename(bundle,path.join(temp,'replaced-for-'+stage));
     execFileSync('ditto',[path.join(mount,'SalaryMate.app'),bundle],{timeout:120000});
   } finally {execFileSync('hdiutil',['detach',mount],{timeout:60000});}
   const plist=path.join(bundle,'Contents','Info.plist');
   const value=name=>execFileSync('plutil',['-extract',name,'raw','-o','-',plist],{encoding:'utf8'}).trim();
   assert.equal(value('CFBundleIdentifier'),'com.salarymate.personal.desktop');
-  assert.equal(value('CFBundleShortVersionString'),previous?'5.3.2':pkg.version);
-  if(!previous) {
+  assert.equal(value('CFBundleShortVersionString'),version);
+  if(stage==='current') {
     assert.equal(value('CFBundleVersion'),pkg.build.buildVersion);
     assert.match(value('LSMinimumSystemVersion'),/^13(?:\.0){1,2}$/);
     execFileSync('codesign',['--verify','--deep','--strict',bundle],{timeout:120000});
   }
 }
-const releaseUrl='https://api.github.com/repos/sparcgx/SalaryMate/releases/tags/v5.3.2-desktop.1';
-const release=await fetch(releaseUrl,{headers:{'User-Agent':'SalaryMate-Desktop-QA',Authorization:'Bearer '+process.env.GITHUB_TOKEN}});
-assert.ok(release.ok);
-const baseline=updates.releaseInfo(await release.json(),process.platform,process.arch).asset;
-const oldInstaller=path.join(temp,baseline.name);
-await updates.downloadVerified(baseline,oldInstaller);
-await install(oldInstaller,true);
+async function installReleased(tag,stage,version){
+  const url='https://api.github.com/repos/sparcgx/SalaryMate/releases/tags/'+tag;
+  const response=await fetch(url,{headers:{'User-Agent':'SalaryMate-Desktop-QA',Authorization:'Bearer '+process.env.GITHUB_TOKEN}});
+  assert.ok(response.ok,'Unable to locate '+tag);
+  const release=updates.releaseInfo(await response.json(),process.platform,process.arch);
+  assert.ok(release?.asset,'Missing published installer for '+tag);
+  const folder=path.join(temp,stage);await mkdir(folder);
+  const file=path.join(folder,release.asset.name);await updates.downloadVerified(release.asset,file);
+  await install(file,stage,version);
+}
+const previousTag=mac?'v7.6.1-desktop.3':'v7.6.1-desktop.2';
+const currentTag='v'+pkg.version+'-desktop.'+pkg.desktopRelease;
+await installReleased('v5.3.2-desktop.1','classic','5.3.2');
 let app=await launch();
 await until(()=>app.evaluate('Boolean(window.SalaryMateData?.exportPayload)'), 'Classic app did not initialize');
 await app.evaluate(`(() => {
@@ -112,8 +118,21 @@ await app.evaluate(`(() => {
   data.futureField={memo:'retained'}; localStorage.setItem('${key}',JSON.stringify(data)); return true;
 })()`);
 await app.quit();
-await install(path.resolve('release','SalaryMate_v'+pkg.version+(mac?'_mac_arm64.dmg':'_win_x64.exe')),false);
+await installReleased(previousTag,'previous',pkg.version);
 app=await launch();
+await until(()=>app.evaluate('Boolean(window.SalaryMateData?.exportPayload)'), 'Previous app did not open the migrated ledger');
+assert.equal(await app.evaluate('SalaryMateDesktop.updateState().then(s=>s.current.tag)'),previousTag);
+assert.deepEqual(await app.evaluate(`(()=>{const d=JSON.parse(localStorage.getItem('${key}'));return [d.records[0].id,d.futureField.memo]})()`),['salary01','retained']);
+await app.quit();
+const oldArchive=mac?path.join(bundle,'Contents','Resources','app.asar'):path.join(installDir,'resources','app.asar');
+execFileSync(exe,[path.resolve('scripts/test-packaged-updates.cjs'),'--release-delta',oldArchive,
+  path.resolve('release','SalaryMate_v'+pkg.version+'_content.json'),previousTag,
+  path.resolve('release','release-delta-'+process.platform+'-'+process.arch+'.json')],
+  {env:{...process.env,ELECTRON_RUN_AS_NODE:'1'},stdio:'inherit',timeout:150000});
+await install(path.resolve('release','SalaryMate_v'+pkg.version+(mac?'_mac_arm64.dmg':'_win_x64.exe')),'current',pkg.version);
+app=await launch();
+await until(()=>app.evaluate('Boolean(window.SalaryMateDesktop?.updateState)'), 'Updated app bridge unavailable');
+assert.equal(await app.evaluate('SalaryMateDesktop.updateState().then(s=>s.current.tag)'),currentTag);
 const visited=[];
 for (const ui of ['v5','v7','v6','v5']) {
   if (visited.length) await app.evaluate(`setTimeout(()=>SalaryMateShell.switchTo('${ui}'),25);true`);
@@ -124,6 +143,14 @@ for (const ui of ['v5','v7','v6','v5']) {
     return [data.schemaVersion,data.companies[0].id,data.records[0].id,data.records[0].nightAllowance,data.futureField.memo];
   })()`);
   assert.deepEqual(record,[15,'comp_demo_tw','salary01',500,'retained']);
+  if(ui==='v6'||ui==='v7') {
+    const result=await app.evaluate(`(()=>{
+      const trades=[['buy',2,40],['sell',1,60]].map(([type,quantity,price],i)=>({id:'t'+i,assetId:'a',date:'2026-01-0'+(i+1),fx:1,type,quantity,price}));
+      const p=SalaryMatePortfolio.calculate({stockPortfolio:{assets:[{id:'a',currency:'TWD'}],transactions:trades},investmentRecords:[]},2026);
+      return [p.holdings[0].quantity,p.totalCostTwd,p.yearRealizedTwd];
+    })()`);
+    assert.deepEqual(result,[1,40,20]);
+  }
   if(ui==='v7') {
     await app.evaluate(`document.querySelector('[data-nav="payroll"],[data-nav="payroll:ledger"]').click();true`);
     await app.evaluate(`document.querySelector('[data-nav="payroll:yearend"]').click();true`);
@@ -149,6 +176,6 @@ await until(()=>app.evaluate("!!document.querySelector('#publicReferenceTools [d
 const fx=await app.evaluate("fetch('/api/reference/fx?date=2026-11-02&base=USD&quote=TWD').then(async r=>({status:r.status,body:await r.json()}))");
 assert.equal(fx.status,200,JSON.stringify(fx)); assert.ok(fx.body.rate>0);
 await app.quit();
-await writeFile(mac?'release/mac-upgrade.json':'release/windows-upgrade.json',JSON.stringify({from:'5.3.2',to:pkg.version,visited,schema:15,
+await writeFile(mac?'release/mac-upgrade.json':'release/windows-upgrade.json',JSON.stringify({from:'v5.3.2-desktop.1',previousTag,to:currentTag,optimizedFifo:true,visited,schema:15,
   yearEndTable:true,raiseTableEdit:true,retainedSalary:true,retainedUnknownField:true,nativeQuickEntry:true,classicFxDialog:true,fxDate:fx.body.date,fxSource:fx.body.source,
   sourceCommit:process.env.GITHUB_SHA,environment:mac?'macOS '+os.release()+' arm64 GitHub-hosted runner, mounted DMGs and Electron renderer':'Windows Server 2022 GitHub-hosted runner, real NSIS upgrade and Electron renderer'},null,2)+'\n');

@@ -25,6 +25,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - os: windows-2022
+            platform: win
+            arch: x64
           - os: macos-15
             platform: mac
             arch: arm64
@@ -44,27 +47,30 @@ jobs:
           cache: npm
           cache-dependency-path: sites-source/native-desktop/package-lock.json
       - name: Confirm Apple Silicon build host
+        if: matrix.platform == 'mac'
         run: test "$(uname -m)" = arm64
       - run: npm ci --ignore-scripts --no-audit --no-fund
-      - name: Fetch verified previous content package for delta generation
+      - name: Fetch both published content baselines for delta generation
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: node scripts/prepare-content-base.cjs
+          SALARYMATE_CONTENT_BASE_DIR: ${{ runner.temp }}/salarymate-content-bases
+        run: node scripts/prepare-content-base.cjs v7.6.1-desktop.2 v7.6.1-desktop.3
       - run: npm run assets
         env:
-          SALARYMATE_CONTENT_BASE: .content-base.smupdate
+          SALARYMATE_CONTENT_BASE_DIR: ${{ runner.temp }}/salarymate-content-bases
       - run: npm test
       - run: npm run package -- --${{ matrix.platform }} --${{ matrix.arch }}
       - run: npm run verify -- ${{ matrix.arch }}
       - name: Verify delta and full updates from the actual packaged application
         run: npm run test:packaged -- ${{ matrix.arch }}
-      - name: Mount both DMGs, upgrade from v5.3.2 and exercise the three Mac interfaces
+      - name: Upgrade a real ledger through both previous installers and verify the released delta
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/test-desktop-upgrade.mjs
       - name: Measure synthetic file pipeline (no GUI)
         run: npm run benchmark -- release/performance-${{ matrix.platform }}-${{ matrix.arch }}.json
       - name: Upload runtime-free content packages
+        if: matrix.platform == 'win'
         uses: actions/upload-artifact@v4
         with:
           name: SalaryMate-v7.6.1-content
@@ -81,12 +87,14 @@ jobs:
           compression-level: 0
           retention-days: 90
           path: |
+            sites-source/native-desktop/release/*.exe
             sites-source/native-desktop/release/*.dmg
             sites-source/native-desktop/release/SHA256SUMS-*.txt
             sites-source/native-desktop/release/verification-*.json
             sites-source/native-desktop/release/performance-*.json
             sites-source/native-desktop/release/packaged-update-*.json
-            sites-source/native-desktop/release/mac-upgrade.json
+            sites-source/native-desktop/release/*-upgrade.json
+            sites-source/native-desktop/release/release-delta-*.json
   publish:
     needs: package
     runs-on: ubuntu-latest
@@ -99,6 +107,16 @@ jobs:
           pattern: SalaryMate-v7.6.1-*
           path: desktop-release
           merge-multiple: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build and open the single HTML offline in Chrome
+        env:
+          SALARYMATE_OFFLINE_HTML: ${{ github.workspace }}/desktop-release/SalaryMate_v7.6.1_offline.html
+        run: |
+          python3 sites-source/releases/web/v7.6.1/build.py "$SALARYMATE_OFFLINE_HTML"
+          node sites-source/tests/web-v76-browser.mjs --single-file
+          (cd desktop-release && sha256sum SalaryMate_v7.6.1_offline.html > SHA256SUMS-offline.txt)
       - name: Publish verified desktop installers
         shell: bash
         env:
@@ -106,15 +124,30 @@ jobs:
         run: |
           current=$(gh api repos/"$GITHUB_REPOSITORY"/git/ref/heads/dev/v5.0.0-dev.2 --jq .object.sha)
           test "$current" = "$GITHUB_SHA" || { echo "Source advanced; do not publish stale installers." >&2; exit 1; }
-          tag=v7.6.1-desktop.3
+          tag=v7.6.1-desktop.4
           if gh release view "$tag" >/dev/null 2>&1; then
             echo 'This desktop release already exists. Use a new build/tag for changed installers.' >&2
             exit 1
           fi
-          # Older Windows clients fall back to the last compatible installer before applying shared content.
-          previous=v7.6.1-desktop.2
-          exe=SalaryMate_v7.6.1_win_x64.exe
-          gh release download "$previous" --pattern "$exe" --dir desktop-release
-          printf '%s  %s\n' '720a2e1e1bd06b969de9f2c2d0e50fd06c31df36144cd9fafc733200ef0ae3d8' "$exe" > desktop-release/SHA256SUMS-win32-x64.txt
-          (cd desktop-release && sha256sum --check SHA256SUMS-win32-x64.txt)
-          gh release create "$tag" desktop-release/* --target "$GITHUB_SHA" --title 'SalaryMate v7.6.1 · Mac M 系列年終與調薪總表' --notes-file sites-source/native-desktop/RELEASE-NOTES.md
+          (cd desktop-release && sha256sum --check SHA256SUMS-win32-x64.txt SHA256SUMS-darwin-arm64.txt)
+          node <<'NODE'
+          const fs=require('node:fs'), assert=require('node:assert/strict'), crypto=require('node:crypto');
+          const dir='desktop-release/', read=name=>JSON.parse(fs.readFileSync(dir+name));
+          const win=read('verification-win32-x64.json'), mac=read('verification-darwin-arm64.json');
+          const meta=read('SalaryMate_v7.6.1_content.json');
+          assert.equal(meta.tag,'v7.6.1-desktop.4');
+          for(const platform of [win,mac]){
+            assert.equal(platform.sourceCommit,process.env.GITHUB_SHA);
+            assert.equal(platform.desktopBuild,7060104);
+            assert.equal(platform.runtimeId,meta.runtimeId);
+            assert.equal(platform.contentHash,meta.contentHash);
+          }
+          assert.deepEqual(meta.packages.filter(p=>p.kind==='delta').map(p=>p.baseTag).sort(),['v7.6.1-desktop.2','v7.6.1-desktop.3']);
+          assert.equal(meta.packages.filter(p=>p.kind==='full').length,1);
+          for(const pkg of meta.packages){
+            const bytes=fs.readFileSync(dir+pkg.name);
+            assert.equal(bytes.length,pkg.size);
+            assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),pkg.sha256);
+          }
+          NODE
+          gh release create "$tag" desktop-release/* --target "$GITHUB_SHA" --title 'SalaryMate v7.6.1 · Windows 與 Mac 效能更新（封裝 4）' --notes-file sites-source/native-desktop/RELEASE-NOTES.md

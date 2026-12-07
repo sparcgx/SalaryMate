@@ -30,18 +30,21 @@ async function buildContent(root){
  async function write(name,bytes,extra){await fs.writeFile(path.join(out,name),bytes);packages.push({name,size:bytes.length,sha256:hash(bytes),...extra});}
  const full=encodePackage(manifest,entries);
  await write(prefix+'.smupdate',full,{kind:'full'});
- const baseFile=process.env.SALARYMATE_CONTENT_BASE;
- if(baseFile){
-  let baseBytes;try{baseBytes=await fs.readFile(baseFile);}catch(e){if(e.code!=='ENOENT')throw e;}
-  if(baseBytes){
-   const previous=decodePackage(baseBytes),old=previous.manifest;
-   if(previous.base)throw Error('Baseline must be a full content package');
-   if(old.runtimeId===runtimeId&&compare(old.tag,tag)<0){
-    const changed=new Map([...entries].filter(([key,b])=>!old.files.some(f=>f.path===key&&f.bytes===b.length&&f.sha256===hash(b))));
-    const delta=encodePackage(manifest,changed,{tag:old.tag,contentHash:old.contentHash});
-    await write(prefix+'_from_'+old.tag+'.smupdate',delta,{kind:'delta',baseTag:old.tag,baseContentHash:old.contentHash});
-   }
-  }
+ const directory=process.env.SALARYMATE_CONTENT_BASE_DIR,legacyFile=process.env.SALARYMATE_CONTENT_BASE;
+ let baseFiles=[];
+ if(directory){
+  baseFiles=(await fs.readdir(directory)).filter(name=>name.endsWith('.smupdate')).sort().map(name=>path.join(directory,name));
+ }else if(legacyFile){
+  try{await fs.access(legacyFile);baseFiles=[legacyFile];}catch(e){if(e.code!=='ENOENT')throw e;}
+ }
+ for(const file of baseFiles){
+  const previous=decodePackage(await fs.readFile(file)),old=previous.manifest;
+  if(previous.base)throw Error('Baseline must be a full content package');
+  if(old.runtimeId!==runtimeId||compare(old.tag,tag)>=0)continue;
+  const hashes=new Map(old.files.map(f=>[f.path,f.sha256]));
+  const changed=new Map(files.filter(f=>hashes.get(f.path)!==f.sha256).map(f=>[f.path,entries.get(f.path)]));
+  const delta=encodePackage(manifest,changed,{tag:old.tag,contentHash:old.contentHash});
+  await write(prefix+'_from_'+old.tag+'.smupdate',delta,{kind:'delta',baseTag:old.tag,baseContentHash:old.contentHash});
  }
  const metadata={format:FORMAT,tag,version:version(tag).slice(0,3).join('.'),runtimeId,contentHash:manifest.contentHash,schema:15,packages};
  await fs.writeFile(path.join(out,prefix+'.json'),JSON.stringify(metadata,null,2)+'\n');

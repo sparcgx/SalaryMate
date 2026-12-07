@@ -15,11 +15,16 @@ async function cachedCoreFile(path, integrity, previous) {
     const bytes = await response.clone().arrayBuffer();
     const hash = await bodyHash(bytes);
     if (hash === integrity) return response;
-    // In the first upgrade from the full-view format, the two large views
-    // only replace their duplicated FIFO function with a shared function call.
+    // Apply small release-specific edits against the exact verified source.
     if (!patch || patch.from !== hash || patch.to !== integrity) continue;
-    const blob = new Blob([bytes.slice(0, patch.offset), patch.insert,
-      bytes.slice(patch.offset + patch.remove)], {type: 'text/javascript;charset=utf-8'});
+    const parts = [];
+    let cursor = 0;
+    for (const edit of patch.edits) {
+      parts.push(bytes.slice(cursor, edit.offset), edit.insert);
+      cursor = edit.offset + edit.remove;
+    }
+    parts.push(bytes.slice(cursor));
+    const blob = new Blob(parts, {type: 'text/javascript;charset=utf-8'});
     if (await bodyHash(await blob.arrayBuffer()) === integrity) {
       return new Response(blob, {headers: {'X-Content-Type-Options': 'nosniff'}});
     }
