@@ -1,4 +1,4 @@
-const CACHE='salarymate-v5-full-7.6.1-634e362dc087';
+const CACHE='salarymate-v5-full-7.6.1-bd70651069f7';
 const BASE=new URL('./',self.location.href);
 const SCENE_CACHE='salarymate-v5-backgrounds-r79';
 const SCENES=new Map(['canyon','forest','harbor','aurora','sky','macaron'].map(id=>[id,new URL(`./art/background-${id}-r79.webp`,BASE).href]));
@@ -38,7 +38,7 @@ self.addEventListener('message',event=>{
 });
 const LOCALES=[];
 const STOCKS=[];
-const SHELL=["./","./index.html","./manifest.webmanifest","./icons/icon-192.png","./icons/icon-512.png","./v7.6-634e362dc087/v7.js","./v7.6-634e362dc087/v6.js","./v7.6-634e362dc087/v5.js","./v7.6-634e362dc087/shell.js","./v7.6-634e362dc087/web-view.js","./v7.6-634e362dc087/web-host.js","./v7.6-634e362dc087/recipe.json"];
+const SHELL=["./","./index.html","./manifest.webmanifest","./icons/icon-192.png","./icons/icon-512.png","./v7.6-bd70651069f7/v7.js","./v7.6-bd70651069f7/v6.js","./v7.6-bd70651069f7/v5.js","./v7.6-bd70651069f7/shell.js","./v7.6-bd70651069f7/web-view.js","./v7.6-bd70651069f7/web-host.js","./v7.6-bd70651069f7/recipe.json"];
 const OPTIONAL=["./legal-data.js?v=5.3.2-release1","./reference-data.js?v=5.3.2-release1","./reference-tools.js?v=5.3.2-release1"];
 const STYLE_PACKS=["./styles.css?v=5.3.2-release1","./ornate-flight.js?v=5.3.2-release1"];
 const VERSIONED_URLS=new Set([...SHELL,...STOCKS,...LOCALES,...OPTIONAL,...STYLE_PACKS].filter(path=>path.includes('?v=')||path.startsWith('./v7.6-')).map(path=>new URL(path,BASE).href));
@@ -63,8 +63,8 @@ function navigationResponse(event){
     return network.catch(async()=>{try{return await caches.match(index)||Response.error();}catch{return Response.error();}});
   });
 }
-const CORE_HASHES={"./index.html":"sha256-l7jSZ3enVDVgoAbXz0xTGjB8RjeIE1PI949e0PpYWt4=","./manifest.webmanifest":"sha256-RgPTWW+0UML4OiZGQprZqofdkoq5lAzHcmop61Fqy/E=","./icons/icon-192.png":"sha256-RojJ8uHbKQvlp/N3B158ztkJVGoJujuVpym+50xrlQ0=","./icons/icon-512.png":"sha256-x1EzF//2qTb2ey++12jaVdZddxNJu+JQuqkGbw0EV7g=","./v7.6-634e362dc087/v7.js":"sha256-w9OtSNav2ZEeOwP6K8ORq9WA4u98B0NjaV+Muer0Imc=","./v7.6-634e362dc087/v6.js":"sha256-mefOld6gEk1WI98YZIjy9W8w1StHFji5V26yyjRRX0o=","./v7.6-634e362dc087/v5.js":"sha256-CYrSFJhDl/2m8Wf+mOzXTmvbwitSsxWp78O+/ba6BmQ=","./v7.6-634e362dc087/shell.js":"sha256-Z3dS8FQdKhueoavSIs8gL8XbgqTZD1ikE3bLv7mywT4=","./v7.6-634e362dc087/web-view.js":"sha256-go9ecqqCwtIZxq5E5sn8u8oMaZTBpsLmaQMoV+DwS8Y=","./v7.6-634e362dc087/web-host.js":"sha256-cxzodtUvpIpoQ5C37IQVXzVpvxfx0v0+rJKwrDuvU6s=","./v7.6-634e362dc087/recipe.json":"sha256-w20PW+mROsC73vsFltn+ofZLOHM9V1i+n16/fqngc4o="};
-const VIEW_PATCHES={"v6.js":{"from":"sha256-tlYFO5yUcTZvyA5eJZUFv5lgKfqI5oFo+JC3fV+aCJ0=","to":"sha256-mefOld6gEk1WI98YZIjy9W8w1StHFji5V26yyjRRX0o=","offset":194143,"remove":4696,"insert":"return window.SalaryMatePortfolio.calculate(state, year)"},"v7.js":{"from":"sha256-ric8/PyYlvV78UX+HyTH7Z/Na/G/6Rfm0bNeXVvoeTI=","to":"sha256-w9OtSNav2ZEeOwP6K8ORq9WA4u98B0NjaV+Muer0Imc=","offset":278337,"remove":4696,"insert":"return window.SalaryMatePortfolio.calculate(state, year)"}};
+const CORE_HASHES={"./index.html":"sha256-MKetS7drJA9ClP1moClJQS0XRUVd0UXVmVOltJ+GDE4=","./manifest.webmanifest":"sha256-RgPTWW+0UML4OiZGQprZqofdkoq5lAzHcmop61Fqy/E=","./icons/icon-192.png":"sha256-RojJ8uHbKQvlp/N3B158ztkJVGoJujuVpym+50xrlQ0=","./icons/icon-512.png":"sha256-x1EzF//2qTb2ey++12jaVdZddxNJu+JQuqkGbw0EV7g=","./v7.6-bd70651069f7/v7.js":"sha256-w9OtSNav2ZEeOwP6K8ORq9WA4u98B0NjaV+Muer0Imc=","./v7.6-bd70651069f7/v6.js":"sha256-mefOld6gEk1WI98YZIjy9W8w1StHFji5V26yyjRRX0o=","./v7.6-bd70651069f7/v5.js":"sha256-TxLWKglz2BN21Kpb3Zcib7xpBKVtRiqiUnNBoRM8DE0=","./v7.6-bd70651069f7/shell.js":"sha256-Z3dS8FQdKhueoavSIs8gL8XbgqTZD1ikE3bLv7mywT4=","./v7.6-bd70651069f7/web-view.js":"sha256-31faFdH93AwyUqY7eYPnoxgwJ6P7k6bEqrTK3Zuf0F0=","./v7.6-bd70651069f7/web-host.js":"sha256-3y+TnLWekCt/cJVQb4GpdEnAq7yTajb7hSQn6JnZ8bo=","./v7.6-bd70651069f7/recipe.json":"sha256-f6w1f9OwWCiyR08t/0oBtLUJb7gwztq8ojH+AfvTRMI="};
+const VIEW_PATCHES={"v5.js":{"from":"sha256-CYrSFJhDl/2m8Wf+mOzXTmvbwitSsxWp78O+/ba6BmQ=","to":"sha256-TxLWKglz2BN21Kpb3Zcib7xpBKVtRiqiUnNBoRM8DE0=","edits":[{"offset":1448,"remove":43,"insert":"tylIQBeaCGbg+AdQUKzGPgTNIayVjBo4KHVbpONIV98"},{"offset":329184,"remove":1,"insert":"4"},{"offset":329382,"remove":1,"insert":"4"},{"offset":1802002,"remove":1,"insert":"4"},{"offset":1802465,"remove":1,"insert":"4"}]},"v6.js":{"from":"sha256-tlYFO5yUcTZvyA5eJZUFv5lgKfqI5oFo+JC3fV+aCJ0=","to":"sha256-mefOld6gEk1WI98YZIjy9W8w1StHFji5V26yyjRRX0o=","edits":[{"offset":194143,"remove":4696,"insert":"return window.SalaryMatePortfolio.calculate(state, year)"}]},"v7.js":{"from":"sha256-ric8/PyYlvV78UX+HyTH7Z/Na/G/6Rfm0bNeXVvoeTI=","to":"sha256-w9OtSNav2ZEeOwP6K8ORq9WA4u98B0NjaV+Muer0Imc=","edits":[{"offset":278337,"remove":4696,"insert":"return window.SalaryMatePortfolio.calculate(state, year)"}]}};
 // Reuse bytes only after checking them against this release. Cached script URLs
 // include the build directory, even when their contents did not change.
 async function bodyHash(bytes) {
@@ -82,11 +82,16 @@ async function cachedCoreFile(path, integrity, previous) {
     const bytes = await response.clone().arrayBuffer();
     const hash = await bodyHash(bytes);
     if (hash === integrity) return response;
-    // In the first upgrade from the full-view format, the two large views
-    // only replace their duplicated FIFO function with a shared function call.
+    // Apply small release-specific edits against the exact verified source.
     if (!patch || patch.from !== hash || patch.to !== integrity) continue;
-    const blob = new Blob([bytes.slice(0, patch.offset), patch.insert,
-      bytes.slice(patch.offset + patch.remove)], {type: 'text/javascript;charset=utf-8'});
+    const parts = [];
+    let cursor = 0;
+    for (const edit of patch.edits) {
+      parts.push(bytes.slice(cursor, edit.offset), edit.insert);
+      cursor = edit.offset + edit.remove;
+    }
+    parts.push(bytes.slice(cursor));
+    const blob = new Blob(parts, {type: 'text/javascript;charset=utf-8'});
     if (await bodyHash(await blob.arrayBuffer()) === integrity) {
       return new Response(blob, {headers: {'X-Content-Type-Options': 'nosniff'}});
     }
