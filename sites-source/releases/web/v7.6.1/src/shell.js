@@ -2523,6 +2523,67 @@
     }, 2500);
   });
 
+  if (current === 'v6' || current === 'v7') {
+    window.addEventListener('load', function () {
+      const names = {version:'版本中心', desktop:'桌面工具', downloads:'下載應用程式', help:'說明'};
+      const release = 'https://github.com/sparcgx/SalaryMate/releases/';
+      function link(label, url) {
+        return '<p><a rel="noopener noreferrer" target="_blank" href="'+url+'">'+label+'</a></p>';
+      }
+      function downloads() {
+        const base = release+'download/v7.6.1-desktop.5/SalaryMate_v7.6.1_';
+        return link('Windows 10／11 · 64 位元',base+'win_x64.exe')+
+          link('Mac M 系列 · macOS 13 以上',base+'mac_arm64.dmg')+
+          link('Android 安裝檔與使用說明','https://sparcgx.github.io/SalaryMate/apk/')+
+          link('單一 HTML 離線網頁',base+'offline.html');
+      }
+      function show(key) {
+        const dialog=document.createElement('dialog');
+        dialog.setAttribute('aria-label',names[key]);
+        dialog.style.cssText='max-width:min(32rem,88vw);max-height:80vh;overflow:auto;padding:1.4rem;border-radius:1rem;color:CanvasText;background:Canvas';
+        const tools={quick:'快捷登記',backups:'自動備份與歷史版本',pdf:'年度 PDF',options:'桌面設定',updates:'桌面更新中心'};
+        let body;
+        if(key==='version') body='<p>SalaryMate v7.6.1 · 6.0 與 7.0 已整合版本、工具、下載與說明。</p>'+link('本版更新說明',release+'tag/v7.6.1-desktop.5')+link('歷次發行紀錄',release);
+        if(key==='downloads') body=downloads();
+        if(key==='help') body='<p>三套介面共用此裝置上的帳本。更換裝置前，請先匯出 JSON 備份，再到新裝置匯入。</p><p>薪資與投資數字供個人試算。離線可登記資料，更新行情需要連線。</p><button type="button" data-classic-help>查看授權與隱私（5.0）</button>';
+        if(key==='desktop') body=window.SalaryMateDesktop?'<p>選擇後會在 5.0 開啟桌面工具。</p>'+Object.entries(tools).map(([id,label])=>'<p><button type="button" data-native-tool="'+id+'">'+label+'</button></p>').join(''):'<p>安裝 Windows 或 Mac 桌面版即可使用自動備份、年度 PDF 和桌面更新中心。</p>'+downloads();
+        dialog.innerHTML='<h2>'+names[key]+'</h2>'+body+'<form method="dialog"><button autofocus>關閉</button></form>';
+        dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+        dialog.addEventListener('click',event=>{
+          const id=event.target.closest('[data-native-tool]')?.dataset.nativeTool;
+          if(id && Object.hasOwn(tools,id))sessionStorage.setItem('salarymate_windows_pending_action',id);
+          else if(event.target.closest('[data-classic-help]'))sessionStorage.setItem('salarymate_open_classic_help','1');
+          else return;
+          dialog.close();switchTo('v5');
+        });
+        document.body.append(dialog);dialog.showModal();
+      }
+      function install(scope) {
+        for(const anchor of scope.querySelectorAll('button[data-action="download-self-html"]')){
+          if(anchor.dataset.sectionsReady || !anchor.matches('.quick-menu-item,.menu-item,#mainViewport button'))continue;
+          anchor.dataset.sectionsReady='1';
+          for(const [id,name] of Object.entries(names)){
+            const b=document.createElement('button');b.type='button';b.className=anchor.className;b.textContent=name;
+            b.dataset.salarymateSection=id;anchor.before(b);
+          }
+        }
+      }
+      document.addEventListener('click',event=>{
+        const button=event.target.closest('[data-salarymate-section]');
+        if(button)show(button.dataset.salarymateSection);
+      });
+      install(document);
+      const main=document.getElementById('mainViewport');
+      if(main)new MutationObserver(()=>install(main)).observe(main,{childList:true,subtree:true});
+    },{once:true});
+  } else if(current==='v5'){
+    window.addEventListener('load',()=>{
+      if(sessionStorage.getItem('salarymate_open_classic_help')){
+        sessionStorage.removeItem('salarymate_open_classic_help');
+        document.querySelector('[data-action="open-legal"]')?.click();
+      }
+    },{once:true});
+  }
   /* ---------- 載入介面：只解析選到的那一個 ---------- */
   var html = null;
   try { var block = document.getElementById('smx-ui-' + current); html = block ? JSON.parse(block.textContent) : null; } catch (err) { html = null; }

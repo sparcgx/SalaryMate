@@ -74,7 +74,7 @@
     panel.style.cssText = 'margin:1.5rem auto;padding:1rem;max-width:min(92vw,48rem);border:1px solid currentColor;border-radius:.75rem;text-align:start;box-sizing:border-box;font-size:1rem;line-height:1.6';
     panel.innerHTML = '<summary style="cursor:pointer;font-weight:700">版本更新說明 · v7.6.1</summary>' +
       '<ul><li>網站更新會重用已驗證的離線檔案。6.0 與 7.0 共用先進先出計算，大量交易可更快完成持股與損益統計。</li>' +
-      '<li>Windows 64 位元與 Mac M 系列桌面封裝 4 已整合這次的啟動及投資計算優化。</li>' +
+      '<li>6.0 與 7.0 新增版本中心、桌面工具、下載應用程式與說明。</li>' +
       '<li>完整離線網頁可使用 5.0 既有桌面介面。</li><li>年終與調薪分頁顯示。年終總表可比較各級距的固定獎金、績效獎金、預扣與實領。</li>' +
       '<li>歷年調薪總表可填寫七個自訂級距、起薪、加給與晉升生效日。總表依公司保存，個人調薪仍由原有紀錄登記。</li>' +
       '<li>可在 7.0 薪資單與資產帳本、6.0 柔和卡片工作台及 5.0 既有介面間切換。三套介面共用同一份 Schema 15 帳本。</li>' +
@@ -82,13 +82,13 @@
       '<li>保留台股、美股行情及歷史匯率查詢。歷史匯率會顯示實際觀測日期與資料來源。</li>' +
       '<li>網站離線快取準備完成後，可離線切換介面。也可從快速選單下載完整單一網頁，或匯出 JSON 備份。</li></ul>';
     const installers = [
-      ['Windows 64 位元','v7.6.1-desktop.4/SalaryMate_v7.6.1_win_x64.exe'],
-      ['Mac M 系列','v7.6.1-desktop.4/SalaryMate_v7.6.1_mac_arm64.dmg']
+      ['Windows 64 位元','v7.6.1-desktop.5/SalaryMate_v7.6.1_win_x64.exe'],
+      ['Mac M 系列','v7.6.1-desktop.5/SalaryMate_v7.6.1_mac_arm64.dmg']
     ];
     for (const [label, file] of installers) {
       const link = document.createElement('a');
       link.href = 'https://github.com/sparcgx/SalaryMate/releases/download/' + file;
-      link.textContent = '下載 ' + label + ' 安裝版 · v7.6.1 封裝 4';
+      link.textContent = '下載 ' + label + ' 安裝版 · v7.6.1 封裝 5';
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
       link.style.marginInlineEnd = '1rem';

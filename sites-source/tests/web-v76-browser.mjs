@@ -232,10 +232,17 @@ async function verify() {
       assert.ok(info.count > 5, code);
       assert.ok(info.scroll <= info.width + 2, code + ' horizontal overflow ' + JSON.stringify(info));
       assert.deepEqual(info.errors.filter(x => /script-src|Uncaught/.test(x)), [], code);
-      const windowsInstaller = 'https://github.com/sparcgx/SalaryMate/releases/download/v7.6.1-desktop.4/SalaryMate_v7.6.1_win_x64.exe';
+      const windowsInstaller = 'https://github.com/sparcgx/SalaryMate/releases/download/v7.6.1-desktop.5/SalaryMate_v7.6.1_win_x64.exe';
       await until(`document.querySelector('#salarymate-release-notes a')?.href === ${JSON.stringify(windowsInstaller)}`);
-      const macInstaller = 'https://github.com/sparcgx/SalaryMate/releases/download/v7.6.1-desktop.4/SalaryMate_v7.6.1_mac_arm64.dmg';
+      const macInstaller = 'https://github.com/sparcgx/SalaryMate/releases/download/v7.6.1-desktop.5/SalaryMate_v7.6.1_mac_arm64.dmg';
       assert.equal(await evaluate(`document.querySelector('#salarymate-release-notes a[href$=".dmg"]')?.href`),macInstaller);
+      if(code!=='v5'){
+        for(const [id,title] of Object.entries({version:'版本中心',desktop:'桌面工具',downloads:'下載應用程式',help:'說明'})){
+          await click('[data-salarymate-section="'+id+'"]');
+          await until('document.querySelector("dialog[open] h2")?.textContent === '+JSON.stringify(title));
+          await click('dialog[open] form[method=dialog] button');
+        }
+      }
       if (code === 'v5') {
         assert.equal(await evaluate(`document.querySelector('.app-downloads a[href$=".exe"]')?.href`),windowsInstaller);
         assert.equal(await evaluate(`document.querySelector('.app-downloads a[href$=".dmg"]')?.href`),macInstaller);

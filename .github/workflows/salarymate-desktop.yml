@@ -54,7 +54,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           SALARYMATE_CONTENT_BASE_DIR: ${{ runner.temp }}/salarymate-content-bases
-        run: node scripts/prepare-content-base.cjs v7.6.1-desktop.2 v7.6.1-desktop.3
+        run: node scripts/prepare-content-base.cjs v7.6.1-desktop.4
       - run: npm run assets
         env:
           SALARYMATE_CONTENT_BASE_DIR: ${{ runner.temp }}/salarymate-content-bases
@@ -124,7 +124,7 @@ jobs:
         run: |
           current=$(gh api repos/"$GITHUB_REPOSITORY"/git/ref/heads/dev/v5.0.0-dev.2 --jq .object.sha)
           test "$current" = "$GITHUB_SHA" || { echo "Source advanced; do not publish stale installers." >&2; exit 1; }
-          tag=v7.6.1-desktop.4
+          tag=v7.6.1-desktop.5
           if gh release view "$tag" >/dev/null 2>&1; then
             echo 'This desktop release already exists. Use a new build/tag for changed installers.' >&2
             exit 1
@@ -135,14 +135,14 @@ jobs:
           const dir='desktop-release/', read=name=>JSON.parse(fs.readFileSync(dir+name));
           const win=read('verification-win32-x64.json'), mac=read('verification-darwin-arm64.json');
           const meta=read('SalaryMate_v7.6.1_content.json');
-          assert.equal(meta.tag,'v7.6.1-desktop.4');
+          assert.equal(meta.tag,'v7.6.1-desktop.5');
           for(const platform of [win,mac]){
             assert.equal(platform.sourceCommit,process.env.GITHUB_SHA);
-            assert.equal(platform.desktopBuild,7060104);
+            assert.equal(platform.desktopBuild,7060105);
             assert.equal(platform.runtimeId,meta.runtimeId);
             assert.equal(platform.contentHash,meta.contentHash);
           }
-          assert.deepEqual(meta.packages.filter(p=>p.kind==='delta').map(p=>p.baseTag).sort(),['v7.6.1-desktop.2','v7.6.1-desktop.3']);
+          assert.deepEqual(meta.packages.filter(p=>p.kind==='delta').map(p=>p.baseTag).sort(),['v7.6.1-desktop.4']);
           assert.equal(meta.packages.filter(p=>p.kind==='full').length,1);
           for(const pkg of meta.packages){
             const bytes=fs.readFileSync(dir+pkg.name);
@@ -150,4 +150,4 @@ jobs:
             assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),pkg.sha256);
           }
           NODE
-          gh release create "$tag" desktop-release/* --target "$GITHUB_SHA" --title 'SalaryMate v7.6.1 · Windows 與 Mac 效能更新（封裝 4）' --notes-file sites-source/native-desktop/RELEASE-NOTES.md
+          gh release create "$tag" desktop-release/* --target "$GITHUB_SHA" --title 'SalaryMate v7.6.1 · 6.0 與 7.0 工具入口（封裝 5）' --notes-file sites-source/native-desktop/RELEASE-NOTES.md

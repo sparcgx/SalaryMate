@@ -106,7 +106,7 @@ async function installReleased(tag,stage,version){
   const file=path.join(folder,release.asset.name);await updates.downloadVerified(release.asset,file);
   await install(file,stage,version);
 }
-const previousTag=mac?'v7.6.1-desktop.3':'v7.6.1-desktop.2';
+const previousTag='v7.6.1-desktop.4';
 const currentTag='v'+pkg.version+'-desktop.'+pkg.desktopRelease;
 await installReleased('v5.3.2-desktop.1','classic','5.3.2');
 let app=await launch();
