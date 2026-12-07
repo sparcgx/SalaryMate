@@ -73,7 +73,8 @@
     panel.id = 'salarymate-release-notes';
     panel.style.cssText = 'margin:1.5rem auto;padding:1rem;max-width:min(92vw,48rem);border:1px solid currentColor;border-radius:.75rem;text-align:start;box-sizing:border-box;font-size:1rem;line-height:1.6';
     panel.innerHTML = '<summary style="cursor:pointer;font-weight:700">版本更新說明 · v7.6.1</summary>' +
-      '<ul><li>完整離線網頁可使用 5.0 既有桌面介面。</li><li>年終與調薪分頁顯示。年終總表可比較各級距的固定獎金、績效獎金、預扣與實領。</li>' +
+      '<ul><li>網站更新會重用已驗證的離線檔案。6.0 與 7.0 共用先進先出計算，大量交易可更快完成持股與損益統計。</li>' +
+      '<li>完整離線網頁可使用 5.0 既有桌面介面。</li><li>年終與調薪分頁顯示。年終總表可比較各級距的固定獎金、績效獎金、預扣與實領。</li>' +
       '<li>歷年調薪總表可填寫七個自訂級距、起薪、加給與晉升生效日。總表依公司保存，個人調薪仍由原有紀錄登記。</li>' +
       '<li>可在 7.0 薪資單與資產帳本、6.0 柔和卡片工作台及 5.0 既有介面間切換。三套介面共用同一份 Schema 15 帳本。</li>' +
       '<li>修正部分舊帳本在開啟 6.0 或 7.0 時可能被清除的問題。</li>' +

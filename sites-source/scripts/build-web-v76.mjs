@@ -22,10 +22,13 @@ function replaceOnce(text, pattern, value) {
   return text.replace(pattern, () => value);
 }
 
-function serviceWorker(source, build, core) {
+function serviceWorker(source, build, core, hashes, patches, installer) {
   let out = replaceOnce(source, /^const CACHE='[^']+';/m, `const CACHE='salarymate-v5-full-${build}';`);
   out = replaceOnce(out, /^const SHELL=\[[^\n]*\];/m, 'const SHELL=' + JSON.stringify(core) + ';');
   out = replaceOnce(out, /version=text\.match\([^\n]+?\?\.\[1\];/, 'version=text.match(/<meta name="salarymate-build" content="([^"]+)">/)?.[1];');
+  const installSource = 'const CORE_HASHES=' + JSON.stringify(hashes) + ';\n' +
+    'const VIEW_PATCHES=' + JSON.stringify(patches) + ';\n' + installer;
+  out = replaceOnce(out, /^self\.addEventListener\('install',.*$/m, installSource);
   // Cache content-addressed view modules and the offline reconstruction recipe.
   return replaceOnce(out, /\.filter\(path=>path\.includes\('\?v='\)\)/, ".filter(path=>path.includes('?v=')||path.startsWith('./v7.6-'))");
 }
@@ -33,13 +36,16 @@ function serviceWorker(source, build, core) {
 export async function buildWebRelease() {
   const manifest = JSON.parse(await read('manifest.json'));
   const template = await read('src/index.template.html');
-  const shell = await read('src/pay-tables.js') + '\n' + await read('src/shell.js');
+  const shell = (await Promise.all(['pay-tables', 'portfolio', 'shell'].map(name => read('src/' + name + '.js')))).join('\n');
   const host = await read('web-host.js');
   const transforms = await read('web-view.js');
   const views = await Promise.all(codes.map(code => read('src/' + code + '.html')));
   const legacyWorker = await readFile(path.join(legacy, 'sw.js'), 'utf8');
   const pwa = JSON.parse(await readFile(path.join(legacy, 'manifest.webmanifest'), 'utf8'));
-  const revision = digest(JSON.stringify([manifest, template, shell, host, transforms, views, legacyWorker, pwa, salaryMateCsp.toString(), serviceWorker.toString(), buildWebRelease.toString()])).digest('hex').slice(0, 12);
+  const installer = await read('pwa-install.js');
+  const patches = JSON.parse(await read('pwa-view-patches.json'));
+  const icons = new Map(await Promise.all(pwa.icons.map(async icon => [icon.src, await readFile(path.join(legacy, icon.src))])));
+  const revision = digest(JSON.stringify([manifest, template, shell, host, transforms, views, legacyWorker, pwa, installer, patches, [...icons.values()].map(bytes => digest(bytes).digest('hex')), salaryMateCsp.toString(), serviceWorker.toString(), buildWebRelease.toString()])).digest('hex').slice(0, 12);
   const folder = 'v7.6-' + revision + '/';
   const build = manifest.version + '-' + revision;
   const files = new Map();
@@ -81,7 +87,12 @@ export async function buildWebRelease() {
   files.set('manifest.webmanifest', JSON.stringify(pwa) + '\n');
   const core = ['./', './index.html', './manifest.webmanifest', ...pwa.icons.map(icon => icon.src),
     ...[...files.keys()].filter(file => file.startsWith(folder)).map(file => './' + file)];
-  files.set('sw.js', serviceWorker(legacyWorker, build, core));
+  const coreHashes = Object.fromEntries(core.filter(name => name !== './').map(name => {
+    const bytes = icons.get(name) ?? files.get(name.slice(2));
+    if (bytes == null) throw new Error('Missing offline resource: ' + name);
+    return [name, 'sha256-' + digest(bytes).digest('base64')];
+  }));
+  files.set('sw.js', serviceWorker(legacyWorker, build, core, coreHashes, patches, installer));
   return { files, policy, version: manifest.version, build, folder, assets: manifest.assets, icons: pwa.icons };
 }
 

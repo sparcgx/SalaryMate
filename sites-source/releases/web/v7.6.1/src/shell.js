@@ -1856,10 +1856,10 @@
   try { query = new URLSearchParams(location.search); } catch (err) { query = null; }
   var forced = query ? query.get('ui') : null;
   var saved = sget(CHOICE_KEY);
-  var stored = parse(sget(DATA_KEY));
   var current = UIS[forced] ? forced : (UIS[saved] ? saved : null);
   var autoPicked = false;
-  if (!current && isObj(stored)) {
+  var stored = current ? null : parse(sget(DATA_KEY));
+  if (isObj(stored)) {
     /* 已經有資料：沿用最後寫入資料的版本，第一次開啟時再提示可以切換 */
     var ver = String(stored.appVersion || '');
     current = /^5\./.test(ver) ? 'v5' : (/^6\./.test(ver) ? 'v6' : 'v7');

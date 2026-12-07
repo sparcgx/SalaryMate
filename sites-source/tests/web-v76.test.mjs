@@ -8,7 +8,7 @@ import {buildWebRelease} from '../scripts/build-web-v76.mjs';
 const root = new URL('../releases/web/v7.6.1/', import.meta.url);
 const source = file => readFile(new URL(file, root),'utf8');
 const blocks = html => Array.from(html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi), m=>m[1]);
-const shell = await source('src/shell.js');
+const shell = [await source('src/portfolio.js'), await source('src/shell.js')].join('\n');
 const key = 'salarymate_v5_full_state';
 const record = {id:'salary01',companyId:'comp_demo_tw',year:2026,month:11,baseSalary:48000,mealAllowance:2000,attendanceBonus:1000,nightAllowance:500,
   laborIns:500,healthIns:400,taxWithheld:100,pensionSelf:1200,customEarnings:[{name:'測試津貼',amount:300}]};
@@ -33,6 +33,22 @@ function context(map,code) {
   new vm.Script(shell).runInContext(ctx);
   return ctx;
 }
+test('startup reads the ledger for automatic migration only when no view was selected',()=>{
+  class Reads extends Map {
+    count = 0;
+    get(name) { if (name === key) this.count++; return super.get(name); }
+  }
+  for(const code of ['v5','v6','v7']) {
+    const map=new Reads([[key,JSON.stringify(fixture)]]);
+    assert.equal(context(map,code).SalaryMateShell.current,code);
+    assert.equal(map.count,0);
+    assert.equal(context(map,'auto').SalaryMateShell.current,code);
+    assert.equal(map.count,0);
+  }
+  const legacy=new Reads([[key,JSON.stringify(fixture)]]);
+  assert.equal(context(legacy,'auto').SalaryMateShell.current,'v5');
+  assert.equal(legacy.count,1);
+});
 test('all 30 original script blocks compile and the hosted Worker policy allows their prepared content', async()=>{
   const web=await buildWebRelease();
   let count=1;

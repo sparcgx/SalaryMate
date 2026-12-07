@@ -6,28 +6,54 @@ import os from 'node:os';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {once} from 'node:events';
+import {gzipSync} from 'node:zlib';
 import {buildWebRelease} from '../scripts/build-web-v76.mjs';
 
 // A separate temporary Chrome profile contains synthetic records only.
 const web = await buildWebRelease();
 const prefix = '/dev/v5.0.0-dev.2/';
 const assets = new URL('../dist/dev/v5.0.0-dev.2/', import.meta.url);
-let previousRelease=true;
+const priorDirectory = process.env.SALARYMATE_PREVIOUS_WEB;
+const priorAssets = priorDirectory ? pathToFileURL(path.resolve(priorDirectory) + path.sep) : assets;
+const scenario = process.env.SALARYMATE_PWA_CASE || 'reuse';
+assert.ok(['reuse','full','repair','retry'].includes(scenario));
+const previousWorker = await readFile(new URL('sw.js',priorAssets),'utf8');
+const releaseManifest = JSON.parse(await readFile(new URL('../releases/web/v7.6.1/manifest.json',import.meta.url)));
+let previousRelease = true, measuring = false, rejectShell = false;
+const transfers = [];
 const mime = {'.html':'text/html', '.js':'text/javascript', '.css':'text/css', '.json':'application/json',
   '.webmanifest':'application/manifest+json', '.png':'image/png', '.webp':'image/webp'};
+let candidateWorker = web.files.get('sw.js');
+if (scenario === 'full') {
+  // Same candidate and compression, with the preceding release's full-install policy.
+  const priorInstall = previousWorker.match(/^self\.addEventListener\('install',.*$/m)?.[0];
+  assert.ok(priorInstall?.includes('cache.addAll'));
+  const begin = candidateWorker.indexOf('const CORE_HASHES=');
+  const end = candidateWorker.indexOf("self.addEventListener('activate'",begin);
+  assert.ok(begin > 0 && end > begin);
+  candidateWorker = candidateWorker.slice(0,begin) + priorInstall + '\n' + candidateWorker.slice(end);
+}
 const http = createServer(async (req, res) => {
   const route = new URL(req.url, 'http://localhost').pathname;
   if (!route.startsWith(prefix)) { res.writeHead(404).end(); return; }
   const file = route.slice(prefix.length) || 'index.html';
   try {
-    if(previousRelease){
-      const data=await readFile(new URL(file,assets));
-      res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream','Cache-Control':'no-store'}).end(data);
-      return;
-    }
-    const data = web.files.get(file) ?? (file.startsWith('art/') || file.startsWith('icons/') ? await readFile(new URL(file, assets)) : null);
-    if (data === null) { res.writeHead(404).end(); return; }
-    res.writeHead(200, {'Content-Type':mime[path.extname(file)], 'Content-Security-Policy':web.policy, 'Cache-Control':'no-cache'}).end(data);
+    let data;
+    if (previousRelease) data = await readFile(new URL(file,priorAssets));
+    else if (file === 'sw.js') data = candidateWorker;
+    else if (web.files.has(file)) data = web.files.get(file);
+    else if (file.startsWith('art/') || file.startsWith('icons/')) data = await readFile(new URL(file,assets));
+    else { res.writeHead(404).end(); return; }
+    if (rejectShell && file === web.folder+'shell.js') data = '/* incomplete response */';
+    const body = Buffer.from(data);
+    const type = mime[path.extname(file)] || 'application/octet-stream';
+    const gzip = body.length >= 1024 && /text|json/.test(type) && /gzip/.test(req.headers['accept-encoding'] || '');
+    const sent = gzip ? gzipSync(body,{level:9}) : body;
+    const headers = {'Content-Type':type, 'Content-Length':sent.length, 'Cache-Control':'no-store'};
+    if (gzip) headers['Content-Encoding']='gzip';
+    if (!previousRelease) headers['Content-Security-Policy'] = web.policy;
+    if (measuring) res.on('finish',() => transfers.push({file, raw:body.length, encoded:sent.length}));
+    res.writeHead(200,headers).end(sent);
   } catch { res.writeHead(404).end(); }
 });
 http.listen(0, '127.0.0.1');
@@ -83,7 +109,7 @@ async function switchUi(code) {
   await evaluate('window.SalaryMateShell.switchTo(' + JSON.stringify(code) + ')');
   await until('window.SalaryMateShell?.current===' + JSON.stringify(code) + ' && (document.querySelector("#mainViewport, #mainContent")?.children.length > 0)');
 }
-try {
+async function verify() {
   const target = (await command('Target.createTarget', {url:'about:blank'})).targetId;
   sessionId = (await command('Target.attachToTarget', {targetId:target, flatten:true})).sessionId;
   await command('Page.enable');
@@ -98,12 +124,55 @@ try {
   await until('!!navigator.serviceWorker.controller');
   const oldCache = await evaluate('caches.keys().then(names=>names.find(name=>name.startsWith("salarymate-v5-full-")))');
   assert.ok(oldCache && oldCache !== 'salarymate-v5-full-'+web.build);
-  await evaluate('localStorage.setItem("salarymate_upgrade_probe","saved")');
-  previousRelease=false;
-  await evaluate('navigator.serviceWorker.getRegistration().then(async reg=>{await reg.update();return true})');
+  const key = 'salarymate_v5_full_state';
+  const fixture = {schemaVersion:15, appVersion:'7.6.1', companies:[{id:'upgrade-co',name:'升級測試公司',isCurrent:true}],
+    records:[{id:'upgrade-salary',companyId:'upgrade-co',year:2025,month:9,baseSalary:43750}],
+    stockPortfolio:{assets:[],transactions:[]}, uiPreferences:{}, futureField:{memo:'保留'}};
+  const snapshot = JSON.stringify(fixture);
+  await evaluate('localStorage.setItem('+JSON.stringify(key)+','+JSON.stringify(snapshot)+')');
+  if (scenario === 'repair') {
+    await evaluate(`(async()=>{const c=await caches.open(${JSON.stringify(oldCache)});
+      const url=(await c.keys()).find(req=>req.url.endsWith('/v6.js'));
+      if(!url) throw Error('Missing previous v6');
+      await c.put(url,new Response('corrupt view'));})()`);
+  }
+  previousRelease = false;
+  const update = 'navigator.serviceWorker.getRegistration().then(async reg=>{await reg.update();return true})';
+  if (scenario === 'retry') {
+    rejectShell = true;
+    // Install sees a 200 response with the wrong digest. Wait for the candidate to fail.
+    await evaluate(`(async()=>{const reg=await navigator.serviceWorker.getRegistration();
+      const result=new Promise(resolve=>reg.addEventListener('updatefound',()=>{
+        const worker=reg.installing; worker.addEventListener('statechange',()=>{
+          if(worker.state==='redundant'||worker.state==='activated') resolve(worker.state);
+        });
+      },{once:true})); await reg.update(); if(await result!=='redundant') throw Error('Bad install activated');})()`);
+    assert.ok(await evaluate('caches.has('+JSON.stringify(oldCache)+')'));
+    assert.equal(await evaluate('caches.has("salarymate-v5-full-'+web.build+'")'),false);
+    assert.equal(await evaluate('localStorage.getItem('+JSON.stringify(key)+')'),snapshot);
+    rejectShell = false;
+  }
+  measuring = true;
+  await evaluate(update);
   await until(`caches.keys().then(keys=>keys.includes('salarymate-v5-full-${web.build}')&&!keys.includes('${oldCache}'))`);
+  measuring = false;
+  assert.equal(await evaluate('localStorage.getItem('+JSON.stringify(key)+')'),snapshot);
+  if (priorDirectory) {
+    const views = transfers.filter(row=>/\/v[567]\.js$/.test(row.file));
+    const expected = scenario==='full' ? ['v5.js','v6.js','v7.js'] : scenario==='repair' ? ['v6.js'] : [];
+    assert.deepEqual(views.map(row=>row.file.split('/').pop()).sort(),expected);
+    assert.ok(transfers.some(row=>row.file.endsWith('/shell.js')));
+    const sum = (rows,key) => rows.reduce((n,row)=>n+row[key],0);
+    const summary = {scenario, prior:oldCache, build:web.build, requests:transfers.length, bodyBytes:sum(transfers,'encoded'),
+      uncompressedBytes:sum(transfers,'raw'), viewRequests:views.length, viewBytes:sum(views,'encoded'), files:transfers};
+    console.log('PWA_TRANSFER',JSON.stringify(summary));
+  }
   await command('Page.navigate',{url:origin+prefix});
-  assert.equal(await evaluate('localStorage.getItem("salarymate_upgrade_probe")'),'saved');
+  await until('window.SalaryMateShell?.version==="7.6.1"');
+  const restored = await evaluate('JSON.parse(localStorage.getItem('+JSON.stringify(key)+'))');
+  assert.equal(restored.records[0].baseSalary,43750);
+  assert.equal(restored.futureField.memo,'保留');
+  if (process.env.SALARYMATE_UPGRADE_ONLY === '1') return;
   // Old versions may initialize an empty default book and choose v5 automatically.
   // Use a fresh synthetic profile state for the initial-picker scenario only.
   await until('window.SalaryMateShell?.version==="7.6.1"');
@@ -197,7 +266,7 @@ try {
   console.log('PASS separate year-end and raise pages, seven editable levels, threshold, empty/zero, company ledger and cross-view saves');
   const src = await evaluate(`(async()=>{const file=await SalaryMateWeb.standalone();const b=await crypto.subtle.digest('SHA-256', await file.arrayBuffer());
     return [file.size,[...new Uint8Array(b)].map(n=>n.toString(16).padStart(2,'0')).join('')]})()`);
-  assert.deepEqual(src,[33711623,'785ace7e720d6ef8d3a3a87d81c290d51763ecfd130845ebf0f8f5e82f735739']);
+  assert.deepEqual(src,[releaseManifest.release_bytes,releaseManifest.release_sha256]);
   console.log('PASS self-contained HTML export, including all artwork');
   await until('navigator.serviceWorker.controller && navigator.serviceWorker.controller.state==="activated"');
   const cache = await evaluate(`(async()=>{const c=await caches.open('salarymate-v5-full-${web.build}');return (await c.keys()).length})()`);
@@ -206,7 +275,9 @@ try {
   await command('Network.emulateNetworkConditions', {offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
   await switchUi('v6');
   await switchUi('v5');
-  console.log('PASS installed worker, core cache, offline view switching');
+  await switchUi('v7');
+  assert.equal((await ledger()).companies.find(c=>c.id==='qa-bands').annualPayTables.years[2025].raise.bands[0][0],500);
+  console.log('PASS installed worker, core cache, offline 6 → 5 → 7 switching and saved payroll');
   if (process.env.SALARYMATE_OFFLINE_HTML) {
     const fileUrl = pathToFileURL(process.env.SALARYMATE_OFFLINE_HTML);
     fileUrl.searchParams.set('ui', 'v5');
@@ -220,6 +291,9 @@ try {
     console.log('PASS downloaded standalone HTML opens from disk offline with working 5.0 payroll navigation and CSP');
   }
 
+}
+try {
+  await verify();
 } finally {
   if (chrome.exitCode === null) {
     const ended = once(chrome, 'exit').catch(()=>{});

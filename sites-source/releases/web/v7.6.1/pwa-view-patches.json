@@ -1,0 +1,16 @@
+{
+  "v6.js": {
+    "from": "sha256-tlYFO5yUcTZvyA5eJZUFv5lgKfqI5oFo+JC3fV+aCJ0=",
+    "to": "sha256-mefOld6gEk1WI98YZIjy9W8w1StHFji5V26yyjRRX0o=",
+    "offset": 194143,
+    "remove": 4696,
+    "insert": "return window.SalaryMatePortfolio.calculate(state, year)"
+  },
+  "v7.js": {
+    "from": "sha256-ric8/PyYlvV78UX+HyTH7Z/Na/G/6Rfm0bNeXVvoeTI=",
+    "to": "sha256-w9OtSNav2ZEeOwP6K8ORq9WA4u98B0NjaV+Muer0Imc=",
+    "offset": 278337,
+    "remove": 4696,
+    "insert": "return window.SalaryMatePortfolio.calculate(state, year)"
+  }
+}

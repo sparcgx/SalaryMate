@@ -25,8 +25,20 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - name: Get the previous published PWA for upgrade tests
+        uses: actions/checkout@v4
+        with:
+          ref: 9110e5169f63d00c0f67609e958fb30bdc04f584
+          path: previous-web
+          sparse-checkout: |
+            dev/v5.0.0-dev.2/index.html
+            dev/v5.0.0-dev.2/sw.js
+            dev/v5.0.0-dev.2/manifest.webmanifest
+            dev/v5.0.0-dev.2/icons/
+            dev/v5.0.0-dev.2/v7.6-31b71d25c1df/
+          sparse-checkout-cone-mode: false
       - name: Verify salary, investments, shared data and market API
-        run: node --test tests/web-v76.test.mjs tests/web-v76-fx.test.mjs tests/v5-r42-company-pay.test.mjs tests/v5-r46-market-sync.test.mjs tests/v5-r65-pages.test.mjs
+        run: node --test tests/web-v76.test.mjs tests/web-v76-portfolio.test.mjs tests/web-v76-fx.test.mjs tests/v5-r42-company-pay.test.mjs tests/v5-r46-market-sync.test.mjs tests/v5-r65-pages.test.mjs
       - name: Verify Google Drive authorization, backup and restore using synthetic requests
         run: |
           npm install --prefix "$RUNNER_TEMP/salarymate-dom" --no-audit --no-fund --ignore-scripts --no-save jsdom@26.1.0
@@ -41,3 +53,14 @@ jobs:
           node --test tests/web-v76-worker.test.mjs
       - name: Check actual Chromium rendering, downloads and offline use
         run: SALARYMATE_OFFLINE_HTML="$RUNNER_TEMP/SalaryMate_v7.6.1.html" node tests/web-v76-browser.mjs
+      - name: Measure full and incremental PWA upgrades, repair and retry
+        env:
+          SALARYMATE_PREVIOUS_WEB: ${{ github.workspace }}/previous-web/dev/v5.0.0-dev.2
+        run: |
+          for scenario in full reuse repair retry; do
+            if [ "$scenario" = reuse ]; then
+              SALARYMATE_PWA_CASE="$scenario" node tests/web-v76-browser.mjs
+            else
+              SALARYMATE_PWA_CASE="$scenario" SALARYMATE_UPGRADE_ONLY=1 node tests/web-v76-browser.mjs
+            fi
+          done

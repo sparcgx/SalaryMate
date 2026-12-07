@@ -31,8 +31,8 @@ def build(art):
                 if "'sha256-" + digest + "'" not in allowed:
                     raise ValueError("Offline v5 inline script fails its content security policy")
         document = document.replace("@@SMX_UI_" + code + "@@", json.dumps(view).replace("<", "\\u003c"), 1)
-    shell = (ROOT / "src/shell.js").read_text(encoding="utf-8")
-    shell = (ROOT / "src/pay-tables.js").read_text(encoding="utf-8") + "\n" + shell
+    shell = "\n".join((ROOT / "src" / (name + ".js")).read_text(encoding="utf-8")
+                      for name in ("pay-tables", "portfolio", "shell"))
     output = document.replace("@@SMX_SHELL@@", shell, 1).encode("utf-8")
     digest = hashlib.sha256(output).hexdigest()
     if digest != manifest["release_sha256"] or len(output) != manifest["release_bytes"]:
