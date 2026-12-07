@@ -2547,9 +2547,10 @@
         if(key==='downloads') body=downloads();
         if(key==='help') body='<p>三套介面共用此裝置上的帳本。更換裝置前，請先匯出 JSON 備份，再到新裝置匯入。</p><p>薪資與投資數字供個人試算。離線可登記資料，更新行情需要連線。</p><button type="button" data-classic-help>查看授權與隱私（5.0）</button>';
         if(key==='desktop') body=window.SalaryMateDesktop?'<p>選擇後會在 5.0 開啟桌面工具。</p>'+Object.entries(tools).map(([id,label])=>'<p><button type="button" data-native-tool="'+id+'">'+label+'</button></p>').join(''):'<p>安裝 Windows 或 Mac 桌面版即可使用自動備份、年度 PDF 和桌面更新中心。</p>'+downloads();
-        dialog.innerHTML='<h2>'+names[key]+'</h2>'+body+'<form method="dialog"><button autofocus>關閉</button></form>';
+        dialog.innerHTML='<h2>'+names[key]+'</h2>'+body+'<button type="button" data-close-section autofocus>關閉</button>';
         dialog.addEventListener('close',()=>dialog.remove(),{once:true});
         dialog.addEventListener('click',event=>{
+          if(event.target.closest('[data-close-section]')){dialog.close();return;}
           const id=event.target.closest('[data-native-tool]')?.dataset.nativeTool;
           if(id && Object.hasOwn(tools,id))sessionStorage.setItem('salarymate_windows_pending_action',id);
           else if(event.target.closest('[data-classic-help]'))sessionStorage.setItem('salarymate_open_classic_help','1');

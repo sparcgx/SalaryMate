@@ -240,7 +240,7 @@ async function verify() {
         for(const [id,title] of Object.entries({version:'版本中心',desktop:'桌面工具',downloads:'下載應用程式',help:'說明'})){
           await click('[data-salarymate-section="'+id+'"]');
           await until('document.querySelector("dialog[open] h2")?.textContent === '+JSON.stringify(title));
-          await click('dialog[open] form[method=dialog] button');
+          await click('dialog[open] [data-close-section]');
         }
       }
       if (code === 'v5') {

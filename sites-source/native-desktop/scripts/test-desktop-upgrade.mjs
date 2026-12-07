@@ -144,6 +144,13 @@ for (const ui of ['v5','v7','v6','v5']) {
   })()`);
   assert.deepEqual(record,[15,'comp_demo_tw','salary01',500,'retained']);
   if(ui==='v6'||ui==='v7') {
+    for(const section of ['version','desktop','downloads','help']){
+      await until(()=>app.evaluate(`!!document.querySelector('[data-salarymate-section="${section}"]')`),'Missing '+section);
+      await app.evaluate(`document.querySelector('[data-salarymate-section="${section}"]').click();true`);
+      await until(()=>app.evaluate('!!document.querySelector("dialog[open] [data-close-section]")'),'Missing section dialog');
+      if(section==='desktop')assert.equal(await app.evaluate('document.querySelectorAll("dialog[open] [data-native-tool]").length'),5);
+      await app.evaluate('document.querySelector("dialog[open] [data-close-section]").click();true');
+    }
     const result=await app.evaluate(`(()=>{
       const trades=[['buy',2,40],['sell',1,60]].map(([type,quantity,price],i)=>({id:'t'+i,assetId:'a',date:'2026-01-0'+(i+1),fx:1,type,quantity,price}));
       const p=SalaryMatePortfolio.calculate({stockPortfolio:{assets:[{id:'a',currency:'TWD'}],transactions:trades},investmentRecords:[]},2026);
