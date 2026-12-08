@@ -1274,10 +1274,10 @@
       .stamp-btn .stamp { width: 84px; height: 84px; }
       .cal-cell { min-height: 62px; padding: 3px 3px 5px; }
       .cal-d { width: 24px; height: 24px; font-size: 0.9rem; }
-      .cal-note { display: none; }
-      .cal-ev { font-size: 0; height: 5px; padding: 0; border-radius: 3px; }
-      .cal-ev.ot { background: var(--ot-mark); }
-      .cal-ev.leave { background: var(--leave-mark); }
+      .cal-note { font-size: .67rem; white-space: normal; }
+       .cal-ev { font-size: .73rem; line-height: 1.25; padding: 1px 2px; white-space: normal; overflow-wrap: anywhere; }
+      .cal-ev.ot { border-left: 2px solid var(--ot-mark); }
+      .cal-ev.leave { border-left: 2px solid var(--leave-mark); }
       .cal-more { font-size: 0.667rem; }
       .chart { padding-left: 38px; }
       .chart-grid { left: 38px; }
@@ -3240,7 +3240,7 @@
         { tab: 'payroll', label: '薪資', icon: 'slip', sub: 'payrollSubTab', items: [['ledger', '薪資單'], ['calculator', '加班費試算'], ['yearend', '年終'], ['raises', '調薪']] },
         { tab: 'calendar', label: '出勤', icon: 'calendar', sub: 'calendarSubTab', items: [['split', '出勤月曆'], ['overtime-list', '加班紀錄'], ['leave-list', '請假紀錄'], ['comptime', '補休帳本']] },
         { tab: 'portfolio', label: '投資', icon: 'trend', sub: 'portfolioSubTab', items: [['holdings', '持股'], ['transactions', '交易紀錄'], ['dividends', '股息與預估'], ['insights', '報酬分析'], ['signals', '智慧分析']] },
-        { tab: 'annual', label: '年度與設定', short: '設定', icon: 'sliders', sub: 'annualSubTab', items: [['tax', '年度報稅'], ['companies', '公司與薪資規則'], ['brackets', '勞健保與匯率'], ['backup', '外觀與備份']] }
+        { tab: 'annual', label: '年度與設定', short: '設定', icon: 'sliders', sub: 'annualSubTab', items: [['tax', '年度報稅'], ['companies', '公司與薪資規則'], ['brackets', '勞健保與匯率'], ['appearance', '外觀'], ['backup', '備份']] }
       ];
 
       /* 主題：v7 新版帳本主題 5 種＋ v6 經典主題 6 種。pvDesk / pvCard 用在設定頁的小預覽 */
@@ -3553,7 +3553,7 @@
             <p id="themeMenuNote" class="menu-note"></p>
             <div class="menu-sep"></div>
             ${window.SalaryMateShell ? `<button type="button" class="menu-item" data-smx-ui="open">${ic('swap')}切換介面版本（7.0／6.0／5.0）</button>` : ''}
-            <button type="button" class="menu-item" data-nav="annual:backup">${ic('sliders')}更多外觀與備份設定</button>`;
+            <button type="button" class="menu-item" data-nav="annual:appearance">${ic('sliders')}外觀設定</button>`;
         }
         const note = $('#themeMenuNote');
         if (note) {
@@ -4262,8 +4262,8 @@
             <button type="button" class="cal-cell${isOutside ? ' outside' : ''}${isSelected ? ' selected' : ''}${isToday ? ' today' : ''}${dayIsOff(dStr) ? ' off' : ''}" data-action="select-cal-date" data-date="${dStr}" aria-label="${esc(label)}" ${isSelected ? 'aria-current="date"' : ''}>
               <span class="cal-head-row"><span class="cal-d">${dObj.getUTCDate()}</span>${note ? `<span class="cal-note${note.work ? ' work' : ''}">${esc(note.text)}</span>` : ''}</span>
               ${evs.slice(0, 2).map(ev => ev.kind === 'ot'
-                ? `<span class="cal-ev ot">${fmtDec(ev.item.hours, 1)}h ${esc(otShort(ev.item.type).slice(0, 2))}</span>`
-                : `<span class="cal-ev leave">${esc(leaveShort(ev.item.type))}${ev.dayEntry?.days === 0.5 ? ' 半天' : ''}</span>`
+                ? `<span class="cal-ev ot">加班 ${fmtDec(ev.item.hours, 2)}h</span>`
+                : `<span class="cal-ev leave">${esc(leaveShort(ev.item.type))} ${fmtDec(ev.dayEntry.hours, 2)}h</span>`
               ).join('')}
               ${evs.length > 2 ? `<span class="cal-more">還有 ${evs.length - 2} 筆</span>` : ''}
             </button>`;
@@ -4867,6 +4867,7 @@
       function renderAnnualView() {
         if (ui.annualSubTab === 'companies') return renderCompaniesSubView();
         if (ui.annualSubTab === 'brackets') return renderBracketsSubView();
+        if (ui.annualSubTab === 'appearance') return renderAppearanceSubView();
         if (ui.annualSubTab === 'backup') return renderBackupSubView();
 
         const records = getScopedRecords(ui.selectedYear);
@@ -5119,18 +5120,10 @@
           </section>`;
       }
 
-      function renderBackupSubView() {
-        const totalItems = state.companies.length + state.records.length + state.overtimeLogs.length + state.leaveRecords.length + state.stockPortfolio.assets.length + state.stockPortfolio.transactions.length;
-        const lastBackup = fmtLocal(ui.lastBackupAt);
-        return `
-          ${viewHead(
-            '外觀與備份',
-            '所有資料只存在這台裝置的瀏覽器裡，換電腦或清除瀏覽資料前請先匯出 JSON 備份。備份格式與 v5、v6、v7 相容。',
-            '',
-            'annual'
-          )}
+      function renderAppearanceSubView() {
+        return `${viewHead('外觀', '設定介面、主題、動態效果與字級。', '', 'annual')}
           ${renderInterfacePanel()}
-          <div class="grid g-2">
+          <div>
             <section class="panel">
               <div class="panel-head"><div><h2>主題</h2><p>點選立即套用，共 ${THEMES.length} 種</p></div></div>
               ${THEME_GROUPS.map(([g, label]) => `
@@ -5173,6 +5166,13 @@
               </div>
             </section>
 
+          </div>`;
+      }
+
+      function renderBackupSubView() {
+        const totalItems = state.companies.length + state.records.length + state.overtimeLogs.length + state.leaveRecords.length + state.stockPortfolio.assets.length + state.stockPortfolio.transactions.length;
+        const lastBackup = fmtLocal(ui.lastBackupAt);
+        return `${viewHead('備份', '匯出帳本或從 JSON 備份還原資料。', '', 'annual')}
             <section class="panel">
               <div class="panel-head">
                 <div><h2>備份與資料</h2><p>本機共 ${totalItems} 筆紀錄</p></div>
@@ -5209,7 +5209,6 @@
                 ${btn('清空所有本機資料', 'clear-all-data', { icon: 'trash', cls: 'btn-sm btn-danger' })}
               </div>
             </section>
-          </div>
         `;
       }
 

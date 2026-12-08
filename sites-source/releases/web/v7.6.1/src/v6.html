@@ -6058,12 +6058,14 @@
             <button type="button" class="sub-pill ${ui.annualSubTab === 'tax' ? 'active' : ''}" data-ann-sub="tax">📊 年度報表與報稅</button>
             <button type="button" class="sub-pill ${ui.annualSubTab === 'companies' ? 'active' : ''}" data-ann-sub="companies">🏢 公司與薪資規則 (${state.companies.length})</button>
             <button type="button" class="sub-pill ${ui.annualSubTab === 'brackets' ? 'active' : ''}" data-ann-sub="brackets">🛡️ 勞健保與匯率</button>
-            <button type="button" class="sub-pill ${ui.annualSubTab === 'backup' ? 'active' : ''}" data-ann-sub="backup">⚙️ 主題與資料備份</button>
+            <button type="button" class="sub-pill ${ui.annualSubTab === 'appearance' ? 'active' : ''}" data-ann-sub="appearance">⚙️ 外觀</button>
+            <button type="button" class="sub-pill ${ui.annualSubTab === 'backup' ? 'active' : ''}" data-ann-sub="backup">⚙️ 備份</button>
           </div>
         `;
 
         if (ui.annualSubTab === 'companies') return subTabsHtml + renderCompaniesSubView();
         if (ui.annualSubTab === 'brackets') return subTabsHtml + renderBracketsSubView();
+        if (ui.annualSubTab === 'appearance') return subTabsHtml + renderAppearanceSubView();
         if (ui.annualSubTab === 'backup') return subTabsHtml + renderBackupSubView();
 
         const records = getScopedRecords(ui.selectedYear);
@@ -6372,17 +6374,8 @@
         `;
       }
 
-      function renderBackupSubView() {
-        const totalItems = state.companies.length + state.records.length + state.overtimeLogs.length + state.leaveRecords.length + state.stockPortfolio.assets.length + state.stockPortfolio.transactions.length;
-        return `
-          <div class="view-header">
-            <div>
-              <h1>備份中心、柔和外觀與資料健康檢查</h1>
-              <p>所有資料預設安全儲存在你的瀏覽器本機，並支援與 SalaryMate v5.x 完全相容的 JSON 備份匯入與匯出</p>
-            </div>
-          </div>
-
-          <div class="bento-grid-2">
+      function renderAppearanceSubView() {
+        return `<div class="view-header"><h1>外觀</h1></div>
             <section class="soft-card">
               <div class="card-head">
                 <h2>🎨 柔和卡片主題與版面密度設定</h2>
@@ -6452,6 +6445,11 @@
               </div>` : ''}
             </section>
 
+`;
+      }
+      function renderBackupSubView() {
+        const totalItems = state.companies.length + state.records.length + state.overtimeLogs.length + state.leaveRecords.length + state.stockPortfolio.assets.length + state.stockPortfolio.transactions.length;
+        return `<div class="view-header"><h1>備份</h1></div>
             <section class="soft-card">
               <div class="card-head">
                 <h2>💾 備份匯出、匯入與資料管理</h2>
@@ -6486,7 +6484,6 @@
                 <button type="button" class="btn btn-sm btn-danger" data-action="clear-all-data">🗑️ 清空所有本機資料</button>
               </div>
             </section>
-          </div>
         `;
       }
 

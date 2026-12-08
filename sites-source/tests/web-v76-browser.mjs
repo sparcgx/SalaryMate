@@ -254,8 +254,21 @@ async function verify() {
   await evaluate(`localStorage.setItem('salarymate_v5_full_state',JSON.stringify({
     schemaVersion:15, appVersion:'5.3.2', companies:[{id:'qa-bands',name:'總表測試公司',isCurrent:true,
     employmentMode:'monthly',baseSalary:37000,employmentStartDate:'2020-02-24'}], records:[], salaryAdjustments:[],
+    overtimeLogs:[{id:'qa-ot',companyId:'qa-bands',date:'2026-11-04',hours:2.5,type:'weekday'}],
+    leaveRecords:[{id:'qa-lv',companyId:'qa-bands',date:'2026-11-04',startDate:'2026-11-04',durationMode:'half_am',type:'annual',status:'approved',quantity:0.5}],
     yearEndEstimates:[],uiPreferences:{companyFilter:'qa-bands',selectedYear:2026}}))`);
   await command('Page.navigate',{url:origin+prefix+'?ui=v7'});
+  await click('[data-nav="calendar"],[data-nav="calendar:split"]');
+  await click('[data-action="pick-cal-month"][data-month="11"]');
+  const day='.cal-cell[data-date="2026-11-04"]';
+  await until(`document.querySelector('${day} .cal-ev.ot')?.textContent.includes('2.5h') && document.querySelector('${day} .cal-ev.leave')?.textContent.includes('4h')`);
+  assert.ok(await evaluate(`parseFloat(getComputedStyle(document.querySelector('${day} .cal-ev.ot')).fontSize)>=10`));
+  await click('[data-nav="annual"],[data-nav="annual:tax"]');
+  await click('[data-nav="annual:appearance"],[data-ann-sub="appearance"]');
+  await until('!!document.querySelector("#mainViewport [data-density-pick]") && !document.querySelector("#mainViewport [data-action=export-backup-json]")');
+  await click('[data-nav="annual:backup"],[data-ann-sub="backup"]');
+  await until('!!document.querySelector("#mainViewport [data-action=export-backup-json]") && !document.querySelector("#mainViewport [data-density-pick]")');
+  console.log('PASS mobile calendar shows overtime and leave hours together, appearance and backup have separate pages');
   async function payroll(code,kind) {
     const tab=kind==='bonus'?'yearend':'raises';
     if(code==='v7') {

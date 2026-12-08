@@ -3,8 +3,8 @@
   "schema": 15,
   "original_sha256": "4c9120208800bdb8c747cbf889d7e01351abdb868832d4527e585b57565739c9",
   "original_bytes": 33689573,
-  "release_sha256": "c219a303ec7392218926520fce12eba14c37bf7693723ef020536bb8b9ef41be",
-  "release_bytes": 33712813,
+  "release_sha256": "6ccdf74c8d685ec14a8b6b83a8a5a05047480c045c8703f45c4f7327f7c0f6ca",
+  "release_bytes": 33713034,
   "git_base": {
     "development": "6981de56077c8e0888ef35802da24cc905adaf92",
     "pages": "91f4fe7aaaeccb4577db99ab75def735e01260b6"
