@@ -10,6 +10,26 @@ export async function entry({classic,bridge}={}) {
   html=html.replace(/(<script type="application\/json" id="smx-ui-v([567])">)(.*?)<\/script>/gs,(_,open,id,body)=>{
     let view=classic && id==='5'?classic:JSON.parse(body);
     view=view.replaceAll('https://github.com/sparcgx/SalaryMate/releases/download/v7.6.1-desktop.5/SalaryMate_v7.6.1_win_x64.exe',win);
+    if(bridge && id!=='5'){
+      const marker="const answer = window.prompt(";
+      const pos=view.indexOf(marker), listener=view.lastIndexOf("document.addEventListener('click', (e) => {",pos);
+      if(pos<0 || listener<0) throw Error('Missing legacy deduction form');
+      const ask=`async function askLegacyDeduction(message) {
+        const dialog=document.createElement('dialog'), form=document.createElement('form');
+        form.method='dialog';
+        const label=document.createElement('label'), input=document.createElement('input');
+        label.textContent=message; input.type='number'; input.min='0'; input.step='any';
+        const cancel=document.createElement('button'), ok=document.createElement('button');
+        cancel.type='button'; cancel.textContent='略過'; ok.textContent='確認';
+        cancel.onclick=()=>dialog.close('cancel');
+        form.addEventListener('submit',e=>{e.preventDefault();dialog.close('ok');});
+        label.append(input);form.append(label,cancel,ok);dialog.append(form);document.body.append(dialog);
+        const result=new Promise(resolve=>dialog.addEventListener('close',()=>{resolve(dialog.returnValue==='ok'?input.value:null);dialog.remove();},{once:true}));
+        dialog.showModal();input.focus();return result;
+      }
+      `;
+      view=view.slice(0,listener)+ask+view.slice(listener).replace("document.addEventListener('click', (e) => {","document.addEventListener('click', async (e) => {").replace(marker,"const answer = await askLegacyDeduction(");
+    }
     const prior=classic && id==='5'?classic:JSON.parse(body);
     const original=inline(prior);
     inline(view).forEach((m,i)=>{const digest=hash(m[2]); hashes.add(digest); if(original[i]) view=view.replaceAll(hash(original[i][2]),digest);});

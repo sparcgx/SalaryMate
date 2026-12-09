@@ -1,9 +1,15 @@
 import {readFile,writeFile,copyFile,mkdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
+import {gunzipSync} from 'node:zlib';
+import {readFileSync} from 'node:fs';
 import {resolve,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root=fileURLToPath(new URL('../',import.meta.url)),native=join(root,'native-desktop');
-const raw=await readFile(join(root,'releases/web/v7.7.3/SalaryMate.html'));
+const folder=join(root,'releases/web/v7.7.3');
+const template=gunzipSync(await readFile(join(folder,'source.html.gz'))).toString('utf8');
+const raw=Buffer.from(template.replace(/@@ART\[([a-zA-Z0-9.-]+)\]@@/g,(_,name)=>readFileSync(join(root,'dist/dev/v5.0.0-dev.2/art',name)).toString('base64')));
+await writeFile(join(folder,'SalaryMate.html'),raw);
+
 if(createHash('sha256').update(raw).digest('hex')!=='1305740390d867f9db830a83e9f37a317749031ba0d3397defd7bc908fbc856b') throw Error('Release input digest mismatch');
 for(const name of ['package.json','package-lock.json']){
  const file=join(native,name), data=JSON.parse(await readFile(file));
