@@ -1,0 +1,52 @@
+name: SalaryMate 7.7.3 Windows x64
+on:
+  push:
+    branches: [dev/v5.0.0-dev.2]
+    paths:
+      - '.github/workflows/windows-773.yml'
+      - 'sites-source/scripts/windows-773.mjs'
+      - 'sites-source/scripts/standalone-773.mjs'
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: bash
+        working-directory: sites-source/native-desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: sites-source/native-desktop/package-lock.json
+      - name: Prepare verified release and native adapters
+        run: |
+          mkdir -p ../releases/web/v7.7.3
+          curl --retry 3 -fsSL https://salarymate.sparcgx2420.chatgpt.site/releases/SalaryMate_v7.7.3.html -o ../releases/web/v7.7.3/SalaryMate.html
+          node ../scripts/windows-773.mjs
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run assets
+      - run: npm run package -- --win --x64
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - run: npm run verify -- x64
+      - name: Install and start Windows application
+        shell: pwsh
+        run: |
+          $installer = Get-Item release/SalaryMate_v7.7.3_win_x64.exe
+          $dest = Join-Path $env:RUNNER_TEMP SalaryMateQA
+          $install = Start-Process $installer.FullName -ArgumentList "/S","/D=$dest" -Wait -PassThru
+          if ($install.ExitCode -ne 0) { throw "Installer failed: $($install.ExitCode)" }
+          $app = Start-Process (Join-Path $dest SalaryMate.exe) -PassThru
+          Start-Sleep -Seconds 8
+          if ($app.HasExited) { throw "Installed app exited on launch" }
+          Stop-Process -Id $app.Id -Force
+      - name: Publish Windows installer with verification hashes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v7.7.3-desktop.1 --target "$GITHUB_SHA" --title "SalaryMate v7.7.3 Windows 64 位元" --notes "修正跨結薪期扣款、特休週年計算與超賣損益。Windows x64 安裝版。" release/SalaryMate_v7.7.3_win_x64.exe release/SHA256SUMS-win32-x64.txt release/verification-win32-x64.json release/SalaryMate_v7.7.3_content.smupdate release/SalaryMate_v7.7.3_content.json
