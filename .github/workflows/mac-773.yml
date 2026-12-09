@@ -1,0 +1,84 @@
+name: SalaryMate 7.7.3 macOS Apple Silicon
+on:
+  push:
+    branches: [dev/v5.0.0-dev.2]
+    paths: ['.github/workflows/mac-773.yml']
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: macos-15
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: sites-source/native-desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: sites-source/native-desktop/package-lock.json
+      - name: Prepare the verified 7.7.3 desktop source
+        run: |
+          test "$(uname -m)" = arm64
+          node ../scripts/windows-773.mjs
+          npm pkg set 'build.dmg.title=SalaryMate v7.7.3'
+          python3 - <<'PY'
+          from pathlib import Path
+          f=Path('../scripts/standalone-773.mjs')
+          s=f.read_text().replace("    const prior=classic", """    view=view.replaceAll('download/v7.6.1-desktop.5/SalaryMate_v7.6.1_mac_arm64.dmg','download/v7.7.3-desktop.1/SalaryMate_v7.7.3_mac_arm64.dmg');
+              const prior=classic""")
+          s=s.replace('  const shell=html.match', """  html=html.replace("href: DESKTOP_BASE + 'mac_arm64.dmg'", "href: 'https://github.com/sparcgx/SalaryMate/releases/download/v7.7.3-desktop.1/SalaryMate_v7.7.3_mac_arm64.dmg'");
+            const shell=html.match""")
+          f.write_text(s)
+          f=Path('../scripts/build-desktop-assets.mjs')
+          f.write_text(f.read_text().replace("previousRelease+'download/v7.6.1-desktop.5/SalaryMate_v7.6.1_mac_arm64.dmg'","previousRelease+'download/'+desktopTag+'/SalaryMate_v'+pkg.version+'_mac_arm64.dmg'"))
+          PY
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run assets
+      - run: npm run package -- --mac --arm64
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - run: npm run verify -- arm64
+      - name: Verify and mount DMG, copy and launch installed app
+        run: |
+          set -euo pipefail
+          img=release/SalaryMate_v7.7.3_mac_arm64.dmg
+          mountpoint="$RUNNER_TEMP/salarymate-volume"
+          mkdir -p "$mountpoint" "$RUNNER_TEMP/install"
+          hdiutil verify "$img"
+          hdiutil attach "$img" -readonly -nobrowse -mountpoint "$mountpoint"
+          ditto "$mountpoint/SalaryMate.app" "$RUNNER_TEMP/install/SalaryMate.app"
+          hdiutil detach "$mountpoint"
+          app="$RUNNER_TEMP/install/SalaryMate.app"
+          codesign --verify --deep --strict "$app"
+          test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$app/Contents/Info.plist")" = 7.7.3
+          "$app/Contents/MacOS/SalaryMate" >"$RUNNER_TEMP/salarymate.log" 2>&1 &
+          pid=$!
+          sleep 10
+          kill -0 "$pid"
+          kill "$pid"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SalaryMate-mac-arm64-773
+          path: |
+            sites-source/native-desktop/release/SalaryMate_v7.7.3_mac_arm64.dmg
+            sites-source/native-desktop/release/SHA256SUMS-darwin-arm64.txt
+            sites-source/native-desktop/release/verification-darwin-arm64.json
+  publish:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: SalaryMate-mac-arm64-773
+      - name: Publish verified Mac installer alongside Windows
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum -c SHA256SUMS-darwin-arm64.txt
+          gh release upload v7.7.3-desktop.1 --repo "$GITHUB_REPOSITORY" SalaryMate_v7.7.3_mac_arm64.dmg SHA256SUMS-darwin-arm64.txt verification-darwin-arm64.json
+          gh release edit v7.7.3-desktop.1 --repo "$GITHUB_REPOSITORY" --title 'SalaryMate v7.7.3 Windows x64 與 Mac M 系列'
