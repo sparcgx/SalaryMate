@@ -1,0 +1,103 @@
+name: SalaryMate v7.7.4 desktop and offline release
+on:
+  push:
+    branches: [dev/v5.0.0-dev.2]
+    paths:
+      - '.github/workflows/release-774.yml'
+      - 'sites-source/scripts/desktop-774.mjs'
+      - 'sites-source/scripts/standalone-774.mjs'
+      - 'sites-source/releases/web/v7.7.4/source.html.gz'
+permissions:
+  contents: read
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: windows-2022, platform: win, arch: x64}
+          - {os: macos-15, platform: mac, arch: arm64}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: sites-source/native-desktop
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: sites-source/native-desktop/package-lock.json
+      - run: node ../scripts/desktop-774.mjs
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run assets
+      - run: npm run package -- --${{ matrix.platform }} --${{ matrix.arch }}
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - run: npm run verify -- ${{ matrix.arch }}
+      - name: Install and start Windows application
+        if: matrix.platform == 'win'
+        shell: pwsh
+        run: |
+          $installer = Get-Item release/SalaryMate_v7.7.4_win_x64.exe
+          $dest = Join-Path $env:RUNNER_TEMP SalaryMateQA
+          $install = Start-Process $installer.FullName -ArgumentList "/S","/D=$dest" -Wait -PassThru
+          if ($install.ExitCode -ne 0) { throw "Installer failed: $($install.ExitCode)" }
+          $app = Start-Process (Join-Path $dest SalaryMate.exe) -PassThru
+          Start-Sleep -Seconds 8
+          if ($app.HasExited) { throw "Installed app exited on launch" }
+          Stop-Process -Id $app.Id -Force
+      - name: Verify and mount DMG, copy and launch installed app
+        if: matrix.platform == 'mac'
+        run: |
+          set -euo pipefail
+          img=release/SalaryMate_v7.7.4_mac_arm64.dmg
+          mountpoint="$RUNNER_TEMP/salarymate-volume"
+          mkdir -p "$mountpoint" "$RUNNER_TEMP/install"
+          hdiutil verify "$img"
+          hdiutil attach "$img" -readonly -nobrowse -mountpoint "$mountpoint"
+          ditto "$mountpoint/SalaryMate.app" "$RUNNER_TEMP/install/SalaryMate.app"
+          hdiutil detach "$mountpoint"
+          app="$RUNNER_TEMP/install/SalaryMate.app"
+          codesign --verify --deep --strict "$app"
+          test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$app/Contents/Info.plist")" = 7.7.4
+          "$app/Contents/MacOS/SalaryMate" >"$RUNNER_TEMP/salarymate.log" 2>&1 &
+          pid=$!
+          sleep 10
+          kill -0 "$pid"
+          kill "$pid"
+      - name: Collect release files
+        run: |
+          mkdir -p output
+          cp release/SHA256SUMS-*.txt release/verification-*.json output/
+          if [ "${{ matrix.platform }}" = win ]; then
+            cp release/*.exe release/*_content.smupdate release/*_content.json ../releases/web/v7.7.4/*_offline.html output/
+          else
+            cp release/*.dmg output/
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SalaryMate-774-${{ matrix.platform }}
+          path: sites-source/native-desktop/output/
+          compression-level: 0
+          if-no-files-found: error
+  publish:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: SalaryMate-774-*
+          merge-multiple: true
+      - name: Verify and publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum -c SHA256SUMS-win32-x64.txt
+          sha256sum -c SHA256SUMS-darwin-arm64.txt
+          sha256sum SalaryMate_v7.7.4_* > SHA256SUMS.txt
+          gh release create v7.7.4-desktop.1 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "SalaryMate v7.7.4 年度回顧｜Windows、Mac 與單一網頁版" --notes "在年度報稅頁選擇「打開年度回顧」，查看整年實領、扣繳與休假。提供 Windows 64 位元、Apple Silicon Mac 及離線 HTML。Windows 版未經發行者簽章，Mac 版採臨時簽章，尚未經 Apple 公證。" SalaryMate_v7.7.4_* SHA256SUMS*.txt verification-*.json
