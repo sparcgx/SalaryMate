@@ -1,0 +1,49 @@
+import {readFile,writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {gunzipSync} from 'node:zlib';
+import {readFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=fileURLToPath(new URL('../',import.meta.url)),native=join(root,'native-desktop');
+const folder=join(root,'releases/web/v7.7.5');
+const template=gunzipSync(await readFile(join(folder,'source.html.gz'))).toString('utf8');
+const raw=Buffer.from(template.replace(/@@ART\[([a-zA-Z0-9.-]+)\]@@/g,(_,name)=>readFileSync(join(root,'dist/dev/v5.0.0-dev.2/art',name)).toString('base64')));
+await writeFile(join(folder,'SalaryMate.html'),raw);
+
+if(createHash('sha256').update(raw).digest('hex')!=='ebf187bde474803443bc6704606ec68b632c9956c6bc59b9f8b1ecd7f42e5640') throw Error('Release input digest mismatch');
+for(const name of ['package.json','package-lock.json']){
+ const file=join(native,name), data=JSON.parse(await readFile(file));
+ data.version='7.7.5';
+ if(data.packages)data.packages[''].version=data.version;
+ if(data.build){data.desktopRelease=1;data.build.dmg.title='SalaryMate v7.7.5';data.build.buildVersion='7070501';data.description='SalaryMate v7.7.5 個人薪資與投資管理';}
+ await writeFile(file,JSON.stringify(data,null,2)+'\n');
+}
+// The classic desktop view needs its existing native backup and PDF hooks.
+// Reuse the same palette and theme handlers as the offline edition in its startup closure.
+const v5=JSON.parse(raw.toString().match(/id="smx-ui-v5">(.*?)<\/script>/s)[1]);
+const start=v5.indexOf('    const V5_GRADIENT_THEMES ='),end=v5.indexOf('    /* v7.7：5.0 的「設定」',start);
+if(start<0||end<=start||!v5.slice(start,end).includes('window.SalaryMateThemeBridge')) throw Error('Missing classic theme bridge');
+const hooks=join(native,'renderer/app-hooks.js');
+const hooksBase=(await readFile(hooks,'utf8')).split('// Begin desktop 775 theme')[0].trimEnd();
+await writeFile(hooks,hooksBase+'\n// Begin desktop 775 theme\n'+v5.slice(start,end)+'\nwindow.SalaryMateEclipse?.refresh();\n');
+const builder=join(root,'scripts/build-desktop-assets.mjs');
+const historic="{version:'7.6.1',package:5,date:'2026-12-08',tag:'\"+desktopTag+\"'";
+const update="{version:'7.7.5',package:1,date:'2026-12-16',tag:'\"+desktopTag+\"',title:['日蝕深淺色開關與玻璃滑塊選單','Light and dark modes and glass menu slider'],items:[['記住深淺色配色與風格，改善深色文字對比。','Save light and dark palettes and improve contrast.']]},\\n  ";
+const build=(await readFile(builder,'utf8')).replace(historic,update+historic.replace('"+desktopTag+"','v7.6.1-desktop.5')).replace("source:'releases/web/v7.6.1 +","source:'releases/web/v7.7.5 +");
+await writeFile(builder,build);
+
+const adapters=join(native,'scripts/build-interfaces.mjs');
+await writeFile(adapters,`import {entry} from '../../scripts/standalone-775.mjs';
+import {copyFile,writeFile} from 'node:fs/promises';
+import path from 'node:path';
+export async function buildInterfaces(stage,classic,desktopPolicy){
+ const page=await entry({classic,bridge:true});
+ await copyFile(new URL('../renderer/web-bridge.js',import.meta.url),path.join(stage,'web-bridge.js'));
+ await writeFile(path.join(stage,'index.html'),page.html);
+ return desktopPolicy.replace("script-src 'self'", "script-src 'self' "+page.hashes.join(' ')).replace("connect-src 'self'", "connect-src 'self' https://salarymate.sparcgx2420.chatgpt.site https://ws.api.cnyes.com https://api.finmindtrade.com https://www.twse.com.tw https://open.er-api.com https://cdn.jsdelivr.net https://raw.githubusercontent.com");
+}
+`);
+
+const {entry}=await import('./standalone-775.mjs');
+const offline=await entry({offline:true});
+await writeFile(join(folder,'SalaryMate_v7.7.5_offline.html'),offline.html);
