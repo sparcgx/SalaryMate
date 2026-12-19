@@ -1,0 +1,66 @@
+<!doctype html>
+<!-- Serve this file in an isolated static test directory alongside these unmodified files.
+     before.html     = SalaryMate_v7.7.6_offline.html
+     SalaryMate.html = SalaryMate_v7.7.7_offline.html
+     Use a fresh origin with no personal ledger. Tests enter hours but do not submit records. -->
+<html lang="zh-Hant"><meta charset="utf-8"><title>SalaryMate 出勤月曆回歸測試</title>
+<style>body{font:15px system-ui;background:#eff5f7;color:#172735}header{padding:14px}iframe{border:none;transform-origin:left top;transform:scale(.58)}pre{white-space:pre-wrap}</style>
+<header><strong>SalaryMate 出勤月曆回歸測試</strong><pre id="status"></pre></header>
+<iframe title="測試用出勤月曆" width="1920" height="1150"></iframe>
+<script>
+const out=document.querySelector('#status'),frame=document.querySelector('iframe');
+function log(s){out.textContent+=s+'\n'}
+const tests=[];
+const rect=e=>e.getBoundingClientRect();
+async function load(src,id){
+  frame.width=1920;
+  await new Promise((resolve,reject)=>{frame.onload=resolve;frame.onerror=reject;frame.src=src+'?ui=v'+id});
+  const d=frame.contentDocument;
+  const el=d.querySelector(id===7?'[data-nav="calendar"]':'[data-tab="calendar"]');
+  if(!el)throw Error('Missing calendar nav '+id+' '+d.title);
+  el.click();
+  await new Promise(r=>requestAnimationFrame(r));
+  if(!d.querySelector('#inlineOtHoursInput')) throw Error('Missing overtime form '+id);
+  return d;
+}
+function measure(d,width,style,enabled=true){
+  frame.width=width;
+  d.documentElement.setAttribute('data-sm-style',style);
+  d.documentElement.setAttribute('data-sm-finish',enabled?'on':'off');
+  const panel=d.querySelector('.day-card'), month=panel.previousElementSibling, grid=panel.parentElement, foot=grid.nextElementSibling;
+  const box=rect(panel),cal=rect(month);
+  const delta=+(box.top-cal.top).toFixed(1),gap=+(rect(foot).top-box.bottom).toFixed(1);
+  const pos=d.defaultView.getComputedStyle(panel).position;
+  return {style,width,enabled,pos,delta,gap,ok:gap>=0&& (width>1240 ? Math.abs(delta)<1 && pos==='sticky' : box.top>=cal.bottom&&pos==='relative')};
+}
+function quick(d,id){
+  const input=d.querySelector('#inlineOtHoursInput'),previous=input.value;
+  const btns=[...d.querySelectorAll('[data-action="set-inline-ot-hours"]')];
+  if(!['8','2'].includes(previous)||btns.map(b=>b.dataset.hours).join(',')!=='1,1.5,2,3,4,8,10')throw Error('Unexpected preset or default v'+id);
+  for(const b of btns){
+    b.click();
+    if(input.value!==b.dataset.hours||!input.checkValidity())throw Error('Cannot apply '+b.textContent);
+  }
+  log('v'+id+' 快選 7/7，預填 '+previous+'h，點按後 '+input.value+'h');
+}
+async function run(){
+  const old=await load('before.html',7);
+  for(const s of ['doodle','pixel-luxe'])log('v7.7.6 '+JSON.stringify(measure(old,1920,s)));
+  const v6=await load('SalaryMate.html',6);
+  quick(v6,6);
+  const d=await load('SalaryMate.html',7);
+  quick(d,7);
+  for (const width of [1920,1440,1280,1241,1240,1024,768,430,390,360]){
+    for(const style of ['default','glass','autumn','doodle','cream','dusk','pencil','studio','macaron-luxe','pixel-luxe']){
+      for(const enabled of [true,false])tests.push(measure(d,width,style,enabled));
+    }
+  }
+  for(const style of ['doodle','pixel-luxe'])log('v7.7.7 '+JSON.stringify(measure(d,1920,style)));
+  const errors=tests.filter(r=>!r.ok);
+  log('幾何檢查 '+(tests.length-errors.length)+' / '+tests.length+' 通過，最小統計間距 '+Math.min(...tests.map(r=>r.gap))+'px');
+  if(errors.length)throw Error(JSON.stringify(errors.slice(0,4)));
+  document.title='PASS SalaryMate 出勤月曆';
+  log('PASS');
+}
+run().catch(e=>{log('FAIL '+e.message);document.title='FAIL SalaryMate 出勤月曆'});
+</script></html>
