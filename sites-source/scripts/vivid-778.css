@@ -1,0 +1,91 @@
+/* Preserve the foreground and status colours of each style. */
+@media screen {
+  .sv-palette{container:sv / inline-size;min-width:0;max-width:100%}
+  .ss-wrap .sv-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;min-width:0}
+  .ss-wrap .sv-grid button.sv-choice{
+    appearance:none;position:relative;display:flex;flex-direction:column;gap:0;align-items:stretch;justify-content:flex-start;
+    width:100%;min-width:0;max-width:100%;height:auto;padding:6px;margin:0;line-height:1.4;cursor:pointer;
+    text-align:start;white-space:normal;color:var(--ss-ink);border-radius:16px;
+    background:color-mix(in srgb,var(--ss-card) 92%,var(--sv-a));border:1px solid var(--ss-line);
+    box-shadow:0 2px 4px #192d4910;transition:box-shadow .16s ease,border-color .16s ease;
+  }
+  .ss-wrap .sv-grid .sv-choice:is(:hover,:focus-visible){border-color:var(--ss-accent);box-shadow:0 4px 13px color-mix(in srgb,var(--sv-d) 23%,transparent)}
+  .ss-wrap .sv-grid .sv-choice[aria-pressed=true]{
+    border-color:var(--ss-accent);box-shadow:0 0 0 1.5px var(--ss-accent),0 5px 13px color-mix(in srgb,var(--sv-d) 22%,transparent);
+    background:color-mix(in srgb,var(--ss-card) 90%,var(--sv-d))
+  }
+  .ss-wrap .sv-choice .sv-scene{display:block;position:relative;isolation:isolate;overflow:hidden;width:100%;height:clamp(62px,8cqi,102px);flex:none;
+    border-radius:11px;background:var(--sv-paint);box-shadow:inset 0 0 0 1px #0a275814}
+  .sv-scene::before{content:"";position:absolute;inset:0;background:var(--sv-stroke) center/100% 100% no-repeat}
+  .sv-scene::after{content:"";position:absolute;inset:0;background:linear-gradient(128deg,transparent 24%,#fff6 51%,transparent 75%);transform:translateX(-110%)}
+  .sv-label{display:flex;align-items:center;gap:4px;justify-content:space-between;padding:9px 6px 4px}
+  .ss-wrap .sv-label strong{font-size:.93rem;line-height:1.45;font-weight:680;letter-spacing:.005em;min-width:0;overflow-wrap:anywhere;text-wrap:balance}
+  .sv-tick{display:grid;place-items:center;width:20px;height:20px;flex:none;border-radius:50%;border:1px solid var(--ss-line2);color:transparent}
+  .sv-choice[aria-pressed=true] .sv-tick{background:var(--ss-accent);color:var(--ss-on-accent);border-color:transparent}
+  .sv-choice .sv-tick .ss-ic{height:14px;width:14px;stroke-width:2.7}
+  .sv-foot{display:flex;align-items:center;justify-content:space-between;gap:5px;min-height:21px;margin-top:auto;padding:0 6px 5px}
+  .sv-chips{display:flex;gap:3px}.sv-chips i{display:block;width:11px;height:11px;border-radius:50%;border:1px solid #0c1b3012}
+  .sv-chips i:nth-child(1){background:var(--sv-a)}.sv-chips i:nth-child(2){background:var(--sv-b)}.sv-chips i:nth-child(3){background:var(--sv-c)}
+  .sv-chips i:nth-child(4){background:var(--sv-d)}.sv-chips i:nth-child(5){background:var(--sv-e)}
+  .ss-wrap .sv-foot small{font-size:.73rem;font-weight:600;color:var(--ss-ink2);line-height:1.45}
+  .sv-choice[aria-pressed=false] .sv-foot small{visibility:hidden}
+  @container sv (max-width:719px){
+    .ss-wrap .sv-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .ss-wrap .sv-choice .sv-scene{height:clamp(58px,16cqi,95px)}
+  }
+  @container sv (max-width:380px){
+    .ss-wrap .sv-grid{gap:10px}
+    .ss-wrap .sv-grid button.sv-choice{padding:4px;border-radius:13px}
+    .ss-wrap .sv-label{padding:7px 3px 3px;align-items:flex-start}
+    .ss-wrap .sv-label strong{font-size:.83rem}
+    .sv-label .sv-tick{width:16px;height:16px;margin-top:1px}
+    .sv-label .sv-locale{display:block;font-size:.79rem;color:var(--ss-ink2)}
+    .sv-foot{padding:2px 3px 3px;gap:2px}
+    .sv-chips i{width:8px;height:8px}
+    .ss-wrap .sv-foot small{font-size:.67rem}
+  }
+  @container sv (max-width:248px){.ss-wrap .sv-grid{grid-template-columns:minmax(0,1fr)}}
+  html[data-palette] .desk-layer{background:var(--sv-haze),var(--desk-image,none),var(--desk)}
+  html[data-palette] body:has(>.app-shell){background:var(--sv-haze),var(--bg-accent,none),var(--bg);background-attachment:fixed}
+  html[data-v5-palette] body[data-interface-style]{background-image:var(--sv-haze),var(--sm-grad-bg,linear-gradient(140deg,transparent,transparent))!important;background-attachment:fixed!important}
+  :is(.theme-dot,.palette-dot)[data-palette-pick],.theme-opt[data-palette-pick] .theme-sw{background:var(--sv-ribbon)!important}
+  html:is([data-palette],[data-v5-palette]) :is(.app .slip)::before{background:var(--sv-ribbon)}
+  /* Keep the original dark salary card behind white amounts, including the contrast scrim. */
+  html[data-palette] .hero-pay-card::after{
+    background:radial-gradient(circle,color-mix(in srgb,var(--sv-c) 32%,transparent),transparent 70%)
+  }
+  html[data-palette]:not([data-sm-style]) .hero-pay-card{border-image-source:var(--sv-ribbon)}
+  html[data-v5-palette] :is(.v5-home-summary,.stock-panel.stock-hero){
+    background-image:linear-gradient(115deg,color-mix(in srgb,var(--sv-b) 11%,transparent),transparent 47%,color-mix(in srgb,var(--sv-d) 16%,transparent))
+  }
+  /* A single low-opacity veil on top of the existing style's materials. */
+  html[data-sm-finish=on]:is([data-palette],[data-v5-palette]) :is(#mainViewport,#mainContent) :is(.vh,.view-header,.ss-head,.view>.page-head){
+    background:var(--sm2-trim) left bottom / 112px 8px repeat-x,var(--sm2-pattern) left top / 56px 56px repeat,
+    linear-gradient(111deg,color-mix(in srgb,var(--sv-b) 10%,var(--sm2-start)),var(--sm2-start) 34%,color-mix(in srgb,var(--sv-c) 14%,var(--sm2-end)) 74%,color-mix(in srgb,var(--sv-d) 22%,var(--sm2-end)))!important
+  }
+  html:is([data-palette],[data-v5-palette]) :is(.ss-rail-list .ss-nav[aria-current=page],.nav-item[aria-current=page],.nav-tab.active,.tab-btn.active){
+    background-image:linear-gradient(105deg,color-mix(in srgb,var(--sv-b) 12%,transparent),transparent 42%,color-mix(in srgb,var(--sv-d) 17%,transparent))
+  }
+  html[data-palette] .side{overflow-x:hidden;overflow-y:auto}
+  html[data-palette] .theme-dots{min-width:0}
+  #themeMenu,#quickAddMenu{max-height:calc(100dvh - var(--ss-sticky,100px) - 16px);overflow-y:auto;overscroll-behavior:contain}
+  .ss-wrap .ss-rail{scrollbar-width:thin;overscroll-behavior:contain}
+  .ss-wrap .ss-choices{overflow:clip;overflow-clip-margin:5px}
+  .v5-tools-body,.v5-tools-body .calc-sheet-layout,.v5-tools-body .calc-workbench,.v5-tools-body .calc-panel,.v5-tools-body .multiplier-wrap{min-width:0;max-width:100%}
+  .v5-tools-body .multiplier-wrap{overflow-x:auto;padding-bottom:6px;overscroll-behavior-inline:contain}
+  .v5-tools-body .multiplier-wrap table{min-width:405px}
+  .chart .col-tip{max-width:min(180px,calc(100vw - 74px));min-width:min(170px,calc(100vw - 74px))}
+  .chart .col:not(:hover):not(:focus-visible) .col-tip{display:none}
+  .chart .col:nth-child(3) .col-tip{left:0;transform:none}
+  .chart .col:nth-last-child(3) .col-tip{left:auto;right:0;transform:none}
+}
+@media screen and (min-width:721px){html[data-interface-style] .sidebar{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}}
+@media screen and (min-width:1061px){.calendar-workspace .day-inspector{top:var(--ss-sticky,86px)}}
+@media screen and (min-width:1241px){.g-cal .day-card{top:var(--ss-sticky,76px)}}
+@media screen and (prefers-reduced-motion:no-preference){
+ html:is([data-motion=dynamic],[data-motion=multi-dynamic]) .sv-choice:is(:hover,:focus-visible) .sv-scene::after,
+ body:is([data-surface-opacity=dynamic],[data-surface-opacity=multi-dynamic]) .sv-choice:is(:hover,:focus-visible) .sv-scene::after{animation:sv-lustre .85s ease-out}
+ @keyframes sv-lustre{to{transform:translateX(110%)}}
+}
+@media(forced-colors:active){.ss-wrap .sv-grid button[aria-pressed=true]{outline:3px solid Highlight}.sv-choice[aria-pressed=true] .sv-tick{color:Highlight}}
+
