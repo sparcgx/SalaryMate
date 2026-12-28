@@ -1,0 +1,42 @@
+@media screen{
+.fin8{--fcard:var(--paper,var(--surface,#fff));--fink:var(--ink,var(--text,#1e324a));--fline:var(--rule,var(--line,#d2dce6));--fmuted:var(--ink-2,var(--ink-secondary,var(--muted,#526479)));--fbrand:var(--accent,var(--brand,#145995));display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 16px;container:f8 / inline-size;min-width:0}
+html:is([data-sm-style=dusk],[data-sm-style=pixel-luxe],[data-interface-style=dusk],[data-interface-style=pixel],[data-palette=ultraviolet]:not([data-sm-style]),[data-palette=supernova]:not([data-sm-style]),[data-sm-gradient=ultraviolet],[data-sm-gradient=supernova]) .fin8{--fcard:#18283e;--fink:#f4faff;--fmuted:#c8d9eb;--fline:#506786;--fbrand:#9ce4ff}
+main .fin8 button,dialog.n79 .sync8 .s8b{box-sizing:border-box;font:inherit;font-size:.92rem;font-weight:650;cursor:pointer;min-width:0;max-width:100%;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:9px 14px;line-height:1.42;overflow-wrap:anywhere;white-space:normal;border:1px solid var(--fline,var(--n-line));border-radius:13px;color:var(--fink,var(--n-ink));background:var(--fcard,var(--n-card));box-shadow:0 2px 5px #152c4110}
+main .fin8 button svg{color:var(--fbrand);flex:none}
+main .fin8 button:is(:hover,:focus-visible){border-color:var(--fbrand);box-shadow:0 2px 12px color-mix(in srgb,var(--sv-c) 20%,transparent)}
+main .fin8 .fin8card{flex:1 1 30%;display:flex;flex-flow:column;justify-content:flex-start;align-items:flex-start;gap:2px;padding:13px 17px;background:linear-gradient(130deg,var(--fcard) 24%,color-mix(in srgb,var(--sv-b) 12%,var(--fcard))),var(--fcard)}
+main .fin8 .fin8card[data-fin8=flow]{background:linear-gradient(130deg,var(--fcard) 24%,color-mix(in srgb,var(--sv-d) 14%,var(--fcard))),var(--fcard)}
+main .fin8 .fin8card>span{width:100%;display:flex;align-items:center;gap:7px}
+main .fin8 .fin8card small{font-size:.81rem;line-height:1.5;color:var(--fmuted);margin-top:5px;text-align:left}
+main .fin8 .fin8card i{font-size:1.05rem;font-style:normal;margin-left:auto;color:var(--fmuted)}
+main .fin8 .fin8card strong{font-size:clamp(1.13rem,3.3cqi,1.62rem);font-variant-numeric:tabular-nums;letter-spacing:-.02em;overflow-wrap:anywhere;max-width:100%}
+.fin8tools{display:grid;grid-template-rows:1fr 1fr;flex:0 1 24%;min-width:160px;gap:8px}
+@container f8 (max-width:650px){
+ .fin8tools{flex:1 1 100%;min-width:0;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;gap:10px}
+ main .fin8 .fin8card{padding:10px;flex:1 1 calc(50% - 6px)}
+ main .fin8 button{font-size:.86rem;padding:8px;gap:5px}
+ main .fin8 .fin8card small{font-size:.76rem}
+ main .fin8mini button{flex:1 1 auto}
+}
+@container f8 (max-width:330px){main .fin8 .fin8card i{display:none}main .fin8 button svg{width:16px}main .fin8 .fin8card{padding:8px}main .fin8 button{padding:7px 4px;font-size:.79rem}}
+dialog.n79 .sync8{line-height:1.55;font-size:.95rem;overflow-wrap:anywhere}
+dialog.n79 .sync8 :is(p,small){display:block;color:var(--n-muted);margin:6px 0 12px}
+dialog.n79 .sync8 h3{font-size:1.1rem;margin:17px 0 5px}
+dialog.n79 .sync8 .s8notice,dialog.n79 .sync8 .s8intro{border:1px solid var(--n-line);border-radius:14px;background:var(--n-bg);padding:13px 15px;margin-bottom:12px}
+dialog.n79 .sync8 .s8intro p{margin:5px 0 0}
+dialog.n79 .sync8 .s8notice{border-left:4px solid var(--n-accent);font-weight:600}
+dialog.n79 .sync8 .s8row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+dialog.n79 .sync8 .s8row>*{min-width:0;max-width:100%;white-space:normal}
+dialog.n79 .sync8 .s8row input{flex:1 1 240px;box-sizing:border-box;padding:11px;font:15px ui-monospace,monospace;background:var(--n-bg);color:var(--n-ink);border:1px solid var(--n-line);border-radius:10px}
+dialog.n79 .sync8 .s8check{display:flex;align-items:flex-start;gap:8px;margin:12px 0}
+dialog.n79 .sync8 .s8check input{flex:none;width:17px;height:17px;margin-top:3px}
+dialog.n79 .s8grid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));border:1px solid var(--n-line);border-radius:11px;overflow:hidden;font-size:.91rem}
+dialog.n79 .s8grid>*{padding:6px 9px;color:var(--n-ink);font-variant-numeric:tabular-nums}
+dialog.n79 .s8grid b{background:var(--n-bg)}
+dialog.n79 .s8grid :not(:nth-child(3n + 1)){text-align:right}
+dialog.n79 .sync8 :is(summary,button){cursor:pointer}
+dialog.n79[aria-busy=true] .sync8 button{opacity:.65;cursor:progress}
+html[data-private12] .fin8card strong{visibility:hidden!important}
+}
+@media print{.fin8{display:none!important}}
+dialog.n79 .n79-head button.n79-close::before,dialog.n79 .n79-head button.n79-close::after{content:none!important;display:none!important}
