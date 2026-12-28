@@ -1,0 +1,42 @@
+name: Attach the cross-verified v7.9.0 Apple Silicon disk image
+on:
+  push:
+    branches: [dev/v5.0.0-dev.2]
+    paths: [.github/workflows/publish-mac-790.yml]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: v7.9.0-desktop.1
+      DMG: SalaryMate_v7.9.0_mac_arm64.dmg
+    steps:
+      - name: Confirm the release and the Mac builder before downloading
+        run: |
+          set -euo pipefail
+          repo="$GITHUB_REPOSITORY"
+          test "$(gh release view "$TAG" -R "$repo" --json targetCommitish -q .targetCommitish)" = 7b9e6c3f2b1d3aa6329e553b1fdd95683720a2b6
+          test "$(gh api repos/$repo/actions/jobs/161732782182 --jq '.head_sha+" "+.conclusion')" = "1ef774696d7ef371487489c74b8465efa18e3719 success"
+          test "$(gh api repos/$repo/actions/jobs/161736353550 --jq .conclusion)" = cancelled
+          test "$(gh api repos/$repo/actions/artifacts/18052135376 --jq '.workflow_run.id')" = 52296582106
+          gh api repos/$repo/actions/artifacts/18052135376/zip > build.zip
+          echo 'a03aba72a5a9f1b3aef4bd0bbce4a4ed3278a8a466e864b46e6a7562159cea8d  build.zip' | sha256sum -c -
+          unzip -q build.zip "$DMG" SHA256SUMS-darwin-arm64.txt verification-darwin-arm64.json
+          echo "f4bb3cb153953a4af95fb02e4a125437f39183ada120e5b4b9d71d391b787b5f  $DMG" | sha256sum -c -
+          sha256sum -c SHA256SUMS-darwin-arm64.txt
+      - name: Publish and download-check the verified ARM64 disk image
+        run: |
+          set -euo pipefail
+          repo="$GITHUB_REPOSITORY"
+          gh release view "$TAG" -R "$repo" --json body --jq .body > notes.txt
+          echo >> notes.txt
+          echo 'Mac M 系列 DMG 採用建置 1ef7746。已於 Intel Mac 驗證磁碟映像、掛載、複製、ARM64 架構及臨時簽章，並在 Intel 版啟動與 DMG 位元相同的 app.asar。未在 Apple Silicon 主機啟動。與 Windows 封裝的功能相同，Mac 的下載入口直接指向 DMG。Mac 的校驗值請看 SHA256SUMS-darwin-arm64.txt。' >> notes.txt
+          gh release upload "$TAG" -R "$repo" "$DMG" SHA256SUMS-darwin-arm64.txt verification-darwin-arm64.json
+          gh release download "$TAG" -R "$repo" --pattern "$DMG" --dir verified
+          (cd verified && sha256sum -c ../SHA256SUMS-darwin-arm64.txt)
+          gh release edit "$TAG" -R "$repo" --notes-file notes.txt
+
