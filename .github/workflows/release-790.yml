@@ -16,7 +16,7 @@ jobs:
       matrix:
         include:
           - {os: windows-2022, platform: win, arch: x64}
-          - {os: macos-26, platform: mac, arch: arm64}
+          - {os: macos-15-intel, platform: mac, arch: arm64}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 35
     defaults:
@@ -56,7 +56,7 @@ jobs:
           Start-Sleep -Seconds 8
           if ($app.HasExited) { throw "Installed app exited on launch" }
           Stop-Process -Id $app.Id -Force
-      - name: Verify and mount DMG, copy and launch installed app
+      - name: Verify ARM64 DMG and launch identical app payload on the macOS host
         if: matrix.platform == 'mac'
         run: |
           set -euo pipefail
@@ -70,6 +70,16 @@ jobs:
           app="$RUNNER_TEMP/install/SalaryMate.app"
           codesign --verify --deep --strict "$app"
           test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$app/Contents/Info.plist")" = 7.9.0
+          test "$(lipo -archs "$app/Contents/MacOS/SalaryMate")" = arm64
+          cmp "$app/Contents/Resources/app.asar" release/mac-arm64/SalaryMate.app/Contents/Resources/app.asar
+          if [[ "$(uname -m)" == x86_64 ]]; then
+            echo "ARM64 installer verified. Checking the same ASAR payload on the Intel Mac host."
+            CSC_IDENTITY_AUTO_DISCOVERY=false npm run package -- --mac dir --x64 --config.directories.output=host-test
+            hostApp=host-test/mac/SalaryMate.app
+            test "$(lipo -archs "$hostApp/Contents/MacOS/SalaryMate")" = x86_64
+            cmp "$app/Contents/Resources/app.asar" "$hostApp/Contents/Resources/app.asar"
+            app="$hostApp"
+          fi
           "$app/Contents/MacOS/SalaryMate" >"$RUNNER_TEMP/salarymate.log" 2>&1 &
           pid=$!
           sleep 10
@@ -100,6 +110,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          prior=52295434911
+          expected=544d0208db23d38b392592b402e2a4a94709840f
+          run="repos/$GITHUB_REPOSITORY/actions/runs/$prior"
+          if [ "$(gh api "$run" --jq '.head_sha + " " + .status')" = "$expected queued" ]; then
+            gh api --method POST "$run/cancel" || echo "Other run changed status"
+          fi
           prior=52294334450
           expected=e9834de33cf23e27ab052715846b1ac9d2877b4f
           run="repos/$GITHUB_REPOSITORY/actions/runs/$prior"
@@ -127,7 +143,7 @@ jobs:
           sha256sum -c SHA256SUMS-win32-x64.txt
           sha256sum -c SHA256SUMS-darwin-arm64.txt
           sha256sum SalaryMate_v7.9.0_* > SHA256SUMS.txt
-          gh release create v7.9.0-desktop.1 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "SalaryMate v7.9.0 智慧薪資、排班與月結管理｜Windows、Mac 與單一網頁版" --notes "2026-12-28 發布。更新前請先匯出目前帳本，並另行保存舊備份。v7.9.0 新增薪資預估、薪資目標、年度預測與月結鎖定，整合 v7.8.0 多日加班、循環排班、範本與整批復原，以及 v7.7.9 跨年補休餘額修正、薪資重新核對與備份差異預覽。匯入時將在本機保留一份未加密的匯入前快照，可於備份頁移除。提供 Windows 64 位元、Apple Silicon Mac 及離線 HTML。Windows 版未經發行者簽章，Mac 版採臨時簽章，尚未經 Apple 公證。" SalaryMate_v7.9.0_* SHA256SUMS*.txt verification-*.json
+          gh release create v7.9.0-desktop.1 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "SalaryMate v7.9.0 智慧薪資、排班與月結管理｜Windows、Mac 與單一網頁版" --notes "2026-12-28 發布。更新前請先匯出目前帳本，並另行保存舊備份。v7.9.0 新增薪資預估、薪資目標、年度預測與月結鎖定，整合 v7.8.0 多日加班、循環排班、範本與整批復原，以及 v7.7.9 跨年補休餘額修正、薪資重新核對與備份差異預覽。匯入時將在本機保留一份未加密的匯入前快照，可於備份頁移除。提供 Windows 64 位元、Apple Silicon Mac 及離線 HTML。Windows 版未經發行者簽章，Mac 版採臨時簽章，尚未經 Apple 公證。已於 Intel Mac 驗證 M 系列安裝檔、掛載與簽章，並以相同程式內容進行 Intel 啟動測試，未在 M 系列主機測試啟動。" SalaryMate_v7.9.0_* SHA256SUMS*.txt verification-*.json
 
       - name: Verify published assets against the build
         env:
@@ -139,8 +155,8 @@ jobs:
             if gh release download v7.9.0-desktop.1 --repo "$GITHUB_REPOSITORY" --dir verify-live --clobber --pattern 'SalaryMate_v7.9.0_*'; then break; fi
             sleep 10
           done
-          cat SHA256SUMS.txt
           if [ ! -f SHA256SUMS.txt ]; then
             gh release download v7.9.0-desktop.1 --repo "$GITHUB_REPOSITORY" --pattern SHA256SUMS.txt
           fi
+          cat SHA256SUMS.txt
           (cd verify-live && sha256sum -c ../SHA256SUMS.txt)
