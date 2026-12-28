@@ -1,0 +1,123 @@
+name: SalaryMate v7.9.0 desktop and offline release
+on:
+  push:
+    branches: [dev/v5.0.0-dev.2]
+    paths:
+      - '.github/workflows/release-790.yml'
+      - 'sites-source/scripts/v790/**'
+      - 'sites-source/scripts/standalone-790.mjs'
+      - 'sites-source/scripts/desktop-790.mjs'
+permissions:
+  contents: read
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: windows-2022, platform: win, arch: x64}
+          - {os: macos-15, platform: mac, arch: arm64}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: sites-source/native-desktop
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: sites-source/native-desktop/package-lock.json
+      - run: node ../scripts/desktop-790.mjs
+      - name: Check payroll, leave, shifts, backups and previous file formats
+        if: matrix.platform == 'mac'
+        run: |
+          set -euo pipefail
+          for suite in core shifts forecast merge; do
+            node "../tests/v790/test-$suite.mjs" ../releases/web/v7.9.0/SalaryMate_v7.9.0_offline.html
+          done
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run assets
+      - run: npm run package -- --${{ matrix.platform }} --${{ matrix.arch }}
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - run: npm run verify -- ${{ matrix.arch }}
+      - name: Install and start Windows application
+        if: matrix.platform == 'win'
+        shell: pwsh
+        run: |
+          $installer = Get-Item release/SalaryMate_v7.9.0_win_x64.exe
+          $dest = Join-Path $env:RUNNER_TEMP SalaryMateQA
+          $install = Start-Process $installer.FullName -ArgumentList "/S","/D=$dest" -Wait -PassThru
+          if ($install.ExitCode -ne 0) { throw "Installer failed: $($install.ExitCode)" }
+          $app = Start-Process (Join-Path $dest SalaryMate.exe) -PassThru
+          Start-Sleep -Seconds 8
+          if ($app.HasExited) { throw "Installed app exited on launch" }
+          Stop-Process -Id $app.Id -Force
+      - name: Verify and mount DMG, copy and launch installed app
+        if: matrix.platform == 'mac'
+        run: |
+          set -euo pipefail
+          img=release/SalaryMate_v7.9.0_mac_arm64.dmg
+          mountpoint="$RUNNER_TEMP/salarymate-volume"
+          mkdir -p "$mountpoint" "$RUNNER_TEMP/install"
+          hdiutil verify "$img"
+          hdiutil attach "$img" -readonly -nobrowse -mountpoint "$mountpoint"
+          ditto "$mountpoint/SalaryMate.app" "$RUNNER_TEMP/install/SalaryMate.app"
+          hdiutil detach "$mountpoint"
+          app="$RUNNER_TEMP/install/SalaryMate.app"
+          codesign --verify --deep --strict "$app"
+          test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$app/Contents/Info.plist")" = 7.9.0
+          "$app/Contents/MacOS/SalaryMate" >"$RUNNER_TEMP/salarymate.log" 2>&1 &
+          pid=$!
+          sleep 10
+          kill -0 "$pid"
+          kill "$pid"
+      - name: Collect release files
+        run: |
+          mkdir -p output
+          cp release/SHA256SUMS-*.txt release/verification-*.json output/
+          if [ "${{ matrix.platform }}" = win ]; then
+            cp release/*.exe release/*_content.smupdate release/*_content.json ../releases/web/v7.9.0/*_offline.html output/
+          else
+            cp release/*.dmg output/
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SalaryMate-790-${{ matrix.platform }}
+          path: sites-source/native-desktop/output/
+          compression-level: 0
+          if-no-files-found: error
+  publish:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: SalaryMate-790-*
+          merge-multiple: true
+      - name: Verify and publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum -c SHA256SUMS-win32-x64.txt
+          sha256sum -c SHA256SUMS-darwin-arm64.txt
+          sha256sum SalaryMate_v7.9.0_* > SHA256SUMS.txt
+          gh release create v7.9.0-desktop.1 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "SalaryMate v7.9.0 智慧薪資、排班與月結管理｜Windows、Mac 與單一網頁版" --notes "2026-12-28 發布。更新前請先匯出目前帳本，並另行保存舊備份。v7.9.0 新增薪資預估、薪資目標、年度預測與月結鎖定，整合 v7.8.0 多日加班、循環排班、範本與整批復原，以及 v7.7.9 跨年補休餘額修正、薪資重新核對與備份差異預覽。匯入時將在本機保留一份未加密的匯入前快照，可於備份頁移除。提供 Windows 64 位元、Apple Silicon Mac 及離線 HTML。Windows 版未經發行者簽章，Mac 版採臨時簽章，尚未經 Apple 公證。" SalaryMate_v7.9.0_* SHA256SUMS*.txt verification-*.json
+
+      - name: Verify published assets against the build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release view v7.9.0-desktop.1 --repo "$GITHUB_REPOSITORY" --json tagName,url,isDraft,isPrerelease,assets --jq '{tagName,url,isDraft,isPrerelease,files:[.assets[].name]}'
+          for attempt in 1 2 3; do
+            if gh release download v7.9.0-desktop.1 --repo "$GITHUB_REPOSITORY" --dir verify-live --clobber --pattern 'SalaryMate_v7.9.0_*'; then break; fi
+            sleep 10
+          done
+          cat SHA256SUMS.txt
+          (cd verify-live && sha256sum -c ../SHA256SUMS.txt)
