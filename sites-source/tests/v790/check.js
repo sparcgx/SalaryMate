@@ -219,3 +219,43 @@ async function verify79(){
 }
 $('check79').onclick=verify79;
 
+
+$('cross79').onclick=async()=>{
+ if(busy)return; busy=true; log.innerText='';let count=0;
+ try{
+  const ok=(expr,n)=>{if(!expr)throw Error(n);count++};
+  await setup(7);
+  const target=JSON.stringify(['a',2027,1]);
+  const api=win().SM79api;
+  ok(api.commit(s=>{
+   s.sm79.shifts=[{companyId:'a',schedule:{mode:'custom',anchor:'2026-12-31',cycle:'日夜休休'}}];
+   s.sm79.goals={[target]:{target:64321}};
+   s.records.find(x=>x.companyId==='a'&&x.year==2026&&x.month==1).reconciliation={reviewed:true}
+  }),'write');
+  ok(api.changeLock('a',2026,1,true),'lock');
+  win().SMMerge.checkpoint(api.state());
+  for(const v of [6,5,7]){
+   statusLine.textContent='跨介面 '+v;
+   await new Promise((ok,fail)=>{fr.onload=ok;fr.onerror=fail;fr.src='SalaryMate.html?ui=v'+v+'&test='+Date.now()});
+   for(let j=0;j<120&&!win().SM79api;j++)await tick();
+   await tick();
+   const w=win(),a=w.SM79api;
+   ok(a?.view===v,'API');
+   ok(a.state().sm79.goals[target].target===64321,'goal');
+   ok(a.locked('a',2026,1),'lost lock');
+   ok(!a.locked('b',2026,1),'wrong company');
+   ok(w.SMShifts.shiftFor(a.state(),'a','2027-01-01')==='夜','shift');
+   ok(w.SMShifts.shiftFor(a.state(),'b','2027-01-01')==='','shift company');
+   ok(!a.commit(s=>{s.records.find(z=>z.companyId==='a'&&z.year==2026&&z.month==1).baseSalary+=200}),'lock bypass');
+   ok(a.commit(s=>{s.sm79.lastViewTest=v}),'other save');
+   ok(w.SalaryMateShell.completeExport(a.state()).sm79.goals[target].target===64321,'export');
+   w.SMMerge.restore(a);
+   const pane=doc().querySelector('dialog.n79[open]');
+   ok(pane?.querySelector('[data-restore]'),'open snapshot');
+   pane.close();await tick();
+   log.textContent+='v'+v+' PASS '+count+'\n';
+  }
+  statusLine.textContent='DONE '+count;
+ }catch(e){log.textContent+=e.stack.slice(0,245);statusLine.textContent+=' ERROR'}finally{busy=false}
+}
+

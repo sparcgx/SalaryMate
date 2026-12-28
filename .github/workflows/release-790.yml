@@ -16,7 +16,7 @@ jobs:
       matrix:
         include:
           - {os: windows-2022, platform: win, arch: x64}
-          - {os: macos-15, platform: mac, arch: arm64}
+          - {os: macos-26, platform: mac, arch: arm64}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 35
     defaults:
@@ -90,8 +90,24 @@ jobs:
           path: sites-source/native-desktop/output/
           compression-level: 0
           if-no-files-found: error
-  publish:
+  retire-queued-build:
     needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Retire only the superseded v7.9.0 build if still queued
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          prior=52294334450
+          expected=e9834de33cf23e27ab052715846b1ac9d2877b4f
+          run="repos/$GITHUB_REPOSITORY/actions/runs/$prior"
+          if [ "$(gh api "$run" --jq '.head_sha + " " + .status')" = "$expected queued" ]; then
+            gh api --method POST "$run/cancel" || echo "Original run changed status"
+          fi
+  publish:
+    needs: [package, retire-queued-build]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -104,6 +120,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          if gh release view v7.9.0-desktop.1 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo 'A release already exists. Keep published artifacts unchanged.'
+            exit 0
+          fi
           sha256sum -c SHA256SUMS-win32-x64.txt
           sha256sum -c SHA256SUMS-darwin-arm64.txt
           sha256sum SalaryMate_v7.9.0_* > SHA256SUMS.txt
@@ -120,4 +140,7 @@ jobs:
             sleep 10
           done
           cat SHA256SUMS.txt
+          if [ ! -f SHA256SUMS.txt ]; then
+            gh release download v7.9.0-desktop.1 --repo "$GITHUB_REPOSITORY" --pattern SHA256SUMS.txt
+          fi
           (cd verify-live && sha256sum -c ../SHA256SUMS.txt)
