@@ -1,0 +1,580 @@
+{
+ "schemaVersion": 15,
+ "appVersion": "5.3.2",
+ "companies": [
+  {
+   "id": "a",
+   "name": "測試公司a",
+   "employmentMode": "monthly",
+   "baseSalary": 48000,
+   "mealAllowance": 0,
+   "isCurrent": true,
+   "workHoursPerDay": 8,
+   "employmentStartDate": "2020-01-01",
+   "leaveQuotaCycle": "calendar",
+   "annualQuotaMode": "custom",
+   "customAnnualQuotaDays": 10,
+   "payrollPeriodType": "calendar",
+   "payrollCycleStartDay": 16,
+   "payrollCycleEndDay": 15
+  },
+  {
+   "id": "b",
+   "name": "測試公司b",
+   "employmentMode": "monthly",
+   "baseSalary": 48000,
+   "mealAllowance": 0,
+   "isCurrent": false,
+   "workHoursPerDay": 8,
+   "employmentStartDate": "2020-01-01",
+   "leaveQuotaCycle": "calendar",
+   "annualQuotaMode": "custom",
+   "customAnnualQuotaDays": 10,
+   "payrollPeriodType": "prev16",
+   "payrollCycleStartDay": 16,
+   "payrollCycleEndDay": 15
+  },
+  {
+   "id": "c",
+   "name": "測試公司c",
+   "employmentMode": "monthly",
+   "baseSalary": 48000,
+   "mealAllowance": 0,
+   "isCurrent": false,
+   "workHoursPerDay": 8,
+   "employmentStartDate": "2020-01-01",
+   "leaveQuotaCycle": "calendar",
+   "annualQuotaMode": "custom",
+   "customAnnualQuotaDays": 10,
+   "payrollPeriodType": "custom",
+   "payrollCycleStartDay": 26,
+   "payrollCycleEndDay": 25
+  }
+ ],
+ "records": [
+  {
+   "id": "a20261",
+   "companyId": "a",
+   "year": 2026,
+   "month": 1,
+   "payDate": "2026-01-05",
+   "baseSalary": 40000,
+   "mealAllowance": 2000,
+   "attendanceBonus": 1000,
+   "nightAllowance": 500,
+   "laborIns": 500,
+   "healthIns": 400,
+   "taxWithheld": 100,
+   "pensionSelf": 1200,
+   "customEarnings": [
+    {
+     "name": "津貼",
+     "amount": 300,
+     "id": "e1"
+    }
+   ],
+   "customDeductions": [],
+   "leavePayrollSeparated": true
+  },
+  {
+   "id": "a202612",
+   "companyId": "a",
+   "year": 2026,
+   "month": 12,
+   "payDate": "2026-12-05",
+   "baseSalary": 48000,
+   "mealAllowance": 2000,
+   "attendanceBonus": 1000,
+   "nightAllowance": 500,
+   "laborIns": 500,
+   "healthIns": 400,
+   "taxWithheld": 100,
+   "pensionSelf": 1200,
+   "customEarnings": [
+    {
+     "name": "津貼",
+     "amount": 300,
+     "id": "e1"
+    }
+   ],
+   "customDeductions": [],
+   "leavePayrollSeparated": true
+  },
+  {
+   "id": "a20271",
+   "companyId": "a",
+   "year": 2027,
+   "month": 1,
+   "payDate": "2027-01-05",
+   "baseSalary": 50000,
+   "mealAllowance": 2000,
+   "attendanceBonus": 1000,
+   "nightAllowance": 500,
+   "laborIns": 500,
+   "healthIns": 400,
+   "taxWithheld": 100,
+   "pensionSelf": 1200,
+   "customEarnings": [
+    {
+     "name": "津貼",
+     "amount": 300,
+     "id": "e1"
+    }
+   ],
+   "customDeductions": [],
+   "leavePayrollSeparated": true
+  },
+  {
+   "id": "b20271",
+   "companyId": "b",
+   "year": 2027,
+   "month": 1,
+   "payDate": "2027-01-05",
+   "baseSalary": 30000,
+   "mealAllowance": 2000,
+   "attendanceBonus": 1000,
+   "nightAllowance": 500,
+   "laborIns": 500,
+   "healthIns": 400,
+   "taxWithheld": 100,
+   "pensionSelf": 1200,
+   "customEarnings": [
+    {
+     "name": "津貼",
+     "amount": 300,
+     "id": "e1"
+    }
+   ],
+   "customDeductions": [],
+   "leavePayrollSeparated": true
+  }
+ ],
+ "overtimeLogs": [
+  {
+   "id": "a0",
+   "companyId": "a",
+   "date": "2026-12-15",
+   "type": "weekday",
+   "hours": 2,
+   "hourlyRate": 200
+  },
+  {
+   "id": "a1",
+   "companyId": "a",
+   "date": "2026-12-16",
+   "type": "weekday",
+   "hours": 2,
+   "hourlyRate": 200
+  },
+  {
+   "id": "a2",
+   "companyId": "a",
+   "date": "2026-12-25",
+   "type": "weekday",
+   "hours": 2,
+   "hourlyRate": 200
+  },
+  {
+   "id": "a3",
+   "companyId": "a",
+   "date": "2026-12-26",
+   "type": "weekday",
+   "hours": 2,
+   "hourlyRate": 200
+  },
+  {
+   "id": "a4",
+   "companyId": "a",
+   "date": "2026-12-31",
+   "type": "weekday",
+   "hours": 2,
+   "hourlyRate": 200
+  },
+  {
+   "id": "a5",
+   "companyId": "a",
+   "date": "2027-01-01",
+   "type": "weekday",
+   "hours": 2,
+   "hourlyRate": 200
+  },
+  {
+   "id": "a6",
+   "companyId": "a",
+   "date": "2027-01-15",
+   "type": "weekday",
+   "hours": 2,
+   "hourlyRate": 200
+  },
+  {
+   "id": "a7",
+   "companyId": "a",
+   "date": "2027-01-16",
+   "type": "weekday",
+   "hours": 2,
+   "hourlyRate": 200
+  },
+  {
+   "id": "a8",
+   "companyId": "a",
+   "date": "2027-01-25",
+   "type": "weekday",
+   "hours": 2,
+   "hourlyRate": 200
+  },
+  {
+   "id": "a9",
+   "companyId": "a",
+   "date": "2027-01-26",
+   "type": "weekday",
+   "hours": 2,
+   "hourlyRate": 200
+  },
+  {
+   "id": "a10",
+   "companyId": "a",
+   "date": "2027-01-31",
+   "type": "weekday",
+   "hours": 2,
+   "hourlyRate": 200
+  },
+  {
+   "id": "a11",
+   "companyId": "a",
+   "date": "2027-02-01",
+   "type": "weekday",
+   "hours": 2,
+   "hourlyRate": 200
+  },
+  {
+   "id": "b0",
+   "companyId": "b",
+   "date": "2026-12-15",
+   "type": "weekday",
+   "hours": 2,
+   "hourlyRate": 200
+  },
+  {
+   "id": "b1",
+   "companyId": "b",
+   "date": "2026-12-16",
+   "type": "weekday",
+   "hours": 2,
+   "hourlyRate": 200
+  },
+  {
+   "id": "b2",
+   "companyId": "b",
+   "date": "2026-12-25",
+   "type": "weekday",
+   "hours": 2,
+   "hourlyRate": 200
+  },
+  {
+   "id": "b3",
+   "companyId": "b",
+   "date": "2026-12-26",
+   "type": "weekday",
+   "hours": 2,
+   "hourlyRate": 200
+  },
+  {
+   "id": "b4",
+   "companyId": "b",
+   "date": "2026-12-31",
+   "type": "weekday",
+   "hours": 2,
+   "hourlyRate": 200
+  },
+  {
+   "id": "b5",
+   "companyId": "b",
+   "date": "2027-01-01",
+   "type": "weekday",
+   "hours": 2,
+   "hourlyRate": 200
+  },
+  {
+   "id": "b6",
+   "companyId": "b",
+   "date": "2027-01-15",
+   "type": "weekday",
+   "hours": 2,
+   "hourlyRate": 200
+  },
+  {
+   "id": "b7",
+   "companyId": "b",
+   "date": "2027-01-16",
+   "type": "weekday",
+   "hours": 2,
+   "hourlyRate": 200
+  },
+  {
+   "id": "b8",
+   "companyId": "b",
+   "date": "2027-01-25",
+   "type": "weekday",
+   "hours": 2,
+   "hourlyRate": 200
+  },
+  {
+   "id": "b9",
+   "companyId": "b",
+   "date": "2027-01-26",
+   "type": "weekday",
+   "hours": 2,
+   "hourlyRate": 200
+  },
+  {
+   "id": "b10",
+   "companyId": "b",
+   "date": "2027-01-31",
+   "type": "weekday",
+   "hours": 2,
+   "hourlyRate": 200
+  },
+  {
+   "id": "b11",
+   "companyId": "b",
+   "date": "2027-02-01",
+   "type": "weekday",
+   "hours": 2,
+   "hourlyRate": 200
+  },
+  {
+   "id": "c0",
+   "companyId": "c",
+   "date": "2026-12-15",
+   "type": "weekday",
+   "hours": 2,
+   "hourlyRate": 200
+  },
+  {
+   "id": "c1",
+   "companyId": "c",
+   "date": "2026-12-16",
+   "type": "weekday",
+   "hours": 2,
+   "hourlyRate": 200
+  },
+  {
+   "id": "c2",
+   "companyId": "c",
+   "date": "2026-12-25",
+   "type": "weekday",
+   "hours": 2,
+   "hourlyRate": 200
+  },
+  {
+   "id": "c3",
+   "companyId": "c",
+   "date": "2026-12-26",
+   "type": "weekday",
+   "hours": 2,
+   "hourlyRate": 200
+  },
+  {
+   "id": "c4",
+   "companyId": "c",
+   "date": "2026-12-31",
+   "type": "weekday",
+   "hours": 2,
+   "hourlyRate": 200
+  },
+  {
+   "id": "c5",
+   "companyId": "c",
+   "date": "2027-01-01",
+   "type": "weekday",
+   "hours": 2,
+   "hourlyRate": 200
+  },
+  {
+   "id": "c6",
+   "companyId": "c",
+   "date": "2027-01-15",
+   "type": "weekday",
+   "hours": 2,
+   "hourlyRate": 200
+  },
+  {
+   "id": "c7",
+   "companyId": "c",
+   "date": "2027-01-16",
+   "type": "weekday",
+   "hours": 2,
+   "hourlyRate": 200
+  },
+  {
+   "id": "c8",
+   "companyId": "c",
+   "date": "2027-01-25",
+   "type": "weekday",
+   "hours": 2,
+   "hourlyRate": 200
+  },
+  {
+   "id": "c9",
+   "companyId": "c",
+   "date": "2027-01-26",
+   "type": "weekday",
+   "hours": 2,
+   "hourlyRate": 200
+  },
+  {
+   "id": "c10",
+   "companyId": "c",
+   "date": "2027-01-31",
+   "type": "weekday",
+   "hours": 2,
+   "hourlyRate": 200
+  },
+  {
+   "id": "c11",
+   "companyId": "c",
+   "date": "2027-02-01",
+   "type": "weekday",
+   "hours": 2,
+   "hourlyRate": 200
+  }
+ ],
+ "leaveRecords": [
+  {
+   "id": "L",
+   "companyId": "a",
+   "type": "sick",
+   "status": "confirmed",
+   "startDate": "2026-12-31",
+   "endDate": "2027-01-04",
+   "date": "2026-12-31",
+   "durationMode": "range",
+   "includeWeekends": false,
+   "paidRatio": 50,
+   "attendanceDeduction": 0,
+   "quantity": 2
+  },
+  {
+   "id": "LB",
+   "companyId": "b",
+   "type": "sick",
+   "status": "confirmed",
+   "startDate": "2026-12-31",
+   "endDate": "2027-01-04",
+   "date": "2026-12-31",
+   "durationMode": "range",
+   "includeWeekends": false,
+   "paidRatio": 50,
+   "attendanceDeduction": 0,
+   "quantity": 2
+  },
+  {
+   "id": "LC",
+   "companyId": "c",
+   "type": "sick",
+   "status": "confirmed",
+   "startDate": "2026-12-31",
+   "endDate": "2027-01-04",
+   "date": "2026-12-31",
+   "durationMode": "range",
+   "includeWeekends": false,
+   "paidRatio": 50,
+   "attendanceDeduction": 0,
+   "quantity": 2
+  }
+ ],
+ "compTimeCredits": [],
+ "compTimeSettlements": [],
+ "salaryAdjustments": [],
+ "yearEndEstimates": [],
+ "investmentRecords": [
+  {
+   "id": "inv1",
+   "date": "2027-01-06",
+   "type": "interest",
+   "amount": 20
+  }
+ ],
+ "stockPortfolio": {
+  "assets": [
+   {
+    "id": "tw1",
+    "market": "TW",
+    "symbol": "2330",
+    "currency": "TWD",
+    "name": "測試股票",
+    "quotePrice": 150
+   }
+  ],
+  "transactions": [
+   {
+    "id": "t0",
+    "assetId": "tw1",
+    "date": "2026-12-18",
+    "type": "buy",
+    "quantity": 10,
+    "price": 100,
+    "fee": 10,
+    "tax": 0,
+    "amount": 0,
+    "fx": 1
+   },
+   {
+    "id": "t1",
+    "assetId": "tw1",
+    "date": "2026-12-30",
+    "type": "dividend",
+    "quantity": 0,
+    "price": 0,
+    "fee": 0,
+    "tax": 0,
+    "amount": 50,
+    "fx": 1
+   },
+   {
+    "id": "t2",
+    "assetId": "tw1",
+    "date": "2027-01-04",
+    "type": "buy",
+    "quantity": 5,
+    "price": 120,
+    "fee": 0,
+    "tax": 0,
+    "amount": 0,
+    "fx": 1
+   },
+   {
+    "id": "t3",
+    "assetId": "tw1",
+    "date": "2027-01-05",
+    "type": "sell",
+    "quantity": 12,
+    "price": 150,
+    "fee": 5,
+    "tax": 0,
+    "amount": 0,
+    "fx": 1
+   },
+   {
+    "id": "t4",
+    "assetId": "tw1",
+    "date": "2027-01-06",
+    "type": "dividend",
+    "quantity": 0,
+    "price": 0,
+    "fee": 2,
+    "tax": 0,
+    "amount": 80,
+    "fx": 1
+   }
+  ]
+ },
+ "uiPreferences": {
+  "selectedYear": 2026,
+  "companyFilter": "a",
+  "motionMode": "static"
+ },
+ "futureField": {
+  "memo": "保留"
+ }
+}

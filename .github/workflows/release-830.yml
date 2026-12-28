@@ -1,0 +1,194 @@
+name: SalaryMate v8.3.0 desktop and offline release
+on:
+  push:
+    branches: [dev/v5.0.0-dev.2]
+    paths:
+      - '.github/workflows/release-830.yml'
+      - 'sites-source/scripts/v830/**'
+      - 'sites-source/scripts/standalone-830.mjs'
+      - 'sites-source/scripts/desktop-830.mjs'
+permissions:
+  contents: read
+concurrency:
+  group: salarymate-release-830
+  cancel-in-progress: false
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: sites-source/native-desktop
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: sites-source/native-desktop/package-lock.json
+      - run: node ../scripts/desktop-830.mjs
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run assets
+      - name: Run payroll, ledger and new feature tests on the offline build
+        env:
+          SM_DESKTOP_TEST: '1'
+        run: |
+          set -euo pipefail
+          test -f ../scripts/v830/test-native.mjs
+          for suite in core shifts forecast merge; do
+            node "../tests/v790/test-$suite.mjs" ../releases/web/v8.3.0/SalaryMate_v8.3.0_offline.html
+          done
+          for suite in ../scripts/v712/test-{portfolio,reminders}.mjs ../scripts/v800/test-*.mjs ../tests/v800/test-*.mjs ../scripts/v830/test-*.mjs; do
+            [[ -f "$suite" ]] || continue
+            node "$suite" ../releases/web/v8.3.0/SalaryMate_v8.3.0_offline.html
+          done
+      - run: npm run package -- --win --x64
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - run: npm run verify -- x64
+      - name: Install and start Windows application
+        shell: pwsh
+        run: |
+          $installer = Get-Item release/SalaryMate_v8.3.0_win_x64.exe
+          $dest = Join-Path $env:RUNNER_TEMP SalaryMateQA
+          $install = Start-Process $installer.FullName -ArgumentList "/S","/D=$dest" -Wait -PassThru
+          if ($install.ExitCode -ne 0) { throw "Installer failed: $($install.ExitCode)" }
+          $app = Start-Process (Join-Path $dest SalaryMate.exe) -PassThru
+          Start-Sleep -Seconds 8
+          if ($app.HasExited) { throw "Installed app exited on launch" }
+          Stop-Process -Id $app.Id -Force
+      - name: Collect verified files
+        run: |
+          mkdir -p output
+          cp release/SHA256SUMS-*.txt release/verification-*.json release/*.exe release/*_content.smupdate release/*_content.json ../releases/web/v8.3.0/*_offline.html output/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SalaryMate-830-win
+          path: sites-source/native-desktop/output/
+          compression-level: 0
+          if-no-files-found: error
+  mac:
+    runs-on: macos-15-intel
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: sites-source/native-desktop
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: sites-source/native-desktop/package-lock.json
+      - run: node ../scripts/desktop-830.mjs
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run assets
+      - name: Run payroll, ledger and new feature tests on the offline build
+        env:
+          SM_DESKTOP_TEST: '1'
+        run: |
+          set -euo pipefail
+          test -f ../scripts/v830/test-native.mjs
+          for suite in core shifts forecast merge; do
+            node "../tests/v790/test-$suite.mjs" ../releases/web/v8.3.0/SalaryMate_v8.3.0_offline.html
+          done
+          for suite in ../scripts/v712/test-{portfolio,reminders}.mjs ../scripts/v800/test-*.mjs ../tests/v800/test-*.mjs ../scripts/v830/test-*.mjs; do
+            [[ -f "$suite" ]] || continue
+            node "$suite" ../releases/web/v8.3.0/SalaryMate_v8.3.0_offline.html
+          done
+      - run: npm run package -- --mac --arm64
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - run: npm run verify -- arm64
+      - name: Verify ARM64 DMG and launch identical app payload on the macOS host
+        run: |
+          set -euo pipefail
+          img=release/SalaryMate_v8.3.0_mac_arm64.dmg
+          mountpoint="$RUNNER_TEMP/salarymate-volume"
+          mkdir -p "$mountpoint" "$RUNNER_TEMP/install"
+          hdiutil verify "$img"
+          hdiutil attach "$img" -readonly -nobrowse -mountpoint "$mountpoint"
+          ditto "$mountpoint/SalaryMate.app" "$RUNNER_TEMP/install/SalaryMate.app"
+          hdiutil detach "$mountpoint"
+          app="$RUNNER_TEMP/install/SalaryMate.app"
+          codesign --verify --deep --strict "$app"
+          test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$app/Contents/Info.plist")" = 8.3.0
+          test "$(lipo -archs "$app/Contents/MacOS/SalaryMate")" = arm64
+          cmp "$app/Contents/Resources/app.asar" release/mac-arm64/SalaryMate.app/Contents/Resources/app.asar
+          if [[ "$(uname -m)" == x86_64 ]]; then
+            echo "ARM64 installer verified. Checking the same ASAR payload on the Intel Mac host."
+            CSC_IDENTITY_AUTO_DISCOVERY=false npm run package -- --mac dir --x64 --config.directories.output=host-test
+            hostApp=host-test/mac/SalaryMate.app
+            test "$(lipo -archs "$hostApp/Contents/MacOS/SalaryMate")" = x86_64
+            cmp "$app/Contents/Resources/app.asar" "$hostApp/Contents/Resources/app.asar"
+            app="$hostApp"
+          fi
+          "$app/Contents/MacOS/SalaryMate" >"$RUNNER_TEMP/salarymate.log" 2>&1 &
+          pid=$!
+          sleep 10
+          kill -0 "$pid"
+          kill "$pid"
+      - name: Collect verified files
+        run: |
+          mkdir -p output
+          cp release/SHA256SUMS-*.txt release/verification-*.json release/*.dmg output/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SalaryMate-830-mac
+          path: sites-source/native-desktop/output/
+          compression-level: 0
+          if-no-files-found: error
+  publish:
+    needs: [windows, mac]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: SalaryMate-830-win
+      - uses: actions/download-artifact@v4
+        with:
+          name: SalaryMate-830-mac
+      - name: Publish verified Windows, Mac, desktop content and offline HTML together
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          tag: v8.3.0-desktop.1
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS-win32-x64.txt
+          sha256sum -c SHA256SUMS-darwin-arm64.txt
+          echo 'bdbbe78efde130831a16e4b825d239d4de896e5257fa6b8626c0d91d38a64bda  SalaryMate_v8.3.0_offline.html' | sha256sum -c -
+          sha256sum SalaryMate_v8.3.0_{win_x64.exe,mac_arm64.dmg,content.smupdate,content.json,offline.html} > SHA256SUMS.txt
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --draft --target "$GITHUB_SHA" --title 'SalaryMate v8.3.0 投資管理' --notes '更新前請先匯出完整備份。5.0、6.0、7.0 三個介面同步更新，沿用原有持股和交易紀錄。
+
+          v8.0.1 修正成交時間、稅費、分割交易和估值，區分舊報價與成本暫估。v8.1.0 新增投資總覽、持股與帳戶查詢。v8.2.0 加入股息核對。v8.3.0 加入投資績效分析。
+
+          Windows x64 安裝版未經發行者簽章。Mac M 系列提供 ARM64 DMG，採臨時簽章，尚未經 Apple 公證。已核對 DMG、架構及簽章，並在 Intel Mac 啟動相同的 app.asar 內容。尚未驗證 Apple Silicon 原生啟動。SHA256SUMS.txt 列出兩款安裝包、桌面內容更新與單一網頁版的雜湊值。'
+          fi
+          gh release view "$tag" --json targetCommitish,isDraft,assets > release.json
+          test "$(jq -r .targetCommitish release.json)" = "$GITHUB_SHA"
+          if jq -e .isDraft release.json >/dev/null; then
+            for file in SalaryMate_v8.3.0_* SHA256SUMS*.txt verification-*.json; do
+              if jq -e --arg f "$file" 'any(.assets[]; .name == $f)' release.json >/dev/null; then
+                test "$(jq -r --arg f "$file" '.assets[] | select(.name == $f) | .digest' release.json)" = "sha256:$(sha256sum "$file" | cut -d' ' -f1)"
+              else
+                gh release upload "$tag" "$file"
+              fi
+            done
+            gh release edit "$tag" --draft=false --latest
+          fi
+          for attempt in 1 2 3; do
+            if gh release download "$tag" --dir verify-live --clobber --pattern 'SalaryMate_v8.3.0_*' --pattern 'SHA256SUMS.txt' &&
+              cmp SHA256SUMS.txt verify-live/SHA256SUMS.txt &&
+              (cd verify-live && sha256sum -c ../SHA256SUMS.txt); then
+              exit 0
+            fi
+            sleep 10
+          done
+          exit 1

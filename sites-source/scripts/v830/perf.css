@@ -1,0 +1,64 @@
+@media screen{
+dialog.n79 .perf83{
+ --perf83-cash:color-mix(in srgb,#d28119 76%,var(--n-ink));
+ --perf83-curve:color-mix(in srgb,var(--n-accent) 85%,var(--n-ink));
+ display:grid;grid-template-columns:minmax(0,1fr);gap:16px;
+ color:var(--n-ink);font-size:.94rem;font-variant-numeric:tabular-nums;
+ line-height:1.55;overflow-wrap:anywhere
+}
+dialog.n79 .perf83 *{min-width:0;max-width:100%}
+dialog.n79 .perf83 :is(section,details,p,h3){padding:0;margin:0;border:none;background:none;box-shadow:none;color:inherit;text-align:start}
+dialog.n79 .perf83 :is(small,p,label,.perf83-axis,.perf83-scale){display:block;font-size:.87rem;color:var(--n-muted);font-weight:500;line-height:1.55}
+dialog.n79 .perf83 h3{font-size:1.02rem;font-weight:720}
+dialog.n79 .perf83 .perf83-head{padding:clamp(12px,2vw,21px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--n-line);border-radius:16px;background:linear-gradient(118deg,color-mix(in srgb,var(--sv-b,#6ab8e2) 23%,var(--n-card)),var(--n-card) 51%,color-mix(in srgb,var(--sv-d,#74caba) 19%,var(--n-card)))}
+dialog.n79 .perf83 .perf83-head strong{display:block;font-size:clamp(1.56rem,4vw,2rem);line-height:1.34;font-weight:760}
+dialog.n79 .perf83 .perf83-head b{font-size:1.2rem}
+dialog.n79 .perf83 .perf83-note{border-inline-start:3px solid var(--perf83-cash);padding:6px 12px;background:var(--n-bg);color:var(--n-ink)}
+dialog.n79 .perf83-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,172px),1fr));gap:1px;border:1px solid var(--n-line);border-radius:15px;background:var(--n-line);overflow:hidden}
+dialog.n79 .perf83-metrics>div{padding:10px 13px;background:var(--n-card)}
+dialog.n79 .perf83-metrics strong{display:block;font-weight:720;font-size:1.15rem}
+dialog.n79 .perf83 .perf83-row,dialog.n79 .perf83-tabs,dialog.n79 .perf83 .perf83-axis,dialog.n79 .perf83-legend{display:flex;gap:7px 14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+dialog.n79 .perf83 .perf83-chart{display:grid;grid-template-columns:minmax(0,1fr);gap:11px}
+dialog.n79 .perf83-tabs{gap:5px}
+dialog.n79 .perf83 :is(button,select){border:1px solid var(--n-line);color:var(--n-ink);background:var(--n-card);font:inherit;min-height:41px;appearance:auto;border-radius:10px;padding:6px 11px;margin:0;cursor:pointer;transform:none;box-shadow:none;white-space:normal}
+dialog.n79 .perf83 select{font-size:1rem}
+dialog.n79 .perf83-tabs>button{flex:1 1 80px}
+dialog.n79 .perf83 button[aria-pressed=true]{background:var(--n-accent);color:var(--n-on);font-weight:680}
+dialog.n79 .perf83 :is(button,select):focus-visible{outline:2px solid var(--n-accent);outline-offset:2px}
+dialog.n79 .perf83-output{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+dialog.n79 .perf83-output svg{display:block;width:100%;height:clamp(130px,22vw,201px);background:linear-gradient(180deg,color-mix(in srgb,var(--perf83-curve) 7%,var(--n-card)),var(--n-card));border-radius:10px}
+dialog.n79 .perf83-output :is(path,circle){stroke:currentColor;vector-effect:non-scaling-stroke}
+dialog.n79 .perf83-output path{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+dialog.n79 .perf83-output path.perf83-grid{color:var(--n-line);stroke-width:1}
+dialog.n79 .perf83-output path.perf83-zero{color:var(--n-muted);stroke-width:1;stroke-dasharray:2 5}
+dialog.n79 .perf83-output circle{fill:currentColor;stroke-width:1.6}
+dialog.n79 .perf83-output circle.perf83-est{fill:var(--n-card)}
+dialog.n79 .perf83-legend{font-size:.9rem}
+dialog.n79 .perf83 .perf83-series0,dialog.n79 .perf83-key0{color:var(--perf83-curve)}
+dialog.n79 .perf83 .perf83-series1,dialog.n79 .perf83-key1{color:var(--perf83-cash)}
+dialog.n79 .perf83 .perf83-series1 path{stroke-dasharray:6 5}
+dialog.n79 .perf83-legend i{display:inline-block;width:18px;vertical-align:middle;margin-inline-end:6px;border-top:3px solid currentColor}
+dialog.n79 .perf83-legend i.perf83-key1{border-top-style:dashed}
+dialog.n79 .perf83 details{border-top:1px solid var(--n-line)}
+dialog.n79 .perf83 details>summary{display:list-item;cursor:pointer;font-size:.94rem;line-height:1.55;padding:10px 0;color:var(--n-ink)}
+dialog.n79 .perf83 details p,dialog.n79 .perf83 section p{margin-block:6px 9px}
+dialog.n79 .perf83 details .perf83-row{padding:8px 0;border-bottom:1px solid var(--n-line);font-size:.87rem}
+dialog.n79 .perf83-points{max-height:310px;overflow:auto;overscroll-behavior:contain}
+dialog.n79 .perf83-points b{flex-basis:100%}
+@media(max-width:610px){
+ dialog.n79 .perf83{gap:11px}
+ dialog.n79 .perf83-tabs>button{flex-basis:26%;padding:6px}
+ dialog.n79 .perf83-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ dialog.n79 .perf83-metrics>div{padding:9px}
+ dialog.n79 .perf83-metrics>div:last-child:nth-child(odd){grid-column:1/-1}
+ dialog.n79 .perf83-metrics strong{font-size:1.03rem}
+}}
+
+@media screen{
+ dialog.n79 .perf83-month{display:grid;grid-template-columns:3em minmax(0,1fr) minmax(0,36%);gap:4px 7px;padding:7px 1px;align-items:center;font-size:.88rem;border-bottom:1px solid var(--n-line)}
+ dialog.n79 .perf83-month b{text-align:end}
+ dialog.n79 .perf83-month small{grid-column:2/-1}
+ dialog.n79 .perf83-month span{display:block;height:9px;border-radius:4px;background:var(--n-bg)}
+ dialog.n79 .perf83-month i{display:block;height:9px;border-radius:4px;background:var(--perf83-curve)}
+ dialog.n79 .perf83-month i.loss83{background:var(--perf83-cash)}
+}
