@@ -1,0 +1,65 @@
+@media screen {
+html[data-wash=soft]{--sm12-level:23%}
+html[data-wash=normal]{--sm12-level:51%}
+html[data-wash=bold]{--sm12-level:79%}
+html[data-wash] :is(.sv-choice,.tone12,.tray12,dialog.n79){box-sizing:border-box}
+.ss-wrap .sv-grid .sv-choice .sv-scene{height:auto;aspect-ratio:32/11}
+.ss-wrap .sv-grid .sv-choice[aria-pressed=true]{outline:2px solid var(--ss-accent);outline-offset:1px}
+.ss-wrap .sv-grid .sv-label{width:100%;box-sizing:border-box}
+.ss-wrap .sv-choice .sv-scene::before{background-size:cover}
+.ss-wrap .sv-choice .sv-chips i{width:13px;height:9px;border-radius:4px}
+.ss-wrap .tone12{display:flex;align-items:stretch;flex-wrap:wrap;gap:10px;margin:0 0 20px;border-radius:15px;overflow:hidden;border:1px solid var(--ss-line,#7c91ac50);background:color-mix(in srgb,var(--sv-c) 9%,transparent)}
+.tone12 .vista12,.tray12 .art12{background:var(--sv-stroke) center/cover no-repeat,var(--sv-paint);pointer-events:none}
+.tone12 .vista12{flex:1 1 215px;min-height:88px;max-width:310px}
+.tones12,.tones12>div,.tray12,dialog.n79 :is(.row12,.actions12){display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-width:0}
+.tones12{padding:12px 14px;gap:12px;justify-content:space-between;flex:1 1 400px}
+.tones12>div{gap:4px}
+html[data-wash] .tones12 button,main .n79bar .tray12 button,dialog.n79 :is(.editor12,.quick12) button:not(.n79-go){
+ appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-size:.88rem;line-height:1.45;font-weight:650;cursor:pointer;
+ color:var(--n-ink,var(--ss-ink,inherit));background:var(--n-card,var(--ss-card,transparent));padding:8px 12px;min-height:39px;min-width:0;max-width:100%;
+ border-radius:11px;border:1px solid var(--n-line,var(--ss-line,#8b98a880));box-shadow:none;white-space:normal;overflow-wrap:anywhere;box-sizing:border-box;transform:none
+}
+html[data-wash] .tones12 button[aria-pressed=true]{color:var(--ss-ink);background:color-mix(in srgb,var(--ss-accent) 14%,transparent);border-color:var(--ss-accent);box-shadow:inset 0 0 0 1px var(--ss-accent)}
+html[data-wash] .tones12 button[data-art12][aria-pressed=true]::before{content:'✓';position:static;font-weight:900;background:none;width:auto;height:auto}
+html[data-plain12] .sv-choice .sv-scene::before{display:none}
+html[data-plain12] :is(.tone12 .vista12,.tray12 .art12){background:var(--sv-paint)}
+@container sv (max-width:675px){
+ .tone12 .vista12{display:none}
+ .tones12{gap:6px;padding:10px}.tones12 strong{width:100%}
+ html[data-wash] .tones12 button{padding:7px 9px;font-size:.82rem}
+}
+.hide12{display:none!important}
+main .n79bar{min-width:0;max-width:100%;box-sizing:border-box;container:bar12 / inline-size}
+main .n79bar .tray12{flex:1 1 100%;width:100%;max-width:100%}
+main .n79bar .tray12 button svg,dialog.n79 .quick12 svg{flex:none;color:var(--n-accent)}
+main .n79bar .tray12 button:is(:hover,:focus-visible),dialog.n79 .quick12 button:hover{border-color:var(--n-accent);background:var(--n-bg)}
+.n79bar .tray12 .art12{order:1;flex:1 1 115px;height:46px;max-width:182px;border-radius:10px;margin-left:auto}
+.n79bar .tray12:has(>button:nth-of-type(5)) .art12{display:none}
+.n79bar .tray12>button:first-of-type{background:linear-gradient(110deg,color-mix(in srgb,var(--sv-c) 14%,var(--n-card)),color-mix(in srgb,var(--sv-d) 11%,var(--n-card)))}
+@container bar12 (max-width:735px){
+ .tray12 .art12{display:none}
+ main .n79bar .tray12 button{flex:1 1 auto;padding:8px;font-size:.82rem;min-height:42px}
+}
+@container bar12 (max-width:490px){
+ main .n79bar .tray12{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ main .n79bar .tray12 button{padding:6px;gap:4px;font-size:.81rem}
+ main .tray12 button[data-act12=stock],main .tray12 button:last-of-type:nth-of-type(odd){grid-column:1/-1}
+}
+dialog.n79 .editor12 h3{font-size:1.05rem;margin:18px 0 5px}
+dialog.n79 .editor12 p{font-size:.88rem;color:var(--n-muted);margin:5px 0 14px}
+dialog.n79 .editor12 .row12{flex-wrap:nowrap;border-bottom:1px solid var(--n-line);padding:7px 0}
+dialog.n79 .editor12 label{display:flex;align-items:center;gap:9px;flex:1;min-width:0;margin:0;line-height:1.45}
+dialog.n79 .editor12 input[type=checkbox]{width:18px;height:18px;flex:none;accent-color:var(--n-accent)}
+dialog.n79 .editor12 .row12 button{width:40px;flex:none}
+dialog.n79 .editor12 button:disabled{opacity:.4;cursor:default}
+dialog.n79 .actions12{justify-content:space-between;margin-top:22px}
+dialog.n79 :is(.pins12,.quick12){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:10px}
+dialog.n79 .quick12 button:not(.n79-go){justify-content:flex-start;padding:14px 12px}
+#show12{position:fixed;bottom:calc(94px + env(safe-area-inset-bottom));right:12px;z-index:9000;background:#16344d;color:white;border-radius:30px;font-size:14px;padding:12px 18px;border:2px solid white;box-shadow:0 2px 9px #193a5d33;cursor:pointer}
+html[data-private12] body :is([data-money12],input:not([type=checkbox],[type=radio],[type=button],[type=submit]),textarea){
+ color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;user-select:none!important;caret-color:transparent!important;
+ background-image:repeating-linear-gradient(-45deg,#8497ad60,#8497ad60 3px,#8598ae25 3px,#8598ae25 6px)!important
+}
+html[data-private12] body :is(canvas,svg text,.n79-lead strong){visibility:hidden!important}
+}
+@media print{html[data-private12] body>*{display:none!important}html[data-private12] body::before{content:"隱私模式已開啟，請先顯示金額再列印。"}}

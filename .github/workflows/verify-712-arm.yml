@@ -1,0 +1,84 @@
+name: SalaryMate v7.12.0 optional Apple Silicon launch check
+on:
+  push:
+    branches: [dev/v5.0.0-dev.2]
+    paths:
+      - '.github/workflows/release-712.yml'
+      - '.github/workflows/verify-712-arm.yml'
+      - 'sites-source/scripts/v712/**'
+      - 'sites-source/scripts/standalone-712.mjs'
+      - 'sites-source/scripts/desktop-712.mjs'
+permissions:
+  contents: read
+concurrency:
+  group: salarymate-verify-712-arm
+  cancel-in-progress: true
+jobs:
+  ready:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      sha: ${{ steps.find.outputs.sha }}
+    steps:
+      - id: find
+        name: Wait for this commit's DMG with a bounded retry count
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 45); do
+            if gh release view v7.12.0-desktop.1 --json targetCommitish,isDraft,assets > release.json 2>/dev/null; then
+              test "$(jq -r .targetCommitish release.json)" = "$GITHUB_SHA"
+              if jq -e '.isDraft == false and any(.assets[]; .name == "SalaryMate_v7.12.0_mac_arm64.dmg" and .state == "uploaded")' release.json >/dev/null; then
+                gh release download v7.12.0-desktop.1 --pattern 'SHA256SUMS-darwin-arm64.txt'
+                grep -Eq '^[0-9a-f]{64}  SalaryMate_v7[.]12[.]0_mac_arm64[.]dmg$' SHA256SUMS-darwin-arm64.txt
+                echo "sha=$(head -1 SHA256SUMS-darwin-arm64.txt | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+                exit 0
+              fi
+            fi
+            sleep 20
+          done
+          echo '::warning::No matching DMG within 45 attempts. Native launch was not checked.'
+          echo 'Apple Silicon launch skipped. Re-run when the DMG is available.' >> "$GITHUB_STEP_SUMMARY"
+  native:
+    needs: ready
+    if: needs.ready.outputs.sha != ''
+    runs-on: macos-15
+    timeout-minutes: 10
+    steps:
+      - name: Download and verify this release on Apple Silicon
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          EXPECTED_SHA: ${{ needs.ready.outputs.sha }}
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          test "$(gh release view v7.12.0-desktop.1 --json targetCommitish -q .targetCommitish)" = "$GITHUB_SHA"
+          img=SalaryMate_v7.12.0_mac_arm64.dmg
+          for attempt in 1 2 3; do
+            if gh release download v7.12.0-desktop.1 --pattern "$img" --clobber; then break; fi
+            sleep 10
+          done
+          test "$(shasum -a 256 "$img" | cut -d' ' -f1)" = "$EXPECTED_SHA"
+      - name: Mount, copy, check signatures and launch natively
+        run: |
+          set -euo pipefail
+          img=SalaryMate_v7.12.0_mac_arm64.dmg
+          mountpoint="$RUNNER_TEMP/salarymate-volume"
+          mkdir -p "$mountpoint" "$RUNNER_TEMP/install"
+          hdiutil verify "$img"
+          hdiutil attach "$img" -readonly -nobrowse -mountpoint "$mountpoint"
+          ditto "$mountpoint/SalaryMate.app" "$RUNNER_TEMP/install/SalaryMate.app"
+          hdiutil detach "$mountpoint"
+          app="$RUNNER_TEMP/install/SalaryMate.app"
+          codesign --verify --deep --strict "$app"
+          test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$app/Contents/Info.plist")" = 7.12.0
+          test "$(lipo -archs "$app/Contents/MacOS/SalaryMate")" = arm64
+          "$app/Contents/MacOS/SalaryMate" >"$RUNNER_TEMP/salarymate.log" 2>&1 &
+          pid=$!
+          sleep 10
+          kill -0 "$pid"
+          kill "$pid"
+          echo 'Passed the native Apple Silicon launch check on macOS 15.' >> "$GITHUB_STEP_SUMMARY"
