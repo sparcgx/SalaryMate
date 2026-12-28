@@ -20,7 +20,7 @@ const art=baseline.toString('utf8').split('<script type="text/plain" id="smx-art
 const raw778=Buffer.from(upgrade(promote(template.replace('@@SMX_ART_775@@',()=>art))));
 if(createHash('sha256').update(raw778).digest('hex')!=='68964144494238f52860bed8dcb26173ce3b10df93fb9db0924516a2b4095ffd') throw Error('v7.7.8 input digest mismatch');
 const raw=Buffer.from(upgrade79(raw778.toString('utf8')));
-if(createHash('sha256').update(raw).digest('hex')!=='4fdeee2cdf42ff15a596869809d32762ad1b272e2e12439d2ca64065705ad8ab') throw Error('v7.9.0 release digest mismatch');
+if(createHash('sha256').update(raw).digest('hex')!=='929b968e2a6e8f81702146732ee28bac97fdec7a320cd083d2b2685bccb97ba7') throw Error('v7.9.0 release digest mismatch');
 await writeFile(join(folder,'SalaryMate.html'),raw);
 for(const name of ['package.json','package-lock.json']){
  const file=join(native,name), data=JSON.parse(await readFile(file));
@@ -48,7 +48,7 @@ if(build.split(validateStartup).length!==2)throw Error('Missing final startup va
 if(!build.includes(startup)||!build.includes(ref)||!build.includes(update))throw Error('Missing desktop adapter boundary');
 build="import {patchClassic79,patchCreditKey} from './v790/upgrade.mjs';\nimport {classicYR1} from './classic-yr1.mjs';\nimport {patchStartup} from './classic-looks-778.mjs';\n"+
   build.replace(startup,startup+"\nstartup=patchStartup(classicYR1(startup));")
-       .replace(validateStartup,"await fs.writeFile(path.join(stage,'backup.js'),patchCreditKey(await fs.readFile(path.join(stage,'backup.js'),'utf8')));\nstartup=patchClassic79(startup);\n"+validateStartup)
+       .replace(validateStartup,"await fs.writeFile(path.join(stage,'backup.js'),patchCreditKey(await fs.readFile(path.join(stage,'backup.js'),'utf8')));\nstartup=patchClassic79(startup).replaceAll('download/v7.9.0-desktop.1/SalaryMate_v7.9.0_mac_arm64.dmg','tag/v7.9.0-desktop.1');\n"+validateStartup)
        .replace(ref,ref+'\\n  <script defer src="./reference-data.js"></script>');
 await writeFile(builder,build);
 

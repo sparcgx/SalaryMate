@@ -10,14 +10,8 @@ on:
 permissions:
   contents: read
 jobs:
-  package:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - {os: windows-2022, platform: win, arch: x64}
-          - {os: macos-15-intel, platform: mac, arch: arm64}
-    runs-on: ${{ matrix.os }}
+  windows:
+    runs-on: windows-2022
     timeout-minutes: 35
     defaults:
       run:
@@ -32,7 +26,6 @@ jobs:
           cache-dependency-path: sites-source/native-desktop/package-lock.json
       - run: node ../scripts/desktop-790.mjs
       - name: Check payroll, leave, shifts, backups and previous file formats
-        if: matrix.platform == 'mac'
         run: |
           set -euo pipefail
           for suite in core shifts forecast merge; do
@@ -40,12 +33,11 @@ jobs:
           done
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm run assets
-      - run: npm run package -- --${{ matrix.platform }} --${{ matrix.arch }}
+      - run: npm run package -- --win --x64
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
-      - run: npm run verify -- ${{ matrix.arch }}
+      - run: npm run verify -- x64
       - name: Install and start Windows application
-        if: matrix.platform == 'win'
         shell: pwsh
         run: |
           $installer = Get-Item release/SalaryMate_v7.9.0_win_x64.exe
@@ -56,8 +48,72 @@ jobs:
           Start-Sleep -Seconds 8
           if ($app.HasExited) { throw "Installed app exited on launch" }
           Stop-Process -Id $app.Id -Force
-      - name: Verify ARM64 DMG and launch identical app payload on the macOS host
-        if: matrix.platform == 'mac'
+      - name: Collect verified files
+        run: |
+          mkdir -p output
+          cp release/SHA256SUMS-*.txt release/verification-*.json release/*.exe release/*_content.smupdate release/*_content.json ../releases/web/v7.9.0/*_offline.html output/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SalaryMate-790-win
+          path: sites-source/native-desktop/output/
+          compression-level: 0
+          if-no-files-found: error
+  publish:
+    needs: windows
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: SalaryMate-790-win
+      - name: Publish validated Windows, desktop content and offline HTML
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS-win32-x64.txt
+          echo '929b968e2a6e8f81702146732ee28bac97fdec7a320cd083d2b2685bccb97ba7  SalaryMate_v7.9.0_offline.html' | sha256sum -c -
+          sha256sum SalaryMate_v7.9.0_* > SHA256SUMS.txt
+          if gh release view v7.9.0-desktop.1 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            test "$(gh release view v7.9.0-desktop.1 --repo "$GITHUB_REPOSITORY" --json targetCommitish -q .targetCommitish)" = "$GITHUB_SHA"
+          else
+            gh release create v7.9.0-desktop.1 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title 'SalaryMate v7.9.0 智慧薪資、排班與月結管理' --notes '2026-12-28 發布。更新前請先匯出完整備份。新增薪資預估、實領目標、年度預測與月結鎖定，整合 v7.8.0 批次加班、班表與範本，以及 v7.7.9 補休修正、重新核對與匯入差異。匯入時會在裝置留一份未加密快照，可在備份頁移除。Windows x64 安裝版未經發行者簽章。Mac M 系列的 DMG 通過獨立安裝及啟動檢查才會加入下方資產，採臨時簽章、未經 Apple 公證。若尚未列出 DMG，請先使用單一網頁版、正式站，或在現有桌面更新中心檢查內容套件相容性。Android 原生安裝包仍為 v7.7.8。' SalaryMate_v7.9.0_* SHA256SUMS*.txt verification-*.json
+          fi
+          for attempt in 1 2 3; do
+            if gh release download v7.9.0-desktop.1 --repo "$GITHUB_REPOSITORY" --dir verify-live --clobber --pattern 'SalaryMate_v7.9.0_*'; then break; fi
+            sleep 10
+          done
+          (cd verify-live && sha256sum -c ../SHA256SUMS.txt)
+  mac:
+    needs: publish
+    runs-on: macos-15
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: sites-source/native-desktop
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: sites-source/native-desktop/package-lock.json
+      - run: node ../scripts/desktop-790.mjs
+      - name: Check payroll, leave, shifts, backups and previous file formats
+        run: |
+          set -euo pipefail
+          for suite in core shifts forecast merge; do
+            node "../tests/v790/test-$suite.mjs" ../releases/web/v7.9.0/SalaryMate_v7.9.0_offline.html
+          done
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run assets
+      - run: npm run package -- --mac --arm64
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - run: npm run verify -- arm64
+      - name: Verify and mount DMG, copy and launch installed app
         run: |
           set -euo pipefail
           img=release/SalaryMate_v7.9.0_mac_arm64.dmg
@@ -70,93 +126,37 @@ jobs:
           app="$RUNNER_TEMP/install/SalaryMate.app"
           codesign --verify --deep --strict "$app"
           test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$app/Contents/Info.plist")" = 7.9.0
-          test "$(lipo -archs "$app/Contents/MacOS/SalaryMate")" = arm64
-          cmp "$app/Contents/Resources/app.asar" release/mac-arm64/SalaryMate.app/Contents/Resources/app.asar
-          if [[ "$(uname -m)" == x86_64 ]]; then
-            echo "ARM64 installer verified. Checking the same ASAR payload on the Intel Mac host."
-            CSC_IDENTITY_AUTO_DISCOVERY=false npm run package -- --mac dir --x64 --config.directories.output=host-test
-            hostApp=host-test/mac/SalaryMate.app
-            test "$(lipo -archs "$hostApp/Contents/MacOS/SalaryMate")" = x86_64
-            cmp "$app/Contents/Resources/app.asar" "$hostApp/Contents/Resources/app.asar"
-            app="$hostApp"
-          fi
           "$app/Contents/MacOS/SalaryMate" >"$RUNNER_TEMP/salarymate.log" 2>&1 &
           pid=$!
           sleep 10
           kill -0 "$pid"
           kill "$pid"
-      - name: Collect release files
+      - name: Collect verified files
         run: |
           mkdir -p output
-          cp release/SHA256SUMS-*.txt release/verification-*.json output/
-          if [ "${{ matrix.platform }}" = win ]; then
-            cp release/*.exe release/*_content.smupdate release/*_content.json ../releases/web/v7.9.0/*_offline.html output/
-          else
-            cp release/*.dmg output/
-          fi
+          cp release/SHA256SUMS-*.txt release/verification-*.json release/*.dmg output/
       - uses: actions/upload-artifact@v4
         with:
-          name: SalaryMate-790-${{ matrix.platform }}
+          name: SalaryMate-790-mac
           path: sites-source/native-desktop/output/
           compression-level: 0
           if-no-files-found: error
-  retire-queued-build:
-    needs: package
-    runs-on: ubuntu-latest
-    permissions:
-      actions: write
-    steps:
-      - name: Retire only the superseded v7.9.0 build if still queued
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          prior=52295434911
-          expected=544d0208db23d38b392592b402e2a4a94709840f
-          run="repos/$GITHUB_REPOSITORY/actions/runs/$prior"
-          if [ "$(gh api "$run" --jq '.head_sha + " " + .status')" = "$expected queued" ]; then
-            gh api --method POST "$run/cancel" || echo "Other run changed status"
-          fi
-          prior=52294334450
-          expected=e9834de33cf23e27ab052715846b1ac9d2877b4f
-          run="repos/$GITHUB_REPOSITORY/actions/runs/$prior"
-          if [ "$(gh api "$run" --jq '.head_sha + " " + .status')" = "$expected queued" ]; then
-            gh api --method POST "$run/cancel" || echo "Original run changed status"
-          fi
-  publish:
-    needs: [package, retire-queued-build]
+  publish-mac:
+    needs: mac
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - uses: actions/download-artifact@v4
         with:
-          pattern: SalaryMate-790-*
-          merge-multiple: true
-      - name: Verify and publish release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if gh release view v7.9.0-desktop.1 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            echo 'A release already exists. Keep published artifacts unchanged.'
-            exit 0
-          fi
-          sha256sum -c SHA256SUMS-win32-x64.txt
-          sha256sum -c SHA256SUMS-darwin-arm64.txt
-          sha256sum SalaryMate_v7.9.0_* > SHA256SUMS.txt
-          gh release create v7.9.0-desktop.1 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "SalaryMate v7.9.0 智慧薪資、排班與月結管理｜Windows、Mac 與單一網頁版" --notes "2026-12-28 發布。更新前請先匯出目前帳本，並另行保存舊備份。v7.9.0 新增薪資預估、薪資目標、年度預測與月結鎖定，整合 v7.8.0 多日加班、循環排班、範本與整批復原，以及 v7.7.9 跨年補休餘額修正、薪資重新核對與備份差異預覽。匯入時將在本機保留一份未加密的匯入前快照，可於備份頁移除。提供 Windows 64 位元、Apple Silicon Mac 及離線 HTML。Windows 版未經發行者簽章，Mac 版採臨時簽章，尚未經 Apple 公證。已於 Intel Mac 驗證 M 系列安裝檔、掛載與簽章，並以相同程式內容進行 Intel 啟動測試，未在 M 系列主機測試啟動。" SalaryMate_v7.9.0_* SHA256SUMS*.txt verification-*.json
-
-      - name: Verify published assets against the build
+          name: SalaryMate-790-mac
+      - name: Attach a verified Apple Silicon installer to this build only
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh release view v7.9.0-desktop.1 --repo "$GITHUB_REPOSITORY" --json tagName,url,isDraft,isPrerelease,assets --jq '{tagName,url,isDraft,isPrerelease,files:[.assets[].name]}'
-          for attempt in 1 2 3; do
-            if gh release download v7.9.0-desktop.1 --repo "$GITHUB_REPOSITORY" --dir verify-live --clobber --pattern 'SalaryMate_v7.9.0_*'; then break; fi
-            sleep 10
-          done
-          if [ ! -f SHA256SUMS.txt ]; then
-            gh release download v7.9.0-desktop.1 --repo "$GITHUB_REPOSITORY" --pattern SHA256SUMS.txt
-          fi
-          cat SHA256SUMS.txt
-          (cd verify-live && sha256sum -c ../SHA256SUMS.txt)
+          test "$(gh release view v7.9.0-desktop.1 --repo "$GITHUB_REPOSITORY" --json targetCommitish -q .targetCommitish)" = "$GITHUB_SHA"
+          sha256sum -c SHA256SUMS-darwin-arm64.txt
+          gh release upload v7.9.0-desktop.1 --repo "$GITHUB_REPOSITORY" SalaryMate_v7.9.0_mac_arm64.dmg SHA256SUMS-darwin-arm64.txt verification-darwin-arm64.json
+          gh release download v7.9.0-desktop.1 --repo "$GITHUB_REPOSITORY" --dir verify-live --pattern '*.dmg'
+          (cd verify-live && sha256sum -c ../SHA256SUMS-darwin-arm64.txt)

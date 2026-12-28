@@ -39,6 +39,7 @@ export async function entry({classic,bridge,offline,adaptShell}={}) {
       `;
       view=view.slice(0,listener)+ask+view.slice(listener).replace("document.addEventListener('click', (e) => {","document.addEventListener('click', async (e) => {").replace(marker,"const answer = await askLegacyDeduction(");
     }
+    view=view.replaceAll(releasePath+'mac_arm64.dmg','tag/v7.9.0-desktop.1');
     const prior=classic && id==='5'?classic:JSON.parse(body);
     const original=inline(prior);
     inline(view).forEach((m,i)=>{const digest=hash(m[2]); hashes.add(digest); if(original[i]) view=view.replaceAll(hash(original[i][2]),digest);});

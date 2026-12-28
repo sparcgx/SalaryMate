@@ -17,6 +17,8 @@ function version(s){
  const a=s.match(/(\[\["v7\.7\.8".*?\]\]\])/);
  if(a)s=once(s,a[1],'@@SM79_HIST@@');
  s=s.replaceAll('7.7.8','7.9.0').replaceAll("title: 'Android', desc: '安裝檔與使用說明'", "title: 'Android', desc: 'APK v7.7.8 · 新功能請使用網頁版'");
+ s=s.replaceAll("download/v7.9.0-desktop.1/SalaryMate_v7.9.0_mac_arm64.dmg","tag/v7.9.0-desktop.1")
+    .replace("desc: 'macOS 13 以上，Apple Silicon 安裝版', href: DESKTOP_BASE + 'mac_arm64.dmg', label: '下載 .dmg'", "desc: 'Apple Silicon · 安裝包與內容更新進度', href: RELEASE_BASE + 'tag/v7.9.0-desktop.1', label: '查看 Mac 版本'");
  if(a)s=once(s,'@@SM79_HIST@@',history(a[1]));
  return s
 }
