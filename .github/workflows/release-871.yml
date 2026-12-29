@@ -1,0 +1,208 @@
+name: SalaryMate v8.7.1 desktop and offline release
+on:
+  push:
+    branches: [dev/v5.0.0-dev.2]
+    paths:
+      - '.github/workflows/release-871.yml'
+      - 'sites-source/scripts/v871/**'
+      - 'sites-source/scripts/standalone-871.mjs'
+      - 'sites-source/scripts/desktop-871.mjs'
+env:
+  SM_OFFLINE_SHA256: '98d933b409110be15e1f42a4314c664272f8fe5bcbabb1b612d35d589ed40dd9'
+permissions:
+  contents: read
+concurrency:
+  group: salarymate-release-871
+  cancel-in-progress: true
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: sites-source/native-desktop
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: sites-source/native-desktop/package-lock.json
+      - run: node ../scripts/desktop-871.mjs
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run assets
+      - name: Run payroll, ledger and new feature tests on the offline build
+        env:
+          SM_DESKTOP_TEST: '1'
+        run: |
+          set -euo pipefail
+          test -f ../scripts/v830/test-native.mjs
+          test -f ../scripts/v870/test-brokers.mjs
+          test -f ../scripts/v870/test-hub.mjs
+          test -f ../scripts/v870/test-alerts.mjs
+          test -f ../scripts/v870/test-allocation.mjs
+          compgen -G '../scripts/v871/test-*.mjs' > /dev/null
+          for suite in core shifts forecast merge; do
+            node "../tests/v790/test-$suite.mjs" ../releases/web/v8.7.1/SalaryMate_v8.7.1_offline.html
+          done
+          for suite in ../scripts/v712/test-{portfolio,reminders}.mjs ../scripts/v800/test-*.mjs ../tests/v800/test-*.mjs ../scripts/v830/test-*.mjs ../scripts/v870/test-*.mjs ../scripts/v871/test-*.mjs; do
+            [[ -f "$suite" ]] || continue
+            node "$suite" ../releases/web/v8.7.1/SalaryMate_v8.7.1_offline.html
+          done
+      - run: npm run package -- --win --x64
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - run: npm run verify -- x64
+      - name: Install and start Windows application
+        shell: pwsh
+        run: |
+          $installer = Get-Item release/SalaryMate_v8.7.1_win_x64.exe
+          $dest = Join-Path $env:RUNNER_TEMP SalaryMateQA
+          $install = Start-Process $installer.FullName -ArgumentList "/S","/D=$dest" -Wait -PassThru
+          if ($install.ExitCode -ne 0) { throw "Installer failed: $($install.ExitCode)" }
+          $app = Start-Process (Join-Path $dest SalaryMate.exe) -PassThru
+          Start-Sleep -Seconds 8
+          if ($app.HasExited) { throw "Installed app exited on launch" }
+          Stop-Process -Id $app.Id -Force
+      - name: Collect verified files
+        run: |
+          mkdir -p output
+          cp release/SHA256SUMS-*.txt release/verification-*.json release/*.exe release/*_content.smupdate release/*_content.json ../releases/web/v8.7.1/*_offline.html output/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SalaryMate-871-win
+          path: sites-source/native-desktop/output/
+          compression-level: 0
+          if-no-files-found: error
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: sites-source/native-desktop
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: sites-source/native-desktop/package-lock.json
+      - run: node ../scripts/desktop-871.mjs
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run assets
+      - name: Run payroll, ledger and new feature tests on the offline build
+        env:
+          SM_DESKTOP_TEST: '1'
+        run: |
+          set -euo pipefail
+          test -f ../scripts/v830/test-native.mjs
+          test -f ../scripts/v870/test-brokers.mjs
+          test -f ../scripts/v870/test-hub.mjs
+          test -f ../scripts/v870/test-alerts.mjs
+          test -f ../scripts/v870/test-allocation.mjs
+          compgen -G '../scripts/v871/test-*.mjs' > /dev/null
+          for suite in core shifts forecast merge; do
+            node "../tests/v790/test-$suite.mjs" ../releases/web/v8.7.1/SalaryMate_v8.7.1_offline.html
+          done
+          for suite in ../scripts/v712/test-{portfolio,reminders}.mjs ../scripts/v800/test-*.mjs ../tests/v800/test-*.mjs ../scripts/v830/test-*.mjs ../scripts/v870/test-*.mjs ../scripts/v871/test-*.mjs; do
+            [[ -f "$suite" ]] || continue
+            node "$suite" ../releases/web/v8.7.1/SalaryMate_v8.7.1_offline.html
+          done
+      - run: npm run package -- --mac --arm64
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - run: npm run verify -- arm64
+      - name: Verify ARM64 DMG and launch identical app payload on the macOS host
+        run: |
+          set -euo pipefail
+          img=release/SalaryMate_v8.7.1_mac_arm64.dmg
+          mountpoint="$RUNNER_TEMP/salarymate-volume"
+          mkdir -p "$mountpoint" "$RUNNER_TEMP/install"
+          hdiutil verify "$img"
+          hdiutil attach "$img" -readonly -nobrowse -mountpoint "$mountpoint"
+          ditto "$mountpoint/SalaryMate.app" "$RUNNER_TEMP/install/SalaryMate.app"
+          hdiutil detach "$mountpoint"
+          app="$RUNNER_TEMP/install/SalaryMate.app"
+          codesign --verify --deep --strict "$app"
+          test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$app/Contents/Info.plist")" = 8.7.1
+          test "$(lipo -archs "$app/Contents/MacOS/SalaryMate")" = arm64
+          cmp "$app/Contents/Resources/app.asar" release/mac-arm64/SalaryMate.app/Contents/Resources/app.asar
+          test "$(uname -m)" = arm64
+          echo "Apple Silicon ARM64 host and installed ARM64 app verified"
+          "$app/Contents/MacOS/SalaryMate" >"$RUNNER_TEMP/salarymate.log" 2>&1 &
+          pid=$!
+          sleep 10
+          kill -0 "$pid"
+          kill "$pid"
+      - name: Collect verified files
+        run: |
+          mkdir -p output
+          cp release/SHA256SUMS-*.txt release/verification-*.json release/*.dmg output/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SalaryMate-871-mac
+          path: sites-source/native-desktop/output/
+          compression-level: 0
+          if-no-files-found: error
+  publish:
+    needs: [windows, mac]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: SalaryMate-871-win
+      - uses: actions/download-artifact@v4
+        with:
+          name: SalaryMate-871-mac
+      - name: Publish verified Windows, Mac, desktop content and offline HTML together
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          tag: v8.7.1-desktop.1
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS-win32-x64.txt
+          sha256sum -c SHA256SUMS-darwin-arm64.txt
+          echo "$SM_OFFLINE_SHA256  SalaryMate_v8.7.1_offline.html" | sha256sum -c -
+          sha256sum SalaryMate_v8.7.1_{win_x64.exe,mac_arm64.dmg,content.smupdate,content.json,offline.html} > SHA256SUMS.txt
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --draft --target "$GITHUB_SHA" --title 'SalaryMate v8.7.1 年終獎金試算修正' --notes '更新前請先匯出完整備份。5.0、6.0、7.0 三個介面同步更新，沿用原有薪資、年終、持股和交易紀錄。
+
+          年終試算預設採本薪加伙食津貼，依各公司設定帶入金額並記住選擇。仍可使用經常性全薪或本薪。依給付年度試算預扣稅與補充保費，未入帳的試算不計入實際所得。
+
+          Windows x64 安裝版未經發行者簽章。Mac M 系列提供 ARM64 DMG，採臨時簽章，尚未經 Apple 公證。已驗證 DMG、架構與簽章，並在 Apple Silicon 建置主機實際啟動安裝包內的 ARM64 程式。SHA256SUMS.txt 列出兩款安裝包、桌面內容更新與單一網頁版的雜湊值。'
+          fi
+          # Read the API's asset digests for drafts as well as completed releases.
+          gh api "repos/$GH_REPO/releases?per_page=100" |
+            jq -e --arg tag "$tag" '.[] | select(.tag_name == $tag)' > release.json
+          test "$(jq -r .target_commitish release.json)" = "$GITHUB_SHA"
+          if jq -e .draft release.json >/dev/null; then
+            for file in SalaryMate_v8.7.1_* SHA256SUMS*.txt verification-*.json; do
+              if jq -e --arg f "$file" 'any(.assets[]; .name == $f)' release.json >/dev/null; then
+                test "$(jq -r --arg f "$file" '.assets[] | select(.name == $f) | .digest' release.json)" = "sha256:$(sha256sum "$file" | cut -d' ' -f1)"
+              else
+                gh release upload "$tag" "$file"
+              fi
+            done
+            gh api "repos/$GH_REPO/releases/$(jq -r .id release.json)" > uploaded.json
+            test "$(jq -r .target_commitish uploaded.json)" = "$GITHUB_SHA"
+            jq -e .draft uploaded.json >/dev/null
+            for file in SalaryMate_v8.7.1_* SHA256SUMS*.txt verification-*.json; do
+              test "$(jq -r --arg f "$file" '.assets[] | select(.name == $f) | .digest' uploaded.json)" = "sha256:$(sha256sum "$file" | cut -d' ' -f1)"
+            done
+            gh release edit "$tag" --draft=false --latest
+          fi
+          for attempt in 1 2 3; do
+            if gh release download "$tag" --dir verify-live --clobber --pattern 'SalaryMate_v8.7.1_*' --pattern 'SHA256SUMS.txt' &&
+              cmp SHA256SUMS.txt verify-live/SHA256SUMS.txt &&
+              (cd verify-live && sha256sum -c ../SHA256SUMS.txt); then
+              exit 0
+            fi
+            sleep 10
+          done
+          exit 1

@@ -1,0 +1,24 @@
+#yearEndForm, #yearEndResults, #yearEndSimForm, .year-end-layout > *, #yearEndForm label, #yearEndSimForm label {min-width:0;max-width:100%}
+#yearEndForm label:has([name="prorateByEmployment"]) {display:grid;grid-column:1/-1;gap:.4rem}
+#yearEndForm .ye871-basis, #yearEndSimForm label:has(select[name="baseMode"]) {grid-column:1/-1}
+#yearEndForm select, #yearEndSimForm select, .ye871-field input {min-width:0;width:100%;max-width:100%;box-sizing:border-box}
+#yearEndForm .field-label,#yearEndSimForm .field-label,.ye871-note {white-space:normal;overflow-wrap:anywhere;line-height:1.55}
+.ye871-note {font-size:.9rem;line-height:1.65;margin-top:1rem;text-align:start}
+.ye871-note p{margin:.4rem 0}
+#yearEndSimForm ~ div :is(.srow,.receipt-row),#yearEndResults .summary-row {flex-wrap:wrap;gap:.25rem .6rem}
+#yearEndSimForm ~ div :is(.srow,.receipt-row)>:last-child,#yearEndResults .summary-row b {margin-inline-start:auto}
+@media(max-width:640px){
+ #yearEndSimForm.form,#yearEndSimForm.form-grid,#yearEndForm .form-grid {grid-template-columns:minmax(0,1fr)}
+ #yearEndForm :is(.field-select,.field), #yearEndSimForm :is(input,select){font-size:1rem}
+ #yearEndForm .grade-rule-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+}
+#yearEndResults{grid-template-columns:minmax(0,1fr)!important;align-content:start;align-self:start}
+#yearEndResults .metric{padding:1.25rem}
+#yearEndResults .summary-grand{display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap;align-items:baseline;padding-top:.7rem}
+#yearEndForm label:has([name="prorateByEmployment"]){grid-template-columns:1fr}
+#yearEndForm .grade-rule-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:.65rem;align-items:end;margin:.55rem 0}
+#yearEndForm .grade-rule-row .field{min-width:0;width:100%}
+#yearEndForm .grade-rule-row button{min-height:2.5rem}
+#yearEndResults .notice{grid-column:1/-1;white-space:normal;overflow-wrap:anywhere}
+#yearEndResults .ye871-note{margin:0 0 .9rem}
+@media(max-width:390px){#yearEndForm select[name="baseMode"]{font-size:.9375rem!important;padding-right:1.4rem!important}}

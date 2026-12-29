@@ -1,6 +1,16 @@
 # SalaryMate
 
-目前正式版本：**v4.3.2 Web Stable**（2026-09-30）。
+## v8.7.1 年終獎金試算修正
+
+[開啟正式網站](https://salarymate.sparcgx2420.chatgpt.site) · [下載桌面安裝包、內容更新與離線 HTML](https://github.com/sparcgx/SalaryMate/releases/tag/v8.7.1-desktop.1) · [瀏覽器驗收](sites-source/tests/v871/README.md)
+
+先匯出完整備份。三套介面共用帳本，新試算預設依公司本薪加伙食津貼計算。可改用經常性全薪或本薪，5.0 另保留自訂金額。5.0 按「儲存本年度試算」記住設定，6.0 與 7.0 自動儲存。已存年度優先採用原設定。
+
+預計給付日預設為所選年度的 12 月 31 日。若隔年才領取，請改為實際日期，核對當月健保投保額及同一投保單位當年先前已發的獎勵性獎金。估算不會自動入帳。報稅統計採薪資單入帳日，空白時採計薪年月。原月薪分析仍以計薪月為準。
+
+在乾淨的 `sites-source/native-desktop` 目錄用 Node 24 執行 `node ../scripts/desktop-871.mjs`，即可從已校驗的舊版素材重建離線網頁。桌面建置、測試及套件驗證見 [發版流程](.github/workflows/release-871.yml)。此分支的原始碼以 `sites-source` 內的分版建置腳本為準。
+
+## 歷史版本 v4.3.2 Web Stable（2026-09-30）
 
 - [GPT 工作站／正式網站](https://salarymate.sparcgx2420.chatgpt.site)
 - [GitHub Pages](https://sparcgx.github.io/SalaryMate/)
