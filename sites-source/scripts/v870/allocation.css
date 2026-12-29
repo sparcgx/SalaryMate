@@ -1,0 +1,55 @@
+@media screen{
+dialog.n79 .al87{
+ --al-wash:color-mix(in srgb,var(--n-accent) 8%,var(--n-card));--al-glow:color-mix(in srgb,var(--sv-c,#54b591) 40%,var(--n-accent));
+ display:grid;gap:15px;grid-template-columns:minmax(0,1fr);color:var(--n-ink);font-size:.94rem;line-height:1.5;
+ font-variant-numeric:tabular-nums;overflow-wrap:anywhere;text-align:start
+}
+dialog.n79 .al87 *{box-sizing:border-box;min-width:0;max-width:100%}
+dialog.n79 .al87 :is(.alMain,label,.alLines,.alItem,.alStats,.alHero){
+ display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:7px;padding:0;margin:0;
+ color:inherit;font-weight:500;letter-spacing:normal;text-align:start;box-shadow:none;background:none;border:0
+}
+dialog.n79 .al87 .alMain{gap:14px}
+dialog.n79 .al87 :is(p,small,summary,details){padding:0;margin:0;color:inherit;font:inherit;box-shadow:none;border:0;background:none}
+dialog.n79 .al87 :is(small,p){display:block;font-size:.86rem;color:var(--n-muted);line-height:1.55}
+dialog.n79 .al87 summary{display:list-item;list-style-position:inside;font-weight:650;cursor:pointer;padding:6px 0}
+dialog.n79 .al87 details:not([open])>:not(summary){display:none!important}
+dialog.n79 .al87 .alStats{padding:12px 0;border-top:1px solid var(--n-line);gap:4px}
+dialog.n79 .al87 :is(.alItem,.alHero,.alTick){background:var(--n-card);border:1px solid var(--n-line);padding:13px 15px;border-radius:14px}
+dialog.n79 .al87 .alHero{background:radial-gradient(ellipse at top right,color-mix(in srgb,var(--sv-c,#63a7da) 22%,transparent),transparent 68%),linear-gradient(123deg,var(--al-wash),var(--n-card));gap:4px}
+dialog.n79 .al87 .alHero strong{font-size:clamp(1.6rem,3.2vw,2.25rem);font-weight:750;line-height:1.3}
+dialog.n79 .al87 :is(button,input,select){
+ display:inline-flex;align-items:center;justify-content:center;min-height:43px;height:auto;max-width:100%;margin:0;
+ font:inherit;font-weight:550;line-height:1.45;white-space:normal;transform:none;box-shadow:none;
+ color:var(--n-ink);background:var(--n-card);border:1px solid var(--n-line);border-radius:10px;padding:8px 11px
+}
+dialog.n79 .al87 :is(input,select){width:100%;font-size:1rem;appearance:auto}
+dialog.n79 .al87 button{font-weight:650;cursor:pointer}
+dialog.n79 .al87 button:hover{border-color:var(--n-accent)}
+dialog.n79 .al87 button:is([aria-pressed=true],.alGo){background:var(--n-accent);color:var(--n-on);border-color:var(--n-accent)}
+dialog.n79 .al87 :is(button,input,select,summary):focus-visible{outline:2px solid var(--n-accent);outline-offset:2px}
+dialog.n79 .al87 .alRow{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+dialog.n79 .al87 .alRow:empty{display:none}
+dialog.n79 .al87 [data-alnav]{padding:4px;border:1px solid var(--n-line);border-radius:14px;background:var(--n-bg)}
+dialog.n79 .al87 [data-alnav] button{flex:1 1 90px;border:0}
+dialog.n79 .al87 [data-al-total]{padding:11px 13px;border-radius:12px;background:var(--al-wash)}
+dialog.n79 .al87 :is(.alPair,.alMix,.alLine,.alTick){display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+dialog.n79 .al87 .alMix{grid-template-columns:minmax(0,1fr) minmax(0,125px);align-items:center}
+dialog.n79 .al87 .alLine{grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;border-top:1px solid var(--n-line);padding:12px 0}
+dialog.n79 .al87 .alTick{grid-template-columns:auto minmax(0,1fr);align-items:center;cursor:pointer}
+dialog.n79 .al87 .alTick input{width:19px;height:19px;min-height:19px;accent-color:var(--n-accent);margin:0;padding:0}
+dialog.n79 .al87 .alTrack{border-radius:9px;background:color-mix(in srgb,var(--n-line) 46%,transparent);height:9px;position:relative;margin:9px 0}
+dialog.n79 .al87 .alTrack span{display:block;height:100%;border-radius:inherit;background:linear-gradient(100deg,var(--n-accent),var(--al-glow))}
+dialog.n79 .al87 .alTrack i{position:absolute;top:-3px;width:2px;height:15px;border-radius:3px;background:var(--n-ink)}
+dialog.n79 .al87 :is(.alWarning,[role=status]){background:var(--n-bg);color:var(--n-ink);border:1px solid var(--n-line);border-left:4px solid #db9448;border-radius:10px;padding:10px 14px}
+dialog.n79 .al87 [role=status]:empty{display:none}
+dialog.n79 .al87 .alWarning button{margin-top:5px}
+html[data-private12] .al87 .alTrack{visibility:hidden}
+@media(max-width:550px){
+ dialog.n79 .al87 :is(.alPair,.alLine){grid-template-columns:minmax(0,1fr);gap:8px}
+ dialog.n79 .al87 .alMix{grid-template-columns:minmax(0,1fr) 92px;gap:8px}
+ dialog.n79 .al87 :is(.alItem,.alHero){padding:10px}
+}
+@media(max-width:365px){dialog.n79 .al87 .alMix{grid-template-columns:minmax(0,1fr)}}
+}
+

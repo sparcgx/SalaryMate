@@ -1,0 +1,52 @@
+@media screen{
+dialog.n79[open]:has(.pf12,.g87){display:flex;flex-direction:column;overflow:hidden}
+dialog.n79:has(.pf12,.g87)>.n79-head{flex:none;position:relative}
+dialog.n79:has(.pf12,.g87)>.n79-head>b{min-width:0;overflow-wrap:anywhere}
+dialog.n79:has(.pf12,.g87)>.n79-head>button.n79-close{
+ box-sizing:border-box;flex:0 0 44px;width:44px;min-width:44px;height:44px;min-height:44px;
+ display:grid;place-items:center;padding:0;margin:0;letter-spacing:0;line-height:1;font-size:22px;
+ white-space:nowrap;transform:none;text-indent:0
+}
+dialog.n79:has(.pf12,.g87)>.n79-head>button.n79-close::before,dialog.n79:has(.pf12,.g87)>.n79-head>button.n79-close::after{content:none!important}
+dialog.n79:has(.pf12,.g87)>.n79-body{flex:1 1 auto;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;scroll-padding-block:12px}
+main .g87-nav{display:flex;flex-wrap:wrap;gap:8px;max-width:100%;min-width:0;align-items:center;box-sizing:border-box}
+main .n79bar .i83 .g87-main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));padding-top:12px;border-top:1px solid var(--n-line);width:100%}
+main :is(.n79bar,.fin8mini) .g87-nav button{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;min-height:42px;min-width:0;max-width:100%;height:auto;position:relative;background:color-mix(in srgb,var(--n-accent,var(--accent,#308caa)) 6%,var(--n-card,var(--paper,var(--surface,#fff))));color:var(--n-ink,var(--ink,var(--text,#182938)));border-radius:12px;font:inherit;font-weight:650;font-size:.9rem;letter-spacing:normal;line-height:1.4;padding:9px 6px;box-shadow:none;transform:none;white-space:normal;overflow-wrap:anywhere}
+main .n79bar .i83 .g87-main button{width:100%;min-height:48px}
+main :is(.n79bar,.fin8mini) .g87-nav button svg{display:block;color:var(--n-accent,currentColor);width:18px;height:18px;flex-shrink:0;margin:0}
+main :is(.n79bar,.fin8mini) .g87-nav button:hover{background:color-mix(in srgb,var(--n-accent,#308caa) 14%,var(--n-card,var(--paper,#fff)));border-color:var(--n-accent,currentColor)}
+main .n79bar .g87-nav button b{font-size:.75rem;border-radius:20px;padding:1px 6px;color:var(--n-on);background:var(--n-accent)}
+html[data-private12] main .g87-nav button b,dialog.n79 .g87 [hidden]{display:none!important}
+dialog.n79 :is(.g87,.g87-section,.g87 form,.g87-hero){display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:12px;color:var(--n-ink);overflow-wrap:anywhere;letter-spacing:normal;text-align:start;font-variant-numeric:tabular-nums;line-height:1.55}
+dialog.n79 .g87 *{box-sizing:border-box;min-width:0;max-width:100%}
+dialog.n79 .g87 :is(small,label,p,h3){margin:0;color:inherit;font:inherit}
+dialog.n79 .g87 :is(label,small,p){display:block;font-size:.88rem;line-height:1.6}
+dialog.n79 .g87 :is(small,p){color:var(--n-muted)}
+dialog.n79 .g87 :is(h3,b){font-size:1rem;font-weight:700}
+dialog.n79 .g87 :is(button,input,select){min-width:0;max-width:100%;font:inherit;font-size:.94rem;line-height:1.45;min-height:41px;height:auto;margin:0;white-space:normal;padding:8px 11px;border-radius:10px;box-shadow:none;transform:none}
+dialog.n79 .g87 :is(input,select){display:block;width:100%;margin-top:4px;background:var(--n-card);color:var(--n-ink);border:1px solid var(--n-line)}
+dialog.n79 .g87 .g87-row input{width:10em;margin:0}
+dialog.n79 .g87 .g87-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.g87-row :is(h3,b){margin-right:auto!important}
+dialog.n79 .g87 :is(.g87-grid,.g87-two){display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr))}
+dialog.n79 .g87 .g87-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+dialog.n79 .g87 :is(.g87-section,.g87-grid>div,details,.g87-hero,[data-goal87]),dialog.n79 .g87-compare{padding:14px;border:1px solid var(--n-line);background:var(--n-bg);border-radius:14px;margin:0;box-shadow:none}
+dialog.n79 .g87 .g87-hero{gap:4px;padding:18px;background:linear-gradient(110deg,color-mix(in srgb,var(--sv-b,#649dda) 21%,var(--n-card)),var(--n-card) 64%,color-mix(in srgb,var(--sv-d,#5aaf95) 22%,var(--n-card)))}
+dialog.n79 .g87 strong{display:block;color:var(--n-ink);font-size:1.21rem;font-weight:750}
+dialog.n79 .g87 .g87-hero strong{font-size:clamp(1.7rem,4vw,2.3rem)}
+dialog.n79 .g87-track{height:8px;border-radius:16px;background:var(--n-line);overflow:hidden}
+dialog.n79 .g87-track span{display:block;height:100%;background:linear-gradient(90deg,var(--n-accent),var(--sv-c,#47af9c));border-radius:inherit}
+dialog.n79 .g87-compare{max-height:240px;overflow:auto;overflow-wrap:anywhere;font-size:.9rem}
+dialog.n79 :is(.g87,.g87-compare) summary{cursor:pointer;display:list-item;list-style-position:inside;color:var(--n-ink);font-size:.94rem;font-weight:650;margin:0}
+dialog.n79 .g87 :is(details[open] summary){margin-bottom:12px}
+dialog.n79 .g87 :is([role=alert],[role=status]):empty,dialog.n79 .g87 [data-editor87]:empty{display:none}
+@media(max-width:560px){
+main .n79bar .i83 .g87-main{grid-template-columns:repeat(2,minmax(0,1fr))}
+main .n79bar .i83 .g87-main button:last-child{grid-column:1/-1}
+dialog.n79 .g87 .g87-two{grid-template-columns:minmax(0,1fr)}
+dialog.n79 .g87 .g87-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+dialog.n79 .g87 .g87-grid>div{padding:9px}
+dialog.n79 .g87 :is(input,select){font-size:16px}
+dialog.n79 .g87 .g87-grid strong{font-size:1.02rem}
+}
+}
