@@ -11,7 +11,7 @@ permissions:
   contents: read
 concurrency:
   group: salarymate-release-870
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   windows:
     runs-on: windows-2022
@@ -73,7 +73,7 @@ jobs:
           compression-level: 0
           if-no-files-found: error
   mac:
-    runs-on: macos-15-intel
+    runs-on: macos-15
     timeout-minutes: 35
     defaults:
       run:
@@ -125,14 +125,8 @@ jobs:
           test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$app/Contents/Info.plist")" = 8.7.0
           test "$(lipo -archs "$app/Contents/MacOS/SalaryMate")" = arm64
           cmp "$app/Contents/Resources/app.asar" release/mac-arm64/SalaryMate.app/Contents/Resources/app.asar
-          if [[ "$(uname -m)" == x86_64 ]]; then
-            echo "ARM64 installer verified. Checking the same ASAR payload on the Intel Mac host."
-            CSC_IDENTITY_AUTO_DISCOVERY=false npm run package -- --mac dir --x64 --config.directories.output=host-test
-            hostApp=host-test/mac/SalaryMate.app
-            test "$(lipo -archs "$hostApp/Contents/MacOS/SalaryMate")" = x86_64
-            cmp "$app/Contents/Resources/app.asar" "$hostApp/Contents/Resources/app.asar"
-            app="$hostApp"
-          fi
+          test "$(uname -m)" = arm64
+          echo "Apple Silicon ARM64 host and installed ARM64 app verified"
           "$app/Contents/MacOS/SalaryMate" >"$RUNNER_TEMP/salarymate.log" 2>&1 &
           pid=$!
           sleep 10
@@ -177,7 +171,7 @@ jobs:
 
           v8.4.0 可依券商核對持股和現金，並預覽 CSV 匯入差異。交割日為估算，可按帳單更正。v8.5.0 加入資產配置與定期定額規劃。v8.6.0 可自訂風險提醒。v8.7.0 整合薪資、現金流與投資規劃，追蹤財務目標。
 
-          Windows x64 安裝版未經發行者簽章。Mac M 系列提供 ARM64 DMG，採臨時簽章，尚未經 Apple 公證。已核對 DMG、架構及簽章，並在 Intel Mac 啟動相同的 app.asar 內容。尚未驗證 Apple Silicon 原生啟動。SHA256SUMS.txt 列出兩款安裝包、桌面內容更新與單一網頁版的雜湊值。'
+          Windows x64 安裝版未經發行者簽章。Mac M 系列提供 ARM64 DMG，採臨時簽章，尚未經 Apple 公證。已驗證 DMG、架構與簽章，並在 Apple Silicon 建置主機實際啟動安裝包內的 ARM64 程式。SHA256SUMS.txt 列出兩款安裝包、桌面內容更新與單一網頁版的雜湊值。'
           fi
           gh release view "$tag" --json targetCommitish,isDraft,assets > release.json
           test "$(jq -r .targetCommitish release.json)" = "$GITHUB_SHA"
