@@ -7,6 +7,7 @@ on:
       - 'sites-source/scripts/v871/**'
       - 'sites-source/scripts/standalone-871.mjs'
       - 'sites-source/scripts/desktop-871.mjs'
+      - 'sites-source/tests/v871/desktop-backup.test.mjs'
 env:
   SM_OFFLINE_SHA256: '6f4821fdaebc30dae5c3d275b282e6b720695a23da68d153382d348576f452df'
 permissions:
@@ -32,6 +33,7 @@ jobs:
       - run: node ../scripts/desktop-871.mjs
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm run assets
+      - run: node --test ../tests/v871/desktop-backup.test.mjs
       - name: Run payroll, ledger and new feature tests on the offline build
         env:
           SM_DESKTOP_TEST: '1'
@@ -92,6 +94,7 @@ jobs:
       - run: node ../scripts/desktop-871.mjs
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm run assets
+      - run: node --test ../tests/v871/desktop-backup.test.mjs
       - name: Verify desktop content and rollback including symbolic links
         run: |
           set -euo pipefail
@@ -176,7 +179,7 @@ jobs:
           echo "$SM_OFFLINE_SHA256  SalaryMate_v8.7.1_offline.html" | sha256sum -c -
           sha256sum SalaryMate_v8.7.1_{win_x64.exe,mac_arm64.dmg,content.smupdate,content.json,offline.html} > SHA256SUMS.txt
           if ! gh release view "$tag" >/dev/null 2>&1; then
-            gh release create "$tag" --draft --target "$GITHUB_SHA" --title 'SalaryMate v8.7.1 年終獎金試算修正 · 封裝 2' --notes '更新前請先匯出完整備份。封裝 2 保留月薪紀錄中的零工時，避免背景儲存投資快照時誤填 174 小時。5.0、6.0、7.0 三個介面同步更新，沿用原有薪資、年終、持股和交易紀錄。
+            gh release create "$tag" --draft --target "$GITHUB_SHA" --title 'SalaryMate v8.7.1 年終獎金試算修正 · 封裝 2' --notes '更新前請先匯出完整備份。封裝 2 保留月薪紀錄中的零工時，避免背景儲存投資快照時誤填 174 小時。5.0、6.0、7.0 三個介面同步更新，沿用原有薪資、年終、持股和交易紀錄。桌面 5.0 的一般與加密備份都會保留全勤獎金和夜班津貼。
 
           年終試算預設採本薪加伙食津貼，依各公司設定帶入金額並記住選擇。仍可使用經常性全薪或本薪。依給付年度試算預扣稅與補充保費，未入帳的試算不計入實際所得。
 

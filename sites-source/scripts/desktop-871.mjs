@@ -50,12 +50,17 @@ let build=await read(builder);
 if(!build.includes('import {patchClassic871}')){
   const history="{version:'8.7.0',package:1,date:'2026-12-29',tag:'v8.7.0-desktop.1'";
   const note="{version:'8.7.1',package:1,date:'2026-12-30',tag:'v8.7.1-desktop.1',title:['年終獎金試算修正','Year-end bonus calculator fixes'],items:[['年終預設採本薪加伙食津貼，依公司記住計算基準。','Use base pay plus meal allowance by default and remember the basis per employer.'],['依給付年度試算預扣稅與補充保費，保留已儲存的薪資及年終紀錄。','Estimate withholding and supplementary premiums by payment year while retaining saved payroll and bonuses.']]}";
-  const second="{version:'8.7.1',package:2,date:'2026-12-31',tag:'v8.7.1-desktop.2',title:['年終獎金試算修正 · 封裝 2','Year-end bonus fixes · Build 2'],items:[['年終預設採本薪＋伙食津貼，依公司記住計算基準。','Use base pay plus the meal allowance by default and remember the basis per employer.'],['儲存投資快照時保留月薪制的零工時。','Preserve zero regular hours for monthly payroll when saving investment snapshots.']]}";
+  const second="{version:'8.7.1',package:2,date:'2026-12-31',tag:'v8.7.1-desktop.2',title:['年終獎金試算修正 · 封裝 2','Year-end bonus fixes · Build 2'],items:[['年終預設採本薪＋伙食津貼，依公司記住計算基準。','Use base pay plus the meal allowance by default and remember the basis per employer.'],['儲存投資快照時保留月薪制的零工時。','Preserve zero regular hours for monthly payroll when saving investment snapshots.'],['桌面版 5.0 匯出一般和加密備份時保留全勤獎金與夜班津貼。','Keep attendance and night allowances in plain and encrypted desktop backups in 5.0.']]}";
   build=replaceOnce(build,history,second+',\\n  '+note+',\\n  '+history);
   build=replaceOnce(build,"source:'releases/web/v8.7.0 +","source:'releases/web/v8.7.1 +");
   build=replaceOnce(build,'new vm.Script(startup);','startup=patchClassic871(startup);\nnew vm.Script(startup);');
-  await writeFile(file(builder),"import {patchClassic871} from './v871/upgrade.mjs';\n"+build);
+  build="import {patchClassic871} from './v871/upgrade.mjs';\n"+build;
 }
+if(!build.includes('import {desktopBackup871}')){
+  build=replaceOnce(build,'new vm.Script(runtime);','runtime=desktopBackup871(runtime);\nnew vm.Script(runtime);');
+  build="import {desktopBackup871} from './v871/desktop-backup.mjs';\n"+build;
+}
+await writeFile(file(builder),build);
 const interfaces=await read(adapter);
 if(!interfaces.includes('standalone-871.mjs')){
   await writeFile(file(adapter),replaceOnce(interfaces,'standalone-870.mjs','standalone-871.mjs'));
