@@ -3,6 +3,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
+import {buildOffline} from './lib/android-offline.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const source=path.join(root,'dist/dev/v5.0.0-dev.2');
@@ -12,17 +13,23 @@ for(const directory of [target,stage]){
  if(path.dirname(directory)!==path.join(root,'native-android'))throw new Error('Android output must stay in native-android.');
  if(fs.existsSync(directory)&&fs.lstatSync(directory).isSymbolicLink())throw new Error('Android output cannot be a symbolic link.');
 }
-const version=fs.readFileSync(path.join(source,'app.js'),'utf8').match(/const APP_VERSION = '([^']+)'/)?.[1];
 const args=process.argv.slice(2);
 if(args.length&&!(args.length===2&&args[0]==='--baseline-apk'))throw new Error('Use --baseline-apk /absolute/path/SalaryMate.apk.');
 const baselineApk=args.length?path.resolve(args[1]):null;
 // Native classes and web assets can advance separately. Never silently rebuild
 // an R101 package from the stale R99 native release configuration.
 const nativeVersion=JSON.parse(fs.readFileSync(path.join(root,'native-android/package.json'),'utf8')).version;
+const multiUI=!baselineApk && /^[78]\./.test(nativeVersion);
+const version=multiUI?nativeVersion:fs.readFileSync(path.join(source,'app.js'),'utf8').match(/const APP_VERSION = '([^']+)'/)?.[1];
 if(!baselineApk&&version!==nativeVersion)throw new Error('Web/native release versions differ; use the verified baseline APK or reconcile the native release before compiling.');
 const runtimes=['android-runtime.js','android-legacy-backup.js'];
 for(const name of runtimes)if(!fs.existsSync(path.join(root,'scripts/lib',name)))throw new Error('Android integration is missing: '+name);
 fs.rmSync(stage,{recursive:true,force:true});
+let assetSource=baselineApk?'verified APK: '+path.basename(baselineApk):'dist/dev/v5.0.0-dev.2';
+if(multiUI){
+ fs.mkdirSync(stage);
+ assetSource=buildOffline(root,stage,version);
+}else{
 if(baselineApk){
  execFileSync('python3',[path.join(root,'scripts/extract-android-assets.py'),baselineApk,stage],{stdio:'pipe'});
  const manifest=JSON.parse(fs.readFileSync(path.join(stage,'android-asset-manifest.json'),'utf8'));
@@ -52,6 +59,7 @@ const csp="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'sel
 html=html.replace('<meta charset="utf-8">',`<meta charset="utf-8">\n  <meta http-equiv="Content-Security-Policy" content="${csp}">`);
 fs.writeFileSync(path.join(stage,'index.html'),html);
 }
+}
 const files=[];
 function collect(directory,prefix=''){
   for(const entry of fs.readdirSync(directory,{withFileTypes:true})){
@@ -63,7 +71,7 @@ function collect(directory,prefix=''){
   }
 }
 collect(stage);
-fs.writeFileSync(path.join(stage,'android-asset-manifest.json'),JSON.stringify({version,source:baselineApk?'verified APK: '+path.basename(baselineApk):'dist/dev/v5.0.0-dev.2',files},null,2)+'\n');
+fs.writeFileSync(path.join(stage,'android-asset-manifest.json'),JSON.stringify({version,source:assetSource,files},null,2)+'\n');
 fs.rmSync(target,{recursive:true,force:true});
 fs.renameSync(stage,target);
 console.log(JSON.stringify({version,files:files.length,bytes:files.reduce((sum,file)=>sum+file.bytes,0),directory:target}));

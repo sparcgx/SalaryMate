@@ -1,52 +1,40 @@
-# SalaryMate v5.3.2 Android APK
+# 薪伴 SalaryMate Android v8.7.1
 
-將目前 v5.3.2 的完整網頁介面與原有 Android 整合一起編譯為已簽署 APK。包含漲跌金額、版本中心、台股／美股行情、智慧分析、小圖示、深色介面修正與星期六預設修正。
+此專案使用 v8.7.1 的離線網頁與三套既有介面。Android 7.0（API 24）以上可安裝，請保持 Android System WebView 為新版。
 
-## 安裝與資料
+## 從舊版搬移帳本
 
-- 套件身分維持 `com.salarymate.personal.dev`；versionCode `5030201`；versionName `5.3.2`。顯示名稱為「SalaryMate v5.3.2 正式版」，支援 Android 7.0（API 24）以上。
-- 升級既有同身分 APK 必須使用原簽章，並直接覆蓋安裝。不要先解除安裝；建議先從舊版匯出備份。
-- 保留相同 WebView 來源、`salarymate_v5_full_state` 儲存鍵與 Schema 15。瀏覽器及不同套件身分的舊 App 各自保存資料，請經備份匯出／匯入搬移。
-- 支援既有 Schema 13 JSON 及原生巢狀 v1 加密 `.salarymate` 的解密、驗證及預覽。未知格式仍拒絕，不宣稱支援來源未定義的備份格式。
-- JSON／CSV／HTML 匯出使用系統文件選擇器，寫入後讀回並核對 SHA-256；取消或失敗不回報成功。
-- Android 的 Google Drive 入口使用系統文件選擇器。手機需先安裝並登入 Drive，再從文件位置清單選取；沒有背景自動同步。
-- 此 APK 的升級方式是安裝新版 APK。Windows／Mac 的桌面內容更新套件不適用 Android。
+- Android v8.7.1 使用新的應用程式識別碼 `com.sparcgx.salarymate`、版本碼 `8070101` 與新的簽章。原 `com.salarymate.personal.dev`（含 v7.7.8 封裝 2）可留在手機。兩個 App 各自儲存，手機不會自動搬移帳本。
+- 先在舊版匯出完整 JSON 或加密備份，確認檔案可讀。保留舊 App 和資料，勿先解除安裝或清除儲存空間。請妥善保護備份及加密密碼。
+- 下載 [Android v8.7.1](https://salarymate.sparcgx2420.chatgpt.site/downloads/SalaryMate_v8.7.1_Android.apk) 後，開啟「薪伴 SalaryMate」（青綠底、白色薪資單和金幣）。在首次選擇介面時按「從舊版匯入備份」，選檔後會進入 5.0 預覽。若為加密檔請先解鎖。檢查內容與筆數，確認在新版的空白帳本完整還原，再核對差異及確認套用。兩次確認均需手動進行。
+- 若已選好介面，改在 5.0 的「設定 → 備份」匯入。若新版已有資料，請先匯出兩邊的完整備份，再依預覽決定如何合併。完整還原會取代新版目前的帳本。請勿將同一份帳本重複新增為副本。
+- 核對薪資單、年終、出勤和投資交易後再決定使用哪一版。若有啟用裝置鎖、同步或生物辨識，請於新 App 重新設定。之後相同套件和簽章可直接更新。[舊版 v7.7.8 封裝 2](https://salarymate.sparcgx2420.chatgpt.site/downloads/SalaryMate_v7.7.8_Android_build2.apk) 仍保留。
+- 保留 `https://salarymate.sparcgx2420.chatgpt.site` 來源、`salarymate_v5_full_state` 儲存鍵、Schema 15，以及早期 JSON 和加密備份的相容處理。瀏覽器、桌面 App 和手機 App 各自儲存。跨裝置同步需自行啟用。
+- 「設定 → 外觀 → 介面版本」可切換 5.0、6.0、7.0。每個介面會記住外觀，共用帳本。新試算預設本薪加伙食津貼，可改成經常性全薪或本薪，5.0 也保留自訂。各公司分開記憶，舊年終規則不會隨預設值改變。
+- 切換公司與年度、寫入試算和自動新增投資快照時，按用途保留原始帳本。已發獎金以給付日歸屬年度，未入帳的試算不併入年度所得。
+- 三個介面透過系統文件選擇器匯入 JSON。5.0 也可預覽加密備份。JSON、CSV、HTML 儲存後都會讀回比對。匯出的離線 HTML 只有程式，備份帳本請選 JSON。Android 可從系統文件選擇器指定已登入的雲端硬碟。匯入前會在裝置保留未加密快照，可從備份頁移除。
+- 此版本只載入當前介面，21 張內建圖按需解碼。行情與匯率需連網。原生端允許指定行情與匯率路徑，另允許使用者啟用的加密同步透過 `/api/v8/vault` 傳送帶授權標頭的請求。外部行情查詢可能附帶股票代號。
 
-## 離線與網路
+## 重新建置
 
-介面與圖像素材內建於 APK，可離線記錄薪資與投資。行情、智慧分析近期資料、歷史匯率與 Drive 雲端存取需要網路。
+使用 Node 22.13 以上、Python 3.10 以上、JDK 21、SDK API 36 和 Build Tools 36.0.0。設定 `JAVA_HOME` 和 `ANDROID_HOME`。以下指令從 `sites-source` 開始。Windows 使用 `gradlew.bat`。
 
-同來源網路放行限於七個公開行情 POST 端點（quotes、nav、lookup、dividends、catalog、sessions、history）、公開歷史匯率 GET 端點及其 OPTIONS 預檢；拒絕將它們當成主頁開啟。其餘同來源 API 保持封鎖。查詢參數不包含使用者薪資或投資明細。
+1. 準備 [正式版離線檔](https://github.com/sparcgx/SalaryMate/releases/download/v8.7.1-desktop.1/SalaryMate_v8.7.1_offline.html)，執行 `node scripts/prepare-android-871.mjs /path/to/SalaryMate_v8.7.1_offline.html`。若已附上 `releases/web/v8.7.1/SalaryMate.html`，省略路徑即可核對。正式離線檔 SHA-256 必須為 `98d933b409110be15e1f42a4314c664272f8fe5bcbabb1b612d35d589ed40dd9`。
+2. 在 `native-android` 執行 `npm ci --ignore-scripts`、`npm run android:sync`、`npm run android:check`。建置程式會核對離線版雜湊、介面結構和程式安全政策，並產生 Android 資源清單。
+3. 在 `native-android/android` 執行 `./gradlew :app:assembleDebug :app:testReleaseUnitTest :app:lintRelease`。測試版僅供獨立測試，禁止作為正式更新發布。
+4. 正式簽章透過本機安全環境提供 `SALARYMATE_KEYSTORE_FILE`、`SALARYMATE_KEY_ALIAS`、`SALARYMATE_STORE_PASSWORD` 和 `SALARYMATE_KEY_PASSWORD`。密碼和簽章備份不得放進 Git、報告、APK 或網站。Gradle 會核對新版憑證指紋 `258b708bf3925bd85757e675e5dfdb5991533ec6019ff12b172650c11b77cb3a`。
+5. 在同一目錄執行 `./gradlew :app:assembleRelease :app:testReleaseUnitTest :app:lintRelease --no-daemon`。輸出檔在 `app/build/outputs/apk/release/app-release.apk`。
+6. 回到 `sites-source`，以 `python scripts/verify-android-apk.py /path/to/app-release.apk /path/to/report.json --legacy-apk /path/to/SalaryMate_v7.7.8_Android_build2.apk` 核對簽章、來源、資源雜湊、版本碼及 ZIP 對齊。
+7. 先在隔離裝置確認新舊套件能同時保留。在舊版匯出測試帳本、匯入新版、再次匯出，核對原資料及重啟結果。以同一新套件的較低版本碼 APK 作為 `--baseline-apk` 另驗證同簽章更新，不能將舊套件當成可直接更新的來源。最後比對實際下載的 SHA-256。
 
-## 可重現建置
+## 瀏覽器回歸
 
-1. 使用 Node 22.13+、JDK 21、Android SDK API 36、Build Tools 36.0.0 及 Gradle 8.14.3。設定 `JAVA_HOME` 與 `ANDROID_HOME`。
-2. 在此目錄執行 `npm ci --ignore-scripts`，再執行 `npm run android:sync`。素材來自 `../dist/dev/v5.0.0-dev.2/`，不可將使用者備份放進資源目錄。
-3. 透過安全的本機設定提供四個簽章環境變數：`SALARYMATE_KEYSTORE_FILE`、`SALARYMATE_KEY_ALIAS`、`SALARYMATE_STORE_PASSWORD`、`SALARYMATE_KEY_PASSWORD`。不將金鑰或密碼提交到 Git、網站或 APK。
-4. 在 `android/` 執行 `./gradlew :app:assembleRelease :app:testReleaseUnitTest :app:lintRelease`（Windows 使用 `.\gradlew.bat`）。未提供完整簽章時 Release 建置會拒絕繼續。
-5. 在此目錄執行 `npm run android:check`。
-6. 在專案根目錄執行 `python scripts/verify-android-apk.py /absolute/path/app-release.apk /absolute/path/report.json --baseline-apk /absolute/path/previous.apk`。檢查資源雜湊、來源一致性、APK 簽章、16 KB ZIP 對齊，以及舊版簽章／套件／儲存來源是否相同、版本碼是否增加。
+使用獨立測試目錄安裝 `playwright-core` 和 Chrome，將 APK 中的 `assets/public` 解到獨立資料夾。以下以 `<src>` 代表本專案 `sites-source` 的絕對路徑，以 `<new>`、`<old>` 代表各版本的解包目錄。
 
-產物位置：`android/app/build/outputs/apk/release/app-release.apk`。
+- `node <src>/tests/v871/browser.mjs <new> bonus results`，另測 `annual` 與 `all`。
+- `node <src>/tests/android871/migrate.cjs <new> <src>/tests/android871/legacy-export.json results`，用舊版 App 實際匯出的合成帳本驗證首次搬移、各介面還原、加密、取消與損毀檔案。
+- `node <src>/tests/android871/upgrade.cjs <old> <new>`，驗證儲存格式相容性及重啟，這項測試模擬相同 WebView 儲存空間，手機的兩個套件仍然分開。
+- `node <src>/tests/android871/bridge.cjs <new> <old> results`，分別使用 R101、v5.0.0 及 v5.3.2，測試舊資料、檔案選擇、加密備份與返回鍵。將 `<old>` 設為 `-` 可改測新建帳本與全勤、夜班津貼。
+- 執行 `:app:assembleDebugAndroidTest` 產生 Android 測試套件。只在指定的隔離測試機安裝偵錯版與測試套件，使用 `adb -s <serial> shell am instrument -w com.sparcgx.salarymate.debug.test/androidx.test.runner.AndroidJUnitRunner` 測試套件識別、檔案分享、加密備份與舊版 SQLite。
 
-## 驗收範圍
-
-自動檢查涵蓋 Java／Kotlin 編譯、公開資料路由、原生薪資計算、備份解密與驗證、文件儲存成功／取消／失敗處理，以及簽署 APK 的資源完整性。JavaScript 回歸測試使用 Node callback spies 與 WebCrypto；不能代替手機實測。
-
-實機仍需核對覆蓋安裝後資料保留、啟動／返回、普通與加密備份往返、文件供應者、實際行情連線及畫面。請先備份，再於手機安裝測試；不要將編譯成功描述成實機驗證完成。
-
-## 歷史流程
-
-以下 R101 為當時的功能等效重打包記錄，只供維護對照。v5.3.2 已調整原生網路路由及版本碼，必須使用上方完整編譯流程。
-
-## R101 功能等效重構（2026-10-12）
-
-本段使用已發布 R101 APK 為基準，保留原生類別與全部其他素材。上方 R99 是原生編譯套件的來源記錄；請勿將它與 R101 網頁混合後直接宣稱為 R101。詳見 `../R101-REFACTOR.md`。
-
-1. 在專案根目錄執行 `node scripts/build-android-assets.mjs --baseline-apk /absolute/path/SalaryMate_v5.0.0-dev.2-R101_Android.apk`。原 APK 的 ZIP 與 manifest 雜湊會先驗證，舊加密備份 adapter 必須一致。
-2. 執行 `node --test --test-concurrency=1 tests/v5-r101-android-refactor.test.mjs tests/v5-android-runtime.test.mjs tests/v5-r99-android-legacy-backup.test.mjs tests/v5-r99-android-package.test.mjs`。測試 fixture 是實際 R101 發布 adapter，使用 native callback spies 與 WebCrypto。
-3. 設定 `ANDROID_HOME`（Build Tools 36.0.0）及 `SALARYMATE_SIGNING_CONFIG`（私人簽章備份內 signing.json 的絕對路徑）；keystore 可為同資料夾的相對路徑。
-4. 執行 `python3 scripts/repack-android-apk.py /absolute/path/baseline.apk /absolute/path/native-android/www /absolute/path/output.apk`，再執行 `python3 scripts/verify-android-apk.py /absolute/path/output.apk`。只允許 adapter／資產清單更新，相同簽章與其餘項目完全一致後才替換輸出。
-5. 目前同一版本名稱及 versionCode 是刻意保留的功能等效交付。未來功能升版需另增 versionCode，並以對應來源建置；不要把這個重打包路徑當成改 Java／Kotlin／manifest 的方法。
-
-手機覆蓋更新與資料保留仍待實機驗收；不要先移除 App。
+瀏覽器測試會攔截外部要求，使用合成資料和模擬文件服務。Android 端須另外測試系統文件選擇器及實際安裝流程。

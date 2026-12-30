@@ -1,6 +1,6 @@
 package com.salarymate.personal.data
 
-const val NATIVE_APP_VERSION = "5.0.0-dev.2-R99"
+const val NATIVE_APP_VERSION = "8.7.1"
 
 data class NativeMoneyItem(
     val id: String,

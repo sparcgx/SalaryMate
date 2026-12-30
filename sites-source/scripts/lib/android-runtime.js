@@ -1,5 +1,4 @@
-/* Android-only adapters for the published R101 app. Bundled after Capacitor's
- * injected bridge and before startup.js; website source and storage stay intact. */
+/* Android document adapters, installed after Capacitor and before any UI. */
 (function(root){
  'use strict';
  const cap=root.Capacitor;
@@ -80,13 +79,30 @@
   const size=checkedTextSize(data);
   return saveVerified(save,{data,fileName:fileName(),mimeType:'application/json',encoding:'utf8'},size);
  }
+ function completeBackup(){
+  const raw=root.SalaryMateData.exportPayload();
+  if(!root.SalaryMateShell?.completeExport)return raw;
+  return JSON.stringify(root.SalaryMateShell.completeExport(JSON.parse(raw)),null,2);
+ }
+ function recordBackup(){
+  root.SalaryMateMobile?.recordBackup();
+ }
  function savePlainBackup(save){
-  return saveJson(save,root.SalaryMateData.exportPayload(),()=>backupFileName('backup'));
+  return saveJson(save,completeBackup(),()=>backupFileName('backup'));
  }
  function importSelectedBackup(result,api){
   checkedSize(result?.size);
   if(checkedTextSize(result.data)!==result.size)throw operationError('OPEN_FAILED');
   api.closeDialog();return root.SalaryMateData.importPayload(result.data);
+ }
+ async function openBackup(){
+  const generation=pageGeneration;
+  const result=await documentOperation('openDocument',open=>open());
+  if(generation!==pageGeneration)return null;
+  checkedSize(result?.size);
+  if(typeof result.fileName!=='string'||!/\.(json|salarymate)$/i.test(result.fileName))throw operationError('OPEN_INVALID_DOCUMENT');
+  if(checkedTextSize(result.data)!==result.size)throw operationError('OPEN_FAILED');
+  return new File([result.data],result.fileName,{type:'application/json',lastModified:Date.now()});
  }
  async function saveBlob(blob,fileName){
   checkedSize(blob.size);
@@ -136,12 +152,22 @@
   status.textContent=text('正在準備備份；請選擇儲存位置。','Preparing backup; choose a save location.');
   Promise.resolve().then(()=>documentOperation('saveDocument',async save=>{
    if(!active())return;
-   let payload=JSON.parse(root.SalaryMateData.exportPayload());
-   const version=payload.exportInfo?.appVersion||'5';
+   let payload=JSON.parse(completeBackup());
+   const version=root.SalaryMateShell?.version||payload.exportInfo?.appVersion||'5';
    if(encrypted)payload=await root.SalaryMateBackup.encrypt(payload,form.elements.password.value);
    if(!active())return;
    const result=await saveJson(save,JSON.stringify(payload,null,2),()=>backupFileName(encrypted?'encrypted':'backup',version));
-   if(active()){status.textContent=backupSavedNotice(result.fileName);form.elements.password.value='';form.elements.confirmation.value='';}
+   recordBackup();
+   if(active()){
+    status.textContent=backupSavedNotice(result.fileName);
+    form.elements.password.value='';form.elements.confirmation.value='';
+    // Revert the export-only toggle once saved. Otherwise the classic UI
+    // mistakes the empty password fields for an unsaved payroll draft.
+    if(encrypted && root.SalaryMateMobile){
+     form.elements.encrypted.checked=false;
+     form.elements.encrypted.dispatchEvent(new Event('input',{bubbles:true}));
+    }
+   }
   },true)).catch(error=>{if(active())status.textContent=messageFor(error);}).finally(()=>{delete form.dataset.busy;button.disabled=false;});
  },true);
 
@@ -168,6 +194,7 @@
     if(!active())return;
     if(button.dataset.androidDrive==='save'){
      const result=await documentOperation('saveDocument',savePlainBackup,true);
+     recordBackup();
      show(backupSavedNotice(result.fileName));
     }else{
      const result=await documentOperation('openDocument',open=>open());
@@ -185,5 +212,18 @@
   configurable:true,enumerable:true,get:()=>driveUI,
   set(value){driveUI=Object.freeze({...value,create:createDriveUI});}
  });
+ // Save the pristine offline document directly from the APK. No WebView DOM,
+ // account data or base64 copy of the complete page crosses the native bridge.
+ if(root.document.currentScript?.hasAttribute('data-multi-ui')){
+  const script=root.document.currentScript;
+  const size=Number(script.dataset.offlineBytes),fileName=script.dataset.offlineName;
+  checkedSize(size);
+  root.SalaryMateOfflineFile=Object.freeze({
+   openBackup,
+   save:()=>documentOperation('saveDocument',save=>saveVerified(save,
+    {fileName,mimeType:'text/html',encoding:'bundled-html'},size),true),
+   messageFor
+  });
+ }
  root.SalaryMateAndroid=Object.freeze({saveBlob,createDriveUI,maxDocumentBytes:MAX_BYTES});
 })(globalThis);

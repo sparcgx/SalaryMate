@@ -1,7 +1,11 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">SalaryMate v5.3.2 正式版</string>
-    <string name="title_activity_main">SalaryMate v5.3.2 正式版</string>
-    <string name="package_name">com.salarymate.personal.dev</string>
-    <string name="custom_url_scheme">com.salarymate.personal.dev</string>
+    <string name="app_name">薪伴 SalaryMate</string>
+    <string name="title_activity_main">薪伴 SalaryMate</string>
+    <string name="brand_title" translatable="false">SalaryMate</string>
+    <string name="app_locked">個人薪資與投資管理已鎖定。</string>
+    <string name="unlock_app">解鎖</string>
+    <string name="return_from_lock">返回</string>
+    <string name="package_name">com.sparcgx.salarymate</string>
+    <string name="custom_url_scheme">com.sparcgx.salarymate</string>
 </resources>

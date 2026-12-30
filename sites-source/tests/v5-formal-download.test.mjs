@@ -14,7 +14,7 @@ test('formal APK HEAD and unsupported methods do not download release bytes',asy
 test('formal APK streams the exact ordered part lengths without preloading later parts',async()=>{
   const calls=[];
   const response=await androidDownload(request('GET'),async url=>{
-    assert.match(url,/\/apk\/data\/v5\.3\.2-\d+\.bin$/);
+    assert.equal(url,'https://sparcgx.github.io/SalaryMate/apk/data/v8.7.1-'+String(calls.length).padStart(2,'0')+'.bin');
     const index=Number(url.match(/-(\d+)\.bin$/)[1]);calls.push(index);
     let left=androidRelease.parts[index];
     return new Response(new ReadableStream({pull(c){if(!left){c.close();return;}const size=Math.min(left,65536);left-=size;c.enqueue(new Uint8Array(size).fill(index+1));}}));
@@ -30,6 +30,17 @@ test('formal APK streams the exact ordered part lengths without preloading later
   assert.equal(total,androidRelease.bytes);assert.deepEqual(calls,androidRelease.parts.map((_,i)=>i));
 });
 
+test('v5.3.2 retains its own metadata and download path',async()=>{
+  const url='https://salarymate.sparcgx2420.chatgpt.site/downloads/SalaryMate_v5.3.2_Android.apk';
+  const response=await androidDownload(new Request(url),async source=>{
+    assert.equal(source,'https://sparcgx.github.io/SalaryMate/apk/data/v5.3.2-00.bin');
+    return new Response(new Uint8Array(12));
+  });
+  assert.equal(response.status,200);
+  assert.equal(response.headers.get('content-length'),'47925028');
+  assert.equal(response.headers.get('x-checksum-sha256'),'628e131eca4dddbe4d77dddd6faa0bc62f94ac62bfa6eb08608f737ca1786d85');
+  await response.body.cancel();
+});
 test('versioned APK links retain their own identity and unknown versions cannot fetch data',async()=>{
   const oldRequest=new Request('https://salarymate.sparcgx2420.chatgpt.site/downloads/SalaryMate_v5.0.0_Android.apk',{method:'HEAD'});
   const never=()=>{throw Error('unexpected network');};
@@ -57,4 +68,48 @@ test('formal APK cancellation aborts its transfer without loading another part',
   });
   const reader=response.body.getReader();await reader.read();await reader.cancel();
   assert.equal(calls,1);assert.equal(signal.aborted,true);assert.equal(cancelled,1);
+});
+
+test('v7.7.8 build 2 keeps its endpoint, checksum and byte count',async()=>{
+  const link='https://salarymate.sparcgx2420.chatgpt.site/downloads/SalaryMate_v7.7.8_Android_build2.apk';
+  const res=await androidDownload(new Request(link),async source=>{
+    assert.equal(source,'https://sparcgx.github.io/SalaryMate/apk/data/v7.7.8-build2-00.bin');
+    return new Response(new Uint8Array(12));
+  });
+  assert.equal(res.status,200);
+  assert.equal(res.headers.get('content-length'),'30613416');
+  assert.equal(res.headers.get('x-checksum-sha256'),'3320f22f65bbb4714a50c33e2d06684f6db21c23aca1f7dc010f32d6fa72bd4d');
+  await res.body.cancel();
+});
+
+test('a missing Pages chunk falls back to the same numbered file at the reviewed commit',async()=>{
+  for(const failure of ['missing','wrong-size','offline']){
+    const calls=[];
+    const response=await androidDownload(request('GET'),async url=>{
+      const part=Number(url.match(/-(\d+)\.bin$/)[1]);
+      calls.push([new URL(url).hostname,part]);
+      if(part===1&&url.startsWith('https://sparcgx.github.io/')){
+        if(failure==='offline')throw new Error('unavailable');
+        if(failure==='missing')return new Response('',{status:404});
+        return new Response('error',{headers:{'content-length':'5'}});
+      }
+      if(part)assert.equal(url,'https://raw.githubusercontent.com/sparcgx/SalaryMate/31d74050fa5d943b5a5da235b550d08edb5f0950/apk/data/v8.7.1-'+String(part).padStart(2,'0')+'.bin');
+      return new Response(new Uint8Array(androidRelease.parts[part]).fill(part));
+    });
+    let n=0,index=0;
+    for await(const chunk of response.body){
+      assert.equal(chunk[0],index++);n+=chunk.length;
+    }
+    assert.equal(n,androidRelease.bytes);
+    assert.deepEqual(calls,[['sparcgx.github.io',0],['sparcgx.github.io',1],...androidRelease.parts.slice(1).map((_,i)=>['raw.githubusercontent.com',i+1])]);
+  }
+});
+test('failed legacy requests stay on their original version',async()=>{
+  let count=0;
+  const r=await androidDownload(new Request('https://salarymate.sparcgx2420.chatgpt.site/downloads/SalaryMate_v7.7.8_Android_build2.apk'),async url=>{
+    count++;
+    assert.ok(url.startsWith('https://sparcgx.github.io/SalaryMate/apk/data/v7.7.8-build2-'));
+    return new Response('',{status:404});
+  });
+  assert.equal(r.status,502);assert.equal(count,1);
 });

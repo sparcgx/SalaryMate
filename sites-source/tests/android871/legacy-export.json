@@ -1,0 +1,506 @@
+{
+  "schemaVersion": 15,
+  "appVersion": "5.3.2",
+  "updatedAt": "2026-12-30T14:24:47.234Z",
+  "companies": [
+    {
+      "id": "a",
+      "name": "覆蓋測試甲",
+      "position": "",
+      "isCurrent": true,
+      "employmentMode": "monthly",
+      "baseSalary": 34000,
+      "baseHourlyRate": 0,
+      "defaultRegularHours": 174,
+      "mealAllowance": 3000,
+      "positionAllowance": 4500,
+      "fixedEarnings": [
+        {
+          "id": "custom1",
+          "name": "固定其他津貼",
+          "amount": 1500,
+          "affectsHourly": false
+        }
+      ],
+      "fixedDeductions": [],
+      "laborIns": 0,
+      "healthIns": 0,
+      "taxWithheld": 0,
+      "employmentStartDate": "2020-01-01",
+      "workHoursPerDay": 8,
+      "leaveQuotaCycle": "calendar",
+      "leavePolicies": {
+        "annual": {
+          "mode": "custom",
+          "quotaDays": 10
+        },
+        "sick": {
+          "mode": "custom",
+          "quotaDays": 30
+        },
+        "personal": {
+          "mode": "custom",
+          "quotaDays": 14
+        },
+        "family": {
+          "mode": "statutory",
+          "quotaDays": 7
+        },
+        "compensatory": {
+          "mode": "unlimited",
+          "quotaDays": 0
+        },
+        "marriage": {
+          "mode": "statutory",
+          "quotaDays": 14
+        },
+        "funeral": {
+          "mode": "unlimited",
+          "quotaDays": 0
+        },
+        "menstrual": {
+          "mode": "unlimited",
+          "quotaDays": 0
+        },
+        "occupational": {
+          "mode": "unlimited",
+          "quotaDays": 0
+        },
+        "public": {
+          "mode": "unlimited",
+          "quotaDays": 0
+        },
+        "other": {
+          "mode": "unlimited",
+          "quotaDays": 0
+        }
+      },
+      "payrollPeriodType": "calendar",
+      "payrollCycleStartDay": 16,
+      "payrollCycleEndDay": 15,
+      "leaveDeductionEach": 500,
+      "deductionRuleNote": "事假、病假、曠職或遲到達門檻時，每次依設定金額扣款。",
+      "attendanceBonus": 0,
+      "nightAllowance": 0,
+      "annualQuotaMode": "custom",
+      "customAnnualQuotaDays": 10,
+      "sickQuotaDays": 30,
+      "personalQuotaDays": 14
+    },
+    {
+      "id": "b",
+      "name": "覆蓋測試乙",
+      "position": "",
+      "isCurrent": false,
+      "employmentMode": "monthly",
+      "baseSalary": 41500,
+      "baseHourlyRate": 0,
+      "defaultRegularHours": 174,
+      "mealAllowance": 2750,
+      "positionAllowance": 7200,
+      "fixedEarnings": [],
+      "fixedDeductions": [],
+      "laborIns": 0,
+      "healthIns": 0,
+      "taxWithheld": 0,
+      "employmentStartDate": "2020-01-01",
+      "workHoursPerDay": 8,
+      "leaveQuotaCycle": "calendar",
+      "leavePolicies": {
+        "annual": {
+          "mode": "custom",
+          "quotaDays": 10
+        },
+        "sick": {
+          "mode": "custom",
+          "quotaDays": 30
+        },
+        "personal": {
+          "mode": "custom",
+          "quotaDays": 14
+        },
+        "family": {
+          "mode": "statutory",
+          "quotaDays": 7
+        },
+        "compensatory": {
+          "mode": "unlimited",
+          "quotaDays": 0
+        },
+        "marriage": {
+          "mode": "statutory",
+          "quotaDays": 14
+        },
+        "funeral": {
+          "mode": "unlimited",
+          "quotaDays": 0
+        },
+        "menstrual": {
+          "mode": "unlimited",
+          "quotaDays": 0
+        },
+        "occupational": {
+          "mode": "unlimited",
+          "quotaDays": 0
+        },
+        "public": {
+          "mode": "unlimited",
+          "quotaDays": 0
+        },
+        "other": {
+          "mode": "unlimited",
+          "quotaDays": 0
+        }
+      },
+      "payrollPeriodType": "prev16",
+      "payrollCycleStartDay": 16,
+      "payrollCycleEndDay": 15,
+      "leaveDeductionEach": 500,
+      "deductionRuleNote": "事假、病假、曠職或遲到達門檻時，每次依設定金額扣款。",
+      "attendanceBonus": 0,
+      "nightAllowance": 0,
+      "annualQuotaMode": "custom",
+      "customAnnualQuotaDays": 10,
+      "sickQuotaDays": 30,
+      "personalQuotaDays": 14
+    }
+  ],
+  "records": [
+    {
+      "id": "a20261",
+      "companyId": "a",
+      "year": 2026,
+      "month": 1,
+      "payDate": "2026-01-05",
+      "employmentMode": "monthly",
+      "baseHourlyRate": 0,
+      "regularHours": 0,
+      "baseSalary": 40000,
+      "mealAllowance": 2000,
+      "positionAllowance": 0,
+      "overtime": 0,
+      "bonus": 0,
+      "customEarnings": [
+        {
+          "id": "e1",
+          "name": "津貼",
+          "amount": 300,
+          "affectsHourly": false
+        }
+      ],
+      "laborIns": 500,
+      "healthIns": 400,
+      "taxWithheld": 100,
+      "otherDeduction": 0,
+      "customDeductions": [],
+      "pensionSelf": 1200,
+      "sideIncome": 0,
+      "reconciliation": null,
+      "note": "留存驗證a20261",
+      "attendanceBonus": 1000,
+      "nightAllowance": 500,
+      "leavePayrollSeparated": true
+    },
+    {
+      "id": "a202612",
+      "companyId": "a",
+      "year": 2026,
+      "month": 12,
+      "payDate": "2027-01-05",
+      "employmentMode": "monthly",
+      "baseHourlyRate": 0,
+      "regularHours": 0,
+      "baseSalary": 48000,
+      "mealAllowance": 2000,
+      "positionAllowance": 0,
+      "overtime": 0,
+      "bonus": 92500,
+      "customEarnings": [
+        {
+          "id": "e1",
+          "name": "津貼",
+          "amount": 300,
+          "affectsHourly": false
+        }
+      ],
+      "laborIns": 500,
+      "healthIns": 400,
+      "taxWithheld": 4625,
+      "otherDeduction": 0,
+      "customDeductions": [],
+      "pensionSelf": 1200,
+      "sideIncome": 0,
+      "reconciliation": null,
+      "note": "留存驗證a202612",
+      "attendanceBonus": 1000,
+      "nightAllowance": 500,
+      "leavePayrollSeparated": true
+    },
+    {
+      "id": "b20271",
+      "companyId": "b",
+      "year": 2027,
+      "month": 1,
+      "payDate": "2027-01-05",
+      "employmentMode": "monthly",
+      "baseHourlyRate": 0,
+      "regularHours": 0,
+      "baseSalary": 30000,
+      "mealAllowance": 2000,
+      "positionAllowance": 0,
+      "overtime": 0,
+      "bonus": 0,
+      "customEarnings": [
+        {
+          "id": "e1",
+          "name": "津貼",
+          "amount": 300,
+          "affectsHourly": false
+        }
+      ],
+      "laborIns": 500,
+      "healthIns": 400,
+      "taxWithheld": 100,
+      "otherDeduction": 0,
+      "customDeductions": [],
+      "pensionSelf": 1200,
+      "sideIncome": 0,
+      "reconciliation": null,
+      "note": "留存驗證b20271",
+      "attendanceBonus": 1000,
+      "nightAllowance": 500,
+      "leavePayrollSeparated": true
+    }
+  ],
+  "investmentRecords": [
+    {
+      "id": "manual-sm",
+      "date": "2026-11-08",
+      "name": "手動收入驗證",
+      "kind": "其他",
+      "amount": 1500,
+      "note": "",
+      "sourceRecordId": ""
+    }
+  ],
+  "stockPortfolio": {
+    "assets": [
+      {
+        "id": "s1",
+        "market": "TW",
+        "symbol": "0050",
+        "currency": "TWD",
+        "name": "合成測試 ETF",
+        "account": "測試帳戶",
+        "quotePrice": 101,
+        "quoteDate": "2026-12-27",
+        "quoteFx": 1
+      }
+    ],
+    "transactions": [
+      {
+        "id": "tx1",
+        "assetId": "s1",
+        "type": "buy",
+        "date": "2026-08-21",
+        "time": "09:30",
+        "quantity": 8,
+        "price": 101,
+        "fee": 0,
+        "tax": 0,
+        "fx": 1
+      },
+      {
+        "id": "tx2",
+        "assetId": "s1",
+        "type": "dividend",
+        "date": "2026-10-21",
+        "time": "09:31",
+        "quantity": 0,
+        "amount": 355,
+        "fee": 0,
+        "tax": 0,
+        "fx": 1
+      }
+    ]
+  },
+  "overtimeLogs": [
+    {
+      "id": "a0",
+      "date": "2026-12-15",
+      "companyId": "a",
+      "type": "weekday",
+      "hours": 2,
+      "hourlyRate": 200,
+      "customRate": 1.34,
+      "note": ""
+    },
+    {
+      "id": "a1",
+      "date": "2026-12-16",
+      "companyId": "a",
+      "type": "weekday",
+      "hours": 2,
+      "hourlyRate": 200,
+      "customRate": 1.34,
+      "note": ""
+    }
+  ],
+  "leaveRecords": [
+    {
+      "id": "L",
+      "startDate": "2026-12-31",
+      "endDate": "2027-01-04",
+      "date": "2026-12-31",
+      "companyId": "a",
+      "type": "sick",
+      "marriageEventDate": "",
+      "marriageQuotaDays": null,
+      "durationMode": "range",
+      "startPortion": "full",
+      "endPortion": "full",
+      "customHours": 0,
+      "includeWeekends": false,
+      "status": "confirmed",
+      "compTimeLinked": false,
+      "unit": "day",
+      "quantity": 2,
+      "paidRatio": 50,
+      "attendanceDeduction": 0,
+      "note": ""
+    },
+    {
+      "id": "LB",
+      "startDate": "2026-12-31",
+      "endDate": "2027-01-04",
+      "date": "2026-12-31",
+      "companyId": "b",
+      "type": "sick",
+      "marriageEventDate": "",
+      "marriageQuotaDays": null,
+      "durationMode": "range",
+      "startPortion": "full",
+      "endPortion": "full",
+      "customHours": 0,
+      "includeWeekends": false,
+      "status": "confirmed",
+      "compTimeLinked": false,
+      "unit": "day",
+      "quantity": 2,
+      "paidRatio": 50,
+      "attendanceDeduction": 0,
+      "note": ""
+    }
+  ],
+  "compTimeCredits": [],
+  "compTimeSettlements": [],
+  "yearEndEstimates": [
+    {
+      "companyId": "a",
+      "year": 2025,
+      "baseMode": "fixed",
+      "months": 3.25,
+      "threshold": 88501,
+      "rate": 5
+    },
+    {
+      "id": "classic-b",
+      "companyId": "b",
+      "year": 2025,
+      "baseMode": "custom",
+      "customBase": 47600,
+      "fixedMonths": 1.5,
+      "selectedGradeId": "old",
+      "gradeRules": [
+        {
+          "id": "old",
+          "name": "原等第",
+          "multiplier": 0.5
+        }
+      ],
+      "prorateByEmployment": false,
+      "extraAdjustment": 0,
+      "withholdingThreshold": 90000,
+      "withholdingRate": 6,
+      "note": "留存驗證舊年終設定"
+    }
+  ],
+  "salaryAdjustments": [],
+  "overtimeCalculator": {
+    "companyId": "",
+    "baseSalary": 0,
+    "mealAllowance": 0,
+    "attendanceBonus": 0,
+    "positionAllowance": 0,
+    "otherFixed": 0,
+    "overtimeDivisor": 240,
+    "periodStartDay": 16,
+    "periodEndDay": 15,
+    "leaveCount": 0,
+    "leaveDeductionEach": 500,
+    "variableAdjustment": 0,
+    "ruleNote": "事假、病假、曠職或遲到達門檻時，每次依設定金額扣款。",
+    "multipliers": {
+      "regular": 1,
+      "first": 1.34,
+      "second": 1.67,
+      "holiday": 2,
+      "restExtra": 2.67,
+      "spring": 2.5
+    },
+    "hours": {
+      "regular": 0,
+      "first": 0,
+      "second": 0,
+      "holiday": 0,
+      "restExtra": 0,
+      "spring": 0
+    }
+  },
+  "uiPreferences": {
+    "companyFilter": "ALL",
+    "selectedYear": 2026,
+    "attendanceTab": "overtime",
+    "overtimeMonth": 0,
+    "leaveMonth": 0,
+    "leaveStatus": "active",
+    "hourlyMonth": 0,
+    "salaryCalcTab": "overtime",
+    "hourlyAdvancedOpen": false,
+    "yearEndCompanyId": "",
+    "raiseCompanyId": "",
+    "interfaceStyle": "glass",
+    "hd2dBackground": "canyon",
+    "autumnBackground": "cafe",
+    "surfaceOpacity": "frosted",
+    "motionEffect": "flow",
+    "interfaceMode": "minimal",
+    "colorTheme": "slate"
+  },
+  "hourlySettings": {
+    "standardHours": 174,
+    "workDays": 22,
+    "commuteMinsDay": 60,
+    "commuteCostMonth": 1200,
+    "prepMinsDay": 30,
+    "sideHoursMonth": 10
+  },
+  "exportInfo": {
+    "app": "個人薪資與投資管理",
+    "appVersion": "5.3.2",
+    "schemaVersion": 15,
+    "exportedAt": "2026-12-30T14:25:20.111Z"
+  },
+  "futureField": {
+    "memo": "保留"
+  },
+  "marketSettings": {
+    "method": "lastYear",
+    "nhi": true,
+    "nhiRate": 2.11,
+    "nhiMin": 20000,
+    "remitFee": 10,
+    "usTax": 30,
+    "plans": {}
+  }
+}

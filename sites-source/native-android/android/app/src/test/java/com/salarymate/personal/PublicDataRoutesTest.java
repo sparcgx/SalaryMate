@@ -6,6 +6,22 @@ import static org.junit.Assert.assertTrue;
 import org.junit.Test;
 
 public class PublicDataRoutesTest {
+    @Test public void encryptedSyncIsOptInAndNeverANavigation() {
+        String path = "/api/v8/vault";
+        for (String method : new String[]{"GET", "PUT", "DELETE"}) {
+            assertFalse(PublicDataRoutes.allows(path, method, false));
+            assertTrue(PublicDataRoutes.allowsVault(path, method, false, true));
+            assertFalse(PublicDataRoutes.allowsVault(path, method, false, false));
+            assertFalse(PublicDataRoutes.allowsVault(path, method, true, true));
+            for (String other : new String[]{null, "/api/backup", "/api/v8/vault/", "/api/v8/%76ault", "/api/v8/vault?x=1"})
+                assertFalse(PublicDataRoutes.allowsVault(other, method, false, true));
+        }
+        assertTrue(PublicDataRoutes.allowsVault(path, "OPTIONS", false, false));
+        assertFalse(PublicDataRoutes.allowsVault(path, "OPTIONS", true, true));
+        for (String method : new String[]{null, "POST", "PATCH", "HEAD", "put"})
+            assertFalse(PublicDataRoutes.allowsVault(path, method, false, true));
+    }
+
     @Test public void marketQueriesAndPreflightUseTheExactPublicRoutes() {
         for (String route : new String[]{"quotes", "nav", "lookup", "dividends", "catalog", "sessions", "history"}) {
             String path = "/api/stocks/portable/" + route;

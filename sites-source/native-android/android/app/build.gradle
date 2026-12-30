@@ -13,11 +13,11 @@ android {
     namespace = "com.salarymate.personal"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.salarymate.personal.dev"
+        applicationId "com.sparcgx.salarymate"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 5030201
-        versionName "5.3.2"
+        versionCode 8070101
+        versionName "8.7.1"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -66,10 +66,21 @@ kotlin {
 
 gradle.taskGraph.whenReady { graph ->
     def releaseOutputRequested = graph.allTasks.any { task ->
-        [':app:assembleRelease', ':app:bundleRelease'].contains(task.path)
+        [':app:assembleRelease', ':app:bundleRelease', ':app:packageRelease',
+         ':app:signReleaseBundle', ':app:installRelease'].contains(task.path)
     }
-    if (releaseOutputRequested && !releaseSigningReady) {
+    if (!releaseOutputRequested) return
+    if (!releaseSigningReady) {
         throw new GradleException('Release signing is not configured. Set all four SALARYMATE signing environment variables.')
+    }
+    // Pin the new Android certificate for com.sparcgx.salarymate before
+    // producing release files. The former .dev app remains a separate install.
+    def pinnedCertificate = '258b708bf3925bd85757e675e5dfdb5991533ec6019ff12b172650c11b77cb3a'
+    def store = java.security.KeyStore.getInstance(file(releaseKeystorePath), releaseStorePassword.toCharArray())
+    def certificate = store.getCertificate(releaseKeyAlias)
+    if (!certificate || !store.isKeyEntry(releaseKeyAlias) ||
+        java.security.MessageDigest.getInstance('SHA-256').digest(certificate.encoded).encodeHex().toString() != pinnedCertificate) {
+        throw new GradleException('Wrong Android release signing certificate. Use the com.sparcgx.salarymate key.')
     }
 }
 

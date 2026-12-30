@@ -59,13 +59,16 @@ public class MainActivity extends BridgeActivity {
         super.onCreate(savedInstanceState);
         if (bridge == null || bridge.getWebView() == null) return;
         // Keep Capacitor's file chooser, injected bridge and local asset server.
-        // Only explicit public data routes may bypass local interception.
+        // Permit the public market API and the app's opt-in encrypted sync endpoint.
         bridge.setWebViewClient(new BridgeWebViewClient(bridge) {
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
                 Uri uri = request.getUrl();
                 if (isOwnOrigin(uri)) {
                     if (PublicDataRoutes.allows(uri.getEncodedPath(), request.getMethod(), request.isForMainFrame())) return null;
+                    if ("/api/v8/vault".equals(uri.getEncodedPath()) && uri.getEncodedQuery() == null
+                            && PublicDataRoutes.allowsVault(uri.getEncodedPath(), request.getMethod(), request.isForMainFrame(),
+                            request.getRequestHeaders().keySet().stream().anyMatch("X-SM-Authorization"::equalsIgnoreCase))) return null;
                     if (uri.getPath() != null && uri.getPath().startsWith("/api/")) return blockedResponse();
                     WebResourceResponse local = super.shouldInterceptRequest(view, request);
                     return local == null ? blockedResponse() : local;
@@ -121,16 +124,16 @@ public class MainActivity extends BridgeActivity {
         int padding = Math.round(24 * getResources().getDisplayMetrics().density);
         content.setPadding(padding, padding, padding, padding);
         TextView title = new TextView(this);
-        title.setText("SalaryMate"); title.setTextSize(24); title.setTextColor(Color.rgb(15, 23, 42));
+        title.setText(R.string.brand_title); title.setTextSize(24); title.setTextColor(Color.rgb(15, 23, 42));
         content.addView(title);
         lockMessage = new TextView(this);
-        lockMessage.setText("個人薪資與投資管理已鎖定。");
+        lockMessage.setText(R.string.app_locked);
         lockMessage.setTextColor(Color.rgb(51, 65, 85));
         lockMessage.setGravity(Gravity.CENTER); lockMessage.setPadding(0, padding, 0, padding);
         content.addView(lockMessage);
-        unlockButton = new Button(this); unlockButton.setText("解鎖");
+        unlockButton = new Button(this); unlockButton.setText(R.string.unlock_app);
         unlockButton.setOnClickListener(view -> requestUnlock()); content.addView(unlockButton);
-        Button leave = new Button(this); leave.setText("返回");
+        Button leave = new Button(this); leave.setText(R.string.return_from_lock);
         leave.setOnClickListener(view -> moveTaskToBack(true)); content.addView(leave);
         lockOverlay.addView(content, new FrameLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
@@ -150,7 +153,7 @@ public class MainActivity extends BridgeActivity {
         security.authenticate(busy -> {
             authenticating = busy; updateLockScreen(); return Unit.INSTANCE;
         }, () -> {
-            unlocked = true; lockMessage.setText("個人薪資與投資管理已鎖定。");
+            unlocked = true; lockMessage.setText(R.string.app_locked);
             updateLockScreen(); return Unit.INSTANCE;
         }, message -> {
             lockMessage.setText(message); updateLockScreen(); return Unit.INSTANCE;
@@ -185,7 +188,9 @@ public class MainActivity extends BridgeActivity {
         String currentUrl = bridge.getWebView().getUrl();
         if (currentUrl == null || !isAppDocument(Uri.parse(currentUrl))) return;
         backPending = true;
-        bridge.getWebView().evaluateJavascript("(function(){try{const app=window.SalaryMateData;"
+        bridge.getWebView().evaluateJavascript("(function(){try{"
+            + "const mobile=window.SalaryMateMobile;if(mobile){const action=mobile.back();if(action)return action;}"
+            + "const app=window.SalaryMateData;"
             + "if(!app)return 'loading';if(app.handleBackButton())return 'handled';"
             + "if(app.operationalScope().draftScope?.dirty)return 'blocked';return 'exit';"
             + "}catch(error){return 'blocked';}})()", result -> {

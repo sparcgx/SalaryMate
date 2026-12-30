@@ -1,0 +1,72 @@
+name: SalaryMate v8.7.1 signed Android release
+on:
+  push:
+    branches: [dev/v5.0.0-dev.2]
+    paths:
+      - '.github/workflows/release-android-871.yml'
+permissions:
+  contents: read
+concurrency:
+  group: salarymate-android-871-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'sparcgx/SalaryMate'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      TAG: v8.7.1-android.1
+      APK: SalaryMate_v8.7.1_Android.apk
+      SHA: '661caeb3ccceac69482ab312514ea93534ad657eb6f456ddf7be7be4cbc1cbc3'
+      CERT: '258b708bf3925bd85757e675e5dfdb5991533ec6019ff12b172650c11b77cb3a'
+    steps:
+      - name: Verify the published APK without rebuilding or signing it
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --retry 3 --max-time 180 \
+            -o "$APK" "https://salarymate.sparcgx2420.chatgpt.site/downloads/$APK"
+          test "$(stat -c%s "$APK")" = "31753253"
+          printf '%s  %s\n' "$SHA" "$APK" > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          signer="$(find "$ANDROID_HOME/build-tools" -mindepth 2 -maxdepth 2 -name apksigner | sort -V | tail -n1)"
+          test -x "$signer"
+          "$signer" verify --verbose --print-certs "$APK" > certificate.txt
+          grep -Fx 'Number of signers: 1' certificate.txt
+          grep -Fx "Signer #1 certificate SHA-256 digest: $CERT" certificate.txt
+          grep -Fx 'Verified using v2 scheme (APK Signature Scheme v2): true' certificate.txt
+          "$(dirname "$signer")/aapt2" dump badging "$APK" > app.txt
+          grep -F "package: name='com.sparcgx.salarymate' versionCode='8070101' versionName='8.7.1'" app.txt
+          grep -Fx "application-label:'薪伴 SalaryMate'" app.txt
+          if grep -q 'application-debuggable' app.txt; then exit 1; fi
+      - name: Publish the verified APK and keep all older downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > notes.md <<'NOTES'
+          **Android 7.0 以上 · 薪伴 SalaryMate · 版本碼 8070101**
+
+          請認明青綠底、白色薪資單與金幣。新版使用新的簽章與套件 `com.sparcgx.salarymate`，與 v7.7.8 及更早版本分開安裝。兩邊帳本獨立，資料不會自動轉移。
+
+          1. 保留舊 App，先匯出完整 JSON 或加密備份，確認檔案可讀。請勿先解除安裝或清除資料。
+          2. 安裝下方 APK，在新版選「從舊版匯入備份」。若已選介面，請到 5.0「設定 → 備份」。
+          3. 在空白帳本核對預覽並確認還原。若新版已有紀錄，請各自備份並先核對合併方式。完整還原會取代新版帳本。
+          4. 核對公司、薪資、出勤、投資交易及兩種年終設定。5.0 預覽列出經典版設定，快速試算可在 6.0 或 7.0 核對。
+
+          三套介面同步更新年終試算。新試算預設本薪加伙食津貼，各公司分開記憶，舊紀錄維持原值。年度統計依實際入帳日期歸屬，未入帳試算不會重複計入。
+
+          [圖示與搬移說明](https://sparcgx.github.io/SalaryMate/apk/) · [舊版 v7.7.8 封裝 2](https://salarymate.sparcgx2420.chatgpt.site/downloads/SalaryMate_v7.7.8_Android_build2.apk) · [Windows、Mac 與離線 HTML](https://github.com/sparcgx/SalaryMate/releases/tag/v8.7.1-desktop.1)
+          NOTES
+          if ! gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false \
+              --title '薪伴 SalaryMate v8.7.1 · Android 年終獎金試算修正版' \
+              --notes-file notes.md "$APK" SHA256SUMS.txt
+          fi
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir published --pattern "$APK" --pattern SHA256SUMS.txt
+          cmp SHA256SUMS.txt published/SHA256SUMS.txt
+          cmp "$APK" "published/$APK"
+          (cd published && sha256sum -c SHA256SUMS.txt)

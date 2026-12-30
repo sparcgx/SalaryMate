@@ -1,6 +1,6 @@
 // Run from a throwaway directory with playwright-core installed. The supplied
 // artifact is served only to this isolated browser, with external requests blocked.
-import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {readFile,writeFile,mkdir,stat} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {resolve,join} from 'node:path';
@@ -8,14 +8,26 @@ import assert from 'node:assert/strict';
 const {chromium}=createRequire(resolve('runner.cjs'))('playwright-core');
 const [file,suite='all',dir='browser-results']=process.argv.slice(2);
 assert(file && ['all','bonus','annual'].includes(suite),'browser.mjs HTML_FILE [all|bonus|annual] [OUT_DIR]');
-const html=await readFile(file);
+const android=(await stat(file)).isDirectory();
+const html=await readFile(android?join(file,'index.html'):file);
 const origin='http://127.0.0.1:49531/';
 const resources=new Map([['SalaryMate.html',html]]);
+if(android) {
+  const manifest=JSON.parse(await readFile(join(file,'android-asset-manifest.json')));
+  assert.equal(manifest.version,'8.7.1');
+  for(const entry of manifest.files) {
+    assert.match(entry.path,/^(?:android-[\w-]+\.js|art\/[\w-]+\.webp|index\.html|offline-source\.bin)$/);
+    const data=await readFile(join(file,entry.path));
+    assert.equal(createHash('sha256').update(data).digest('hex'),entry.sha256,entry.path);
+    if(entry.path.endsWith('.js')||entry.path.endsWith('.webp'))resources.set(entry.path,data);
+  }
+}
 for(const name of ['index.html','check.js','check8.js','check83.js','check87.js','fixture.json','vault.mjs']){
   resources.set(name,await readFile(new URL('../v870/'+name,import.meta.url)));
 }
 await mkdir(dir,{recursive:true});
 const report={suite,sha256:createHash('sha256').update(html).digest('hex'),started:new Date(),errors:[]};
+if(android)report.target='Android web assets (isolated iframe, no native bridge)';
 const args={headless:true,channel:process.env.BROWSER_CHANNEL||'chrome'};
 const browser=await chromium.launch(args);
 report.browser=browser.version();
@@ -24,6 +36,7 @@ await ctx.route('**/*',r=>{
   const url=r.request().url().split('?')[0];
   const name=url.slice(origin.length);
   if(!url.startsWith(origin)||!resources.has(name))return r.abort();
+  if(name.endsWith('.webp'))return r.fulfill({body:resources.get(name),contentType:'image/webp'});
   return r.fulfill({body:resources.get(name),contentType:({'mjs':'text/javascript','js':'text/javascript','json':'application/json','html':'text/html'})[name.split('.').pop()]+'; charset=utf-8'});
 });
 const page=await ctx.newPage();

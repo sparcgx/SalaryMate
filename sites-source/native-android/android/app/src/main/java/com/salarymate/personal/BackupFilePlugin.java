@@ -5,6 +5,8 @@ import android.content.ContentResolver;
 import android.content.Intent;
 import android.database.Cursor;
 import android.net.Uri;
+import android.print.PrintAttributes;
+import android.print.PrintManager;
 import android.provider.DocumentsContract;
 import android.provider.OpenableColumns;
 import android.util.Base64;
@@ -44,8 +46,13 @@ public class BackupFilePlugin extends Plugin {
         if (!isSafeDocumentName(fileName) || !isAllowedMime(mimeType, fileName)) {
             call.reject("檔名或檔案格式不正確", "SAVE_INVALID_DOCUMENT"); return;
         }
-        try { decodeDocument(call); }
-        catch (RuntimeException error) { call.reject("檔案內容為空、格式不正確或超過 45 MB", "SAVE_INVALID_DOCUMENT"); return; }
+        try {
+            if ("bundled-html".equals(call.getString("encoding"))) {
+                if (!"text/html".equals(mimeType)) throw new IllegalArgumentException("Invalid export type");
+            } else decodeDocument(call);
+        } catch (RuntimeException error) {
+            call.reject("檔案內容為空、格式不正確或超過 45 MB", "SAVE_INVALID_DOCUMENT"); return;
+        }
         Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
         intent.addCategory(Intent.CATEGORY_OPENABLE); intent.setType(mimeType);
         intent.putExtra(Intent.EXTRA_TITLE, fileName);
@@ -74,7 +81,8 @@ public class BackupFilePlugin extends Plugin {
             call.reject("儲存位置未保留原檔案副檔名", "SAVE_EXTENSION_CHANGED"); return;
         }
         try {
-            byte[] expected = decodeDocument(call);
+            byte[] expected = "bundled-html".equals(call.getString("encoding"))
+                ? readOfflinePage() : decodeDocument(call);
             writeAndVerify(uri, expected, MAX_DOCUMENT_BYTES);
             JSObject response = new JSObject(); response.put("fileName", savedName);
             response.put("size", expected.length); response.put("verified", true);
@@ -83,6 +91,39 @@ public class BackupFilePlugin extends Plugin {
             deleteIncomplete(uri);
             call.reject("檔案未能完整寫入或讀回驗證；請重新選擇儲存位置", "SAVE_FAILED");
         }
+    }
+
+    // No renderer-provided path, and no access to the current user's document.
+    private byte[] readOfflinePage() throws IOException {
+        try (InputStream input = getContext().getAssets().open("public/offline-source.bin");
+             ByteArrayOutputStream output = new ByteArrayOutputStream()) {
+            byte[] buffer = new byte[32768];
+            int count;
+            while ((count = input.read(buffer)) != -1) {
+                if (output.size() + count > MAX_DOCUMENT_BYTES) throw new IOException("Page too large");
+                output.write(buffer, 0, count);
+            }
+            if (output.size() == 0) throw new IOException("Empty offline page");
+            return output.toByteArray();
+        }
+    }
+
+    @PluginMethod
+    public void printPage(PluginCall call) {
+        Activity activity = getActivity();
+        activity.runOnUiThread(() -> {
+            try {
+                PrintManager manager = activity.getSystemService(PrintManager.class);
+                if (manager == null || activity.isFinishing() || !getBridge().getWebView().isShown()) {
+                    call.reject("無法開啟列印服務"); return;
+                }
+                manager.print("SalaryMate", getBridge().getWebView().createPrintDocumentAdapter("SalaryMate"),
+                    new PrintAttributes.Builder().build());
+                call.resolve();
+            } catch (RuntimeException error) {
+                call.reject("無法開啟列印服務");
+            }
+        });
     }
 
     /** Read the user's selected local or Drive-provider JSON without replacing local state. */
