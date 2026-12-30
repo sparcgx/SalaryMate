@@ -1,0 +1,61 @@
+{
+  "version": "7.7.8",
+  "build": 2,
+  "versionCode": 7070802,
+  "releasedAt": "2026-12-21",
+  "file": "SalaryMate_v7.7.8_Android_build2.apk",
+  "bytes": 30613416,
+  "sha256": "3320f22f65bbb4714a50c33e2d06684f6db21c23aca1f7dc010f32d6fa72bd4d",
+  "url": "https://salarymate.sparcgx2420.chatgpt.site/downloads/SalaryMate_v7.7.8_Android_build2.apk",
+  "minAndroid": "7.0",
+  "parts": [
+    {
+      "path": "apk/data/v7.7.8-build2-00.bin",
+      "bytes": 4194304,
+      "sha256": "3979c1b6457b8e4fd190ca93d3d977522ffc394e173350a52a271ec414792d21",
+      "gitBlob": "72f2cda5ceb897db68c9ba22e1fa16ef370c2fab"
+    },
+    {
+      "path": "apk/data/v7.7.8-build2-01.bin",
+      "bytes": 4194304,
+      "sha256": "808d8e9b4fd43484fd3f4c5e46c294c84b01e413bef6b247c8ce4345ead79b05",
+      "gitBlob": "0cccbd7b7403d3abf8a133e87c2d35c018f9f150"
+    },
+    {
+      "path": "apk/data/v7.7.8-build2-02.bin",
+      "bytes": 4194304,
+      "sha256": "ea04fb380b82035b0f59afcfb4b1c320c737e421c0cee3de4f0bb217f42594a0",
+      "gitBlob": "60a0dc7d045a5d195d262f476d796510226a26b3"
+    },
+    {
+      "path": "apk/data/v7.7.8-build2-03.bin",
+      "bytes": 4194304,
+      "sha256": "d6d85f526bb4aba05a00ceab7ae722026f01f839be35bde7a56518ac0fac1af9",
+      "gitBlob": "6924d3c67584935f7f2148b2b6690e9dd860552f"
+    },
+    {
+      "path": "apk/data/v7.7.8-build2-04.bin",
+      "bytes": 4194304,
+      "sha256": "62b3a1916d2c463e53c926cc70aed44624918aee65ece58f193a21884806021c",
+      "gitBlob": "813a97984aacb5f45790a8428a89d6944699ef37"
+    },
+    {
+      "path": "apk/data/v7.7.8-build2-05.bin",
+      "bytes": 4194304,
+      "sha256": "671982d1f730914750445f190fe3e3d6499fae4f7cc4fa5b11d1d16be1928f42",
+      "gitBlob": "50964c0118dbf680f507418bf7af90b89b7c9595"
+    },
+    {
+      "path": "apk/data/v7.7.8-build2-06.bin",
+      "bytes": 4194304,
+      "sha256": "2f4992a9db7d5601ddafa8e44c9399ec72c95a525655538533176f764ae61a0b",
+      "gitBlob": "5cbd44f6f53b18aedb52e56aebbcfb44ca067dc2"
+    },
+    {
+      "path": "apk/data/v7.7.8-build2-07.bin",
+      "bytes": 1253288,
+      "sha256": "9dd8d525e155add8140b3d70179e649a73aa2e52b25fcd3a2e107082302563d2",
+      "gitBlob": "0c7c9595fa0dba635fb20bea94782cd5612f962b"
+    }
+  ]
+}
