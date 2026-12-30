@@ -7,7 +7,7 @@ import {resolve,join} from 'node:path';
 import assert from 'node:assert/strict';
 const {chromium}=createRequire(resolve('runner.cjs'))('playwright-core');
 const [file,suite='all',dir='browser-results']=process.argv.slice(2);
-assert(file && ['all','bonus','annual'].includes(suite),'browser.mjs HTML_FILE [all|bonus|annual] [OUT_DIR]');
+assert(file && ['all','bonus','annual','history'].includes(suite),'browser.mjs HTML_FILE [all|bonus|annual|history] [OUT_DIR]');
 const android=(await stat(file)).isDirectory();
 const html=await readFile(android?join(file,'index.html'):file);
 const origin='http://127.0.0.1:49531/';

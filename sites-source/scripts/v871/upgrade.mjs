@@ -19,14 +19,15 @@ function range(text, start, end, replacement) {
 const title=['年終獎金試算修正','Year-end bonus calculator fixes'];
 const items=[
  ['年終預設採本薪＋伙食津貼，依公司記住計算基準。','Use base pay plus the meal allowance by default and remember the basis per employer.'],
- ['依給付年度計算預扣稅、健保補充保費與實領，已存薪資和年終紀錄保持原樣。','Calculate withholding, supplementary NHI and net pay by payment year. Preserve existing payroll and bonus records.']
+ ['依給付年度計算預扣稅、健保補充保費與實領，已存薪資和年終紀錄保持原樣。','Calculate withholding, supplementary NHI and net pay by payment year. Preserve existing payroll and bonus records.'],
+ ['封裝 2 修正每日投資快照儲存時，月薪紀錄的零工時被改為 174 小時的問題。','Build 2 preserves zero regular hours in monthly payroll when saving daily investment snapshots.']
 ];
 function version(s) {
   const list=s.match(/\[\["v8\.7\.0".*?\]\]\]/)?.[0];
   const prev='  {"version":"8.7.0","date":"2026-12-29"';
   if(list)s=once(s,list,'@@YE_HISTORY@@');
   if(s.includes(prev))s=once(s,prev,'@@YE_PREV@@');
-  s=s.replaceAll('8.7.0','8.7.1');
+  s=s.replaceAll('8.7.0','8.7.1').replaceAll('v8.7.1-desktop.1','v8.7.1-desktop.2');
   if(list)s=once(s,'@@YE_HISTORY@@',JSON.stringify([['v8.7.1',title[0],'2026-12-30',true,items.map(a=>a[0])],...JSON.parse(list).map(r=>{r[3]=false;return r})]));
   if(s.includes('@@YE_PREV@@'))s=once(s,'@@YE_PREV@@','  '+JSON.stringify({version:'8.7.1',date:'2026-12-30',title,items})+',\n'+prev);
   return s;
@@ -90,6 +91,11 @@ export function patchClassic871(input) {
 }
 function modern(input,id){
   let s=version(input);
+  // A v5 monthly ledger may explicitly store 0. A background investment
+  // snapshot saves the entire ledger, so this field must survive hydration.
+  // Keep dispatch-hourly defaults and all pay calculations unchanged.
+  s=once(s,'const regHours = num(r.regularHours || 174);',
+    "const regHours = mode === 'monthly' && r.regularHours === 0 ? 0 : num(r.regularHours || 174);");
   s=once(s,"{baseMode:'fixed',months:2.5,rate:5}","{baseMode:SMYearEnd871.preferred(company),months:2.5,rate:5}");
   s=range(s,'const record={companyId:company.id,year:Number(ui.selectedYear),','      function mergeCompanyYears',`const previous=simFor(company);
         const day=SMYearEnd871.inputs(fd,previous,ui.selectedYear);
@@ -156,6 +162,7 @@ function modern(input,id){
 
 function shell(input) {
   let s=version(input);
+  s=once(s,'APK v7.7.8 · 新功能請使用網頁版','薪伴 v8.7.1 · 與舊版並存，請先匯出備份');
   s=once(s,"title: year + ' 年度回顧', desc: desc","title: year + ' 年度回顧（按計薪月）', desc: desc");
   s=once(s,"年還沒有薪資單，記下之後就能看回顧。","計薪年度還沒有薪資單。跨年入帳請看下方所得統計。");
   s=once(s,'known:y>=2020&&y<=2026','known:y>=2020&&y<=2027');

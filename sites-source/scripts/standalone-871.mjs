@@ -4,7 +4,7 @@ import {gzipSync} from 'node:zlib';
 import {Script} from 'node:vm';
 import {createHash} from 'node:crypto';
 export const version='8.7.1';
-const releasePath='download/v8.7.1-desktop.1/SalaryMate_v8.7.1_';
+const releasePath='download/v8.7.1-desktop.2/SalaryMate_v8.7.1_';
 export const hash=s=>"'sha256-"+createHash('sha256').update(s.replace(/\r\n?/g,'\n')).digest('base64')+"'";
 export async function entry({classic,bridge,offline,adaptShell}={}) {
   let html=await readFile(new URL('../releases/web/v8.7.1/SalaryMate.html',import.meta.url),'utf8');

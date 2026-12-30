@@ -38,8 +38,8 @@ for(const name of ['native-desktop/package.json','native-desktop/package-lock.js
   pkg.version=version;
   if(pkg.packages)pkg.packages[''].version=version;
   if(pkg.build){
-    pkg.desktopRelease=1;
-    pkg.build.buildVersion='8710001';
+    pkg.desktopRelease=2;
+    pkg.build.buildVersion='8710002';
     pkg.build.dmg.title='SalaryMate v'+version;
     pkg.description='SalaryMate v'+version+' 個人薪資與投資管理';
   }
@@ -50,7 +50,8 @@ let build=await read(builder);
 if(!build.includes('import {patchClassic871}')){
   const history="{version:'8.7.0',package:1,date:'2026-12-29',tag:'v8.7.0-desktop.1'";
   const note="{version:'8.7.1',package:1,date:'2026-12-30',tag:'v8.7.1-desktop.1',title:['年終獎金試算修正','Year-end bonus calculator fixes'],items:[['年終預設採本薪加伙食津貼，依公司記住計算基準。','Use base pay plus meal allowance by default and remember the basis per employer.'],['依給付年度試算預扣稅與補充保費，保留已儲存的薪資及年終紀錄。','Estimate withholding and supplementary premiums by payment year while retaining saved payroll and bonuses.']]}";
-  build=replaceOnce(build,history,note+',\\n  '+history);
+  const second="{version:'8.7.1',package:2,date:'2026-12-31',tag:'v8.7.1-desktop.2',title:['年終獎金試算修正 · 封裝 2','Year-end bonus fixes · Build 2'],items:[['年終預設採本薪＋伙食津貼，依公司記住計算基準。','Use base pay plus the meal allowance by default and remember the basis per employer.'],['儲存投資快照時保留月薪制的零工時。','Preserve zero regular hours for monthly payroll when saving investment snapshots.']]}";
+  build=replaceOnce(build,history,second+',\\n  '+note+',\\n  '+history);
   build=replaceOnce(build,"source:'releases/web/v8.7.0 +","source:'releases/web/v8.7.1 +");
   build=replaceOnce(build,'new vm.Script(startup);','startup=patchClassic871(startup);\nnew vm.Script(startup);');
   await writeFile(file(builder),"import {patchClassic871} from './v871/upgrade.mjs';\n"+build);
