@@ -14,7 +14,7 @@ test('formal APK HEAD and unsupported methods do not download release bytes',asy
 test('formal APK streams the exact ordered part lengths without preloading later parts',async()=>{
   const calls=[];
   const response=await androidDownload(request('GET'),async url=>{
-    assert.equal(url,'https://sparcgx.github.io/SalaryMate/apk/data/v8.7.1-'+String(calls.length).padStart(2,'0')+'.bin');
+    assert.equal(url,'https://sparcgx.github.io/SalaryMate/apk/data/v8.7.1-build2-'+String(calls.length).padStart(2,'0')+'.bin');
     const index=Number(url.match(/-(\d+)\.bin$/)[1]);calls.push(index);
     let left=androidRelease.parts[index];
     return new Response(new ReadableStream({pull(c){if(!left){c.close();return;}const size=Math.min(left,65536);left-=size;c.enqueue(new Uint8Array(size).fill(index+1));}}));
@@ -93,7 +93,7 @@ test('a missing Pages chunk falls back to the same numbered file at the reviewed
         if(failure==='missing')return new Response('',{status:404});
         return new Response('error',{headers:{'content-length':'5'}});
       }
-      if(part)assert.equal(url,'https://raw.githubusercontent.com/sparcgx/SalaryMate/31d74050fa5d943b5a5da235b550d08edb5f0950/apk/data/v8.7.1-'+String(part).padStart(2,'0')+'.bin');
+      if(part)assert.equal(url,'https://raw.githubusercontent.com/sparcgx/SalaryMate/2e7f1824c3f123c2fa50ab9a31c715097e4604c8/apk/data/v8.7.1-build2-'+String(part).padStart(2,'0')+'.bin');
       return new Response(new Uint8Array(androidRelease.parts[part]).fill(part));
     });
     let n=0,index=0;
@@ -112,4 +112,23 @@ test('failed legacy requests stay on their original version',async()=>{
     return new Response('',{status:404});
   });
   assert.equal(r.status,502);assert.equal(count,1);
+});
+
+test('8.7.1 build 1 keeps its original bytes and independent fallback',async()=>{
+  const url='https://salarymate.sparcgx2420.chatgpt.site/downloads/SalaryMate_v8.7.1_Android.apk';
+  const head=await androidDownload(new Request(url,{method:'HEAD'}),async()=>assert.fail('Unexpected request'));
+  assert.equal(head.headers.get('content-length'),'31753253');
+  assert.equal(head.headers.get('x-checksum-sha256'),'661caeb3ccceac69482ab312514ea93534ad657eb6f456ddf7be7be4cbc1cbc3');
+  const calls=[];
+  const res=await androidDownload(new Request(url),async u=>{
+    calls.push(u);
+    if(calls.length===1)return new Response('offline',{status:503});
+    const part=calls.length-2;
+    assert.equal(u,'https://raw.githubusercontent.com/sparcgx/SalaryMate/31d74050fa5d943b5a5da235b550d08edb5f0950/apk/data/v8.7.1-'+String(part).padStart(2,'0')+'.bin');
+    return new Response(new Uint8Array(part===7?2393125:4194304));
+  });
+  let bytes=0;
+  for await(const part of res.body)bytes+=part.length;
+  assert.equal(calls.length,9);
+  assert.equal(bytes,31753253);
 });

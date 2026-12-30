@@ -2,11 +2,13 @@
 
 ## v8.7.1 年終獎金試算修正
 
-[開啟正式網站](https://salarymate.sparcgx2420.chatgpt.site) · [下載桌面安裝包、內容更新與離線 HTML](https://github.com/sparcgx/SalaryMate/releases/tag/v8.7.1-desktop.1) · [瀏覽器驗收](sites-source/tests/v871/README.md)
+[開啟正式網站](https://salarymate.sparcgx2420.chatgpt.site) · [下載桌面安裝包、內容更新與離線 HTML](https://github.com/sparcgx/SalaryMate/releases/latest) · [瀏覽器驗收](sites-source/tests/v871/README.md)
 
-### 薪伴 SalaryMate Android v8.7.1
+### 薪伴 SalaryMate Android v8.7.1 封裝 2
 
-[下載簽署 APK](https://salarymate.sparcgx2420.chatgpt.site/downloads/SalaryMate_v8.7.1_Android.apk) · [圖示與搬移說明](https://sparcgx.github.io/SalaryMate/apk/) · [SHA-256](sites-source/releases/android/v8.7.1/SHA256SUMS.txt) · [舊版 v7.7.8 封裝 2](https://salarymate.sparcgx2420.chatgpt.site/downloads/SalaryMate_v7.7.8_Android_build2.apk)
+[下載簽署 APK](https://salarymate.sparcgx2420.chatgpt.site/downloads/SalaryMate_v8.7.1_Android_build2.apk) · [官方搬移說明](https://salarymate.sparcgx2420.chatgpt.site/downloads/android/) · [GitHub 下載頁](https://sparcgx.github.io/SalaryMate/apk/) · [SHA-256](sites-source/releases/android/v8.7.1-build2/SHA256SUMS.txt) · [舊版 v7.7.8 封裝 2](https://salarymate.sparcgx2420.chatgpt.site/downloads/SalaryMate_v7.7.8_Android_build2.apk)
+
+已安裝 [薪伴封裝 1](https://salarymate.sparcgx2420.chatgpt.site/downloads/SalaryMate_v8.7.1_Android.apk) 可直接更新，使用原本的帳本。封裝 2 保留月薪制原有的零工時，避免儲存投資快照時誤填 174 小時。
 
 Android 7.0 以上，請認明青綠底的薪資單與金幣。新版使用新簽章與套件 `com.sparcgx.salarymate`，能與舊版並存。**請保留舊 App，先匯出完整 JSON 或加密備份。** 帳本不會自動轉移。在新版選「從舊版匯入備份」，依預覽確認還原，再核對公司、出勤、薪資、年終和投資。若兩邊都有紀錄，請先分別備份，完整還原會取代新版帳本。[詳細步驟與建置方式](sites-source/native-android/README.md)
 

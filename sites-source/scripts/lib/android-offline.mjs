@@ -6,7 +6,7 @@ import {optimizePortfolioShell, optimizePortfolioUI} from './android-portfolio-p
 import {optimizeRenderShell, optimizeRenderUI} from './android-render-perf.mjs';
 
 const sha = (bytes, format = 'hex') => createHash('sha256').update(bytes).digest(format);
-const approvedSource = '98d933b409110be15e1f42a4314c664272f8fe5bcbabb1b612d35d589ed40dd9';
+const approvedSource = '6f4821fdaebc30dae5c3d275b282e6b720695a23da68d153382d348576f452df';
 
 // Fail the build if the input changes so a future release cannot silently lose
 // its Android adapters. The original file is also available for offline export.
@@ -167,7 +167,7 @@ export function buildOffline(root, dir, version) {
   ].join('\n'));
   shell = once(shell,'三個介面共用這台裝置瀏覽器裡的帳本。','三個介面共用這台裝置上 App 裡的帳本。');
   shell = once(shell,'換裝置、換瀏覽器或清除瀏覽資料前','換裝置、移除 App 或清除資料前');
-  shell = once(shell,'APK v7.7.8 · 新功能請使用網頁版','APK v8.7.1 · 與舊版並存，請先匯出備份');
+  shell = once(shell,'薪伴 v8.7.1 · 與舊版並存，請先匯出備份','APK v8.7.1 · 與舊版並存，請先匯出備份');
   shell = once(shell,'三種介面共用同一份資料，之後可以在每個介面的設定裡隨時切換。預設儲存在本機，可自行配對並手動同步加密帳本。',
     '三種介面共用同一份本機帳本，可隨時切換。');
   // Start in the classic layout so both plain and encrypted backups go through
@@ -194,7 +194,7 @@ export function buildOffline(root, dir, version) {
   shell = once(shell,'7.0、6.0、5.0 三個介面整合在同一個檔案，預設在本機儲存，跨裝置同步需自行啟用。',
     'Android 版，三個介面共用本機帳本。跨裝置同步需自行啟用。');
   shell = once(shell,"{ label: '檔案名稱', value: esc(fileName) }",
-    "{ label: 'Android 安裝檔', value: 'SalaryMate_v' + VERSION + '_Android.apk' }");
+    "{ label: 'Android 安裝檔', value: 'SalaryMate_v' + VERSION + '_Android_build2.apk' }");
   shell = once(shell, 'class="sx-brand">SalaryMate 個人薪資帳本', 'class="sx-brand">薪伴 SalaryMate');
   shell = once(shell, 'SalaryMate v8.7.1 · 選擇介面', '薪伴 SalaryMate v8.7.1 · 選擇介面');
   const performanceNote = '薪伴 SalaryMate · Android v8.7.1 可與舊版並存。請保留舊 App，先匯出完整備份，再於新版匯入及核對帳本。';

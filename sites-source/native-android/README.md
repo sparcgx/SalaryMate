@@ -4,10 +4,12 @@
 
 ## 從舊版搬移帳本
 
-- Android v8.7.1 使用新的應用程式識別碼 `com.sparcgx.salarymate`、版本碼 `8070101` 與新的簽章。原 `com.salarymate.personal.dev`（含 v7.7.8 封裝 2）可留在手機。兩個 App 各自儲存，手機不會自動搬移帳本。
+- 薪伴 v8.7.1 封裝 1（8070101）可直接安裝封裝 2（8070102）。同簽章更新會保留既有帳本，無須重複匯入。以下搬移步驟適用於 v7.7.8 及更早版本。
+
+- Android v8.7.1 使用新的應用程式識別碼 `com.sparcgx.salarymate`、版本碼 `8070102` 與新的簽章。原 `com.salarymate.personal.dev`（含 v7.7.8 封裝 2）可留在手機。兩個 App 各自儲存，手機不會自動搬移帳本。
 - 先在舊版匯出完整 JSON 或加密備份，確認檔案可讀。保留舊 App 和資料，勿先解除安裝或清除儲存空間。請妥善保護備份及加密密碼。
-- 下載 [Android v8.7.1](https://salarymate.sparcgx2420.chatgpt.site/downloads/SalaryMate_v8.7.1_Android.apk) 後，開啟「薪伴 SalaryMate」（青綠底、白色薪資單和金幣）。在首次選擇介面時按「從舊版匯入備份」，選檔後會進入 5.0 預覽。若為加密檔請先解鎖。檢查內容與筆數，確認在新版的空白帳本完整還原，再核對差異及確認套用。兩次確認均需手動進行。
-- 若已選好介面，改在 5.0 的「設定 → 備份」匯入。若新版已有資料，請先匯出兩邊的完整備份，再依預覽決定如何合併。完整還原會取代新版目前的帳本。請勿將同一份帳本重複新增為副本。
+- 下載 [Android v8.7.1](https://salarymate.sparcgx2420.chatgpt.site/downloads/SalaryMate_v8.7.1_Android_build2.apk) 後，開啟「薪伴 SalaryMate」（青綠底、白色薪資單和金幣）。在首次選擇介面時按「從舊版匯入備份」，選檔後會進入 5.0 預覽。若為加密檔請先解鎖。檢查內容與筆數，確認在新版的空白帳本完整還原，再核對差異及確認套用。兩次確認均需手動進行。
+- 若已選好介面，改在 5.0 的「設定 → 備份」匯入。窄螢幕可左右滑動分類列。若新版已有資料，請先匯出兩邊的完整備份，再依預覽決定如何合併。完整還原會取代新版目前的帳本。請勿將同一份帳本重複新增為副本。
 - 核對薪資單、年終、出勤和投資交易後再決定使用哪一版。若有啟用裝置鎖、同步或生物辨識，請於新 App 重新設定。之後相同套件和簽章可直接更新。[舊版 v7.7.8 封裝 2](https://salarymate.sparcgx2420.chatgpt.site/downloads/SalaryMate_v7.7.8_Android_build2.apk) 仍保留。
 - 保留 `https://salarymate.sparcgx2420.chatgpt.site` 來源、`salarymate_v5_full_state` 儲存鍵、Schema 15，以及早期 JSON 和加密備份的相容處理。瀏覽器、桌面 App 和手機 App 各自儲存。跨裝置同步需自行啟用。
 - 「設定 → 外觀 → 介面版本」可切換 5.0、6.0、7.0。每個介面會記住外觀，共用帳本。新試算預設本薪加伙食津貼，可改成經常性全薪或本薪，5.0 也保留自訂。各公司分開記憶，舊年終規則不會隨預設值改變。
@@ -19,7 +21,7 @@
 
 使用 Node 22.13 以上、Python 3.10 以上、JDK 21、SDK API 36 和 Build Tools 36.0.0。設定 `JAVA_HOME` 和 `ANDROID_HOME`。以下指令從 `sites-source` 開始。Windows 使用 `gradlew.bat`。
 
-1. 準備 [正式版離線檔](https://github.com/sparcgx/SalaryMate/releases/download/v8.7.1-desktop.1/SalaryMate_v8.7.1_offline.html)，執行 `node scripts/prepare-android-871.mjs /path/to/SalaryMate_v8.7.1_offline.html`。若已附上 `releases/web/v8.7.1/SalaryMate.html`，省略路徑即可核對。正式離線檔 SHA-256 必須為 `98d933b409110be15e1f42a4314c664272f8fe5bcbabb1b612d35d589ed40dd9`。
+1. 準備 [正式版離線檔](https://github.com/sparcgx/SalaryMate/releases/download/v8.7.1-desktop.2/SalaryMate_v8.7.1_offline.html)，執行 `node scripts/prepare-android-871.mjs /path/to/SalaryMate_v8.7.1_offline.html`。若已附上 `releases/web/v8.7.1/SalaryMate.html`，省略路徑即可核對。正式離線檔 SHA-256 必須為 `6f4821fdaebc30dae5c3d275b282e6b720695a23da68d153382d348576f452df`。
 2. 在 `native-android` 執行 `npm ci --ignore-scripts`、`npm run android:sync`、`npm run android:check`。建置程式會核對離線版雜湊、介面結構和程式安全政策，並產生 Android 資源清單。
 3. 在 `native-android/android` 執行 `./gradlew :app:assembleDebug :app:testReleaseUnitTest :app:lintRelease`。測試版僅供獨立測試，禁止作為正式更新發布。
 4. 正式簽章透過本機安全環境提供 `SALARYMATE_KEYSTORE_FILE`、`SALARYMATE_KEY_ALIAS`、`SALARYMATE_STORE_PASSWORD` 和 `SALARYMATE_KEY_PASSWORD`。密碼和簽章備份不得放進 Git、報告、APK 或網站。Gradle 會核對新版憑證指紋 `258b708bf3925bd85757e675e5dfdb5991533ec6019ff12b172650c11b77cb3a`。

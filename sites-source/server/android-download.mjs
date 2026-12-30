@@ -1,5 +1,12 @@
 // Public release bytes are streamed with backpressure; never buffered in the Worker.
 export const androidRelease=Object.freeze({
+  version:'8.7.1',build:2,name:'SalaryMate_v8.7.1_Android_build2.apk',bytes:31753869,
+  sha256:'a95b73b6248abe6f6ac87eadeea35ee640bdb891bd6a1cc3e0d976684c8fe3d7',
+  mirror:'2e7f1824c3f123c2fa50ab9a31c715097e4604c8',
+  parts:Object.freeze([4194304,4194304,4194304,4194304,4194304,4194304,4194304,2393741])
+});
+const android871First=Object.freeze({
+  mirror:'31d74050fa5d943b5a5da235b550d08edb5f0950',
   version:'8.7.1',name:'SalaryMate_v8.7.1_Android.apk',bytes:31753253,
   sha256:'661caeb3ccceac69482ab312514ea93534ad657eb6f456ddf7be7be4cbc1cbc3',
   parts:Object.freeze([4194304,4194304,4194304,4194304,4194304,4194304,4194304,2393125])
@@ -20,7 +27,7 @@ const previousAndroidRelease=Object.freeze({
   sha256:'fb2abe5c70e5e3672a0ea7d12549ab45b4e6a4325fbbe390e0c8b421c74601b9',
   parts:[16777216,16777216,14288267]
 });
-const releases=[androidRelease,android778,android532,previousAndroidRelease];
+const releases=[androidRelease,android871First,android778,android532,previousAndroidRelease];
 const releaseForPath=pathname=>releases.find(release=>pathname==='/downloads/'+release.name);
 export const isAndroidDownloadPath=pathname=>Boolean(releaseForPath(pathname));
 export async function androidDownload(request,fetcher=fetch){
@@ -33,7 +40,7 @@ export async function androidDownload(request,fetcher=fetch){
     'x-content-type-options':'nosniff','x-checksum-sha256':release.sha256};
   if(request.method==='HEAD')return new Response(null,{headers});
   const abort=new AbortController();let reader;
-  // Only the new release has a second, commit-pinned copy. Do not retry a
+  // Each 8.7.1 package has its own commit-pinned copy. Do not retry a
   // partially consumed stream or prefetch the remaining chunks.
   let mirror=false;
   const source=async index=>{
@@ -51,11 +58,11 @@ export async function androidDownload(request,fetcher=fetch){
     if(!mirror){
       try{return await load('https://sparcgx.github.io/SalaryMate/');}
       catch(error){
-        if(release!==androidRelease||abort.signal.aborted)throw error;
+        if(!release.mirror||abort.signal.aborted)throw error;
         mirror=true;
       }
     }
-    return load('https://raw.githubusercontent.com/sparcgx/SalaryMate/31d74050fa5d943b5a5da235b550d08edb5f0950/');
+    return load('https://raw.githubusercontent.com/sparcgx/SalaryMate/'+release.mirror+'/');
   };
   let first;
   try{first=await source(0);}catch{return new Response('Download temporarily unavailable; please retry.',{status:502,headers:{'cache-control':'no-store'}});}

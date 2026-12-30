@@ -41,7 +41,7 @@ public class SalaryMateInstrumentedTest {
         Context appContext = InstrumentationRegistry.getInstrumentation().getTargetContext();
         PackageInfo packageInfo = appContext.getPackageManager().getPackageInfo(appContext.getPackageName(), 0);
 
-        assertEquals(8070101L, PackageInfoCompat.getLongVersionCode(packageInfo));
+        assertEquals(8070102L, PackageInfoCompat.getLongVersionCode(packageInfo));
         boolean debug = (appContext.getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0;
         assertEquals(debug ? "8.7.1-debug" : "8.7.1", packageInfo.versionName);
         assertEquals(debug ? "薪伴 SalaryMate 測試" : "薪伴 SalaryMate", appContext.getString(R.string.app_name));

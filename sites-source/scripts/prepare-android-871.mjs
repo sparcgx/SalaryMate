@@ -5,7 +5,7 @@ import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const name='SalaryMate_v8.7.1_offline.html';
 const target=fileURLToPath(new URL('../releases/web/v8.7.1/SalaryMate.html',import.meta.url));
-const expected='98d933b409110be15e1f42a4314c664272f8fe5bcbabb1b612d35d589ed40dd9';
+const expected='6f4821fdaebc30dae5c3d275b282e6b720695a23da68d153382d348576f452df';
 const sha=data=>createHash('sha256').update(data).digest('hex');
 const source=process.argv[2]?resolve(process.argv[2]):target;
 let input;
