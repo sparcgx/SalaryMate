@@ -47,7 +47,8 @@ export async function androidDownload(request,fetcher=fetch){
     const tag=release.version+(release.build?'-build'+release.build:'');
     const path='apk/data/v'+tag+'-'+String(index).padStart(2,'0')+'.bin';
     const load=async base=>{
-      const reply=await fetcher(base+path,{signal:abort.signal});
+      // Check the original APK fragment length, not a CDN gzip transfer length.
+      const reply=await fetcher(base+path,{signal:abort.signal,headers:{'accept-encoding':'identity'}});
       const size=reply.headers.get('content-length');
       if(reply.status!==200||!reply.body||(size!==null&&Number(size)!==release.parts[index])){
         await reply.body?.cancel().catch(()=>{});

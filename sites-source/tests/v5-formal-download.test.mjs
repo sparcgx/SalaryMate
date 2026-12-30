@@ -13,7 +13,8 @@ test('formal APK HEAD and unsupported methods do not download release bytes',asy
 });
 test('formal APK streams the exact ordered part lengths without preloading later parts',async()=>{
   const calls=[];
-  const response=await androidDownload(request('GET'),async url=>{
+  const response=await androidDownload(request('GET'),async (url,options)=>{
+    assert.equal(new Headers(options.headers).get('accept-encoding'),'identity');
     assert.equal(url,'https://sparcgx.github.io/SalaryMate/apk/data/v8.7.1-build2-'+String(calls.length).padStart(2,'0')+'.bin');
     const index=Number(url.match(/-(\d+)\.bin$/)[1]);calls.push(index);
     let left=androidRelease.parts[index];
@@ -85,7 +86,8 @@ test('v7.7.8 build 2 keeps its endpoint, checksum and byte count',async()=>{
 test('a missing Pages chunk falls back to the same numbered file at the reviewed commit',async()=>{
   for(const failure of ['missing','wrong-size','offline']){
     const calls=[];
-    const response=await androidDownload(request('GET'),async url=>{
+    const response=await androidDownload(request('GET'),async (url,options)=>{
+      assert.equal(new Headers(options.headers).get('accept-encoding'),'identity');
       const part=Number(url.match(/-(\d+)\.bin$/)[1]);
       calls.push([new URL(url).hostname,part]);
       if(part===1&&url.startsWith('https://sparcgx.github.io/')){

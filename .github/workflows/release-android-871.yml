@@ -22,25 +22,32 @@ jobs:
       SHA: 'a95b73b6248abe6f6ac87eadeea35ee640bdb891bd6a1cc3e0d976684c8fe3d7'
       CERT: '258b708bf3925bd85757e675e5dfdb5991533ec6019ff12b172650c11b77cb3a'
     steps:
-      - name: Verify the published APK without rebuilding or signing it
+      - name: Verify both published APKs without rebuilding or signing them
         shell: bash
         run: |
           set -euo pipefail
-          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --retry 3 --max-time 180 \
-            -o "$APK" "https://salarymate.sparcgx2420.chatgpt.site/downloads/$APK"
-          test "$(stat -c%s "$APK")" = "31753869"
-          printf '%s  %s\n' "$SHA" "$APK" > SHA256SUMS.txt
-          sha256sum -c SHA256SUMS.txt
           signer="$(find "$ANDROID_HOME/build-tools" -mindepth 2 -maxdepth 2 -name apksigner | sort -V | tail -n1)"
           test -x "$signer"
-          "$signer" verify --verbose --print-certs "$APK" > certificate.txt
-          grep -Fx 'Number of signers: 1' certificate.txt
-          grep -Fx "Signer #1 certificate SHA-256 digest: $CERT" certificate.txt
-          grep -Fx 'Verified using v2 scheme (APK Signature Scheme v2): true' certificate.txt
-          "$(dirname "$signer")/aapt2" dump badging "$APK" > app.txt
-          grep -F "package: name='com.sparcgx.salarymate' versionCode='8070102' versionName='8.7.1'" app.txt
-          grep -Fx "application-label:'薪伴 SalaryMate'" app.txt
-          if grep -q 'application-debuggable' app.txt; then exit 1; fi
+          verify_apk() {
+            local file="$1" digest="$2" bytes="$3" code="$4"
+            curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --retry 3 --max-time 180 \
+              -o "$file" "https://salarymate.sparcgx2420.chatgpt.site/downloads/$file"
+            test "$(stat -c%s "$file")" = "$bytes"
+            printf '%s  %s\n' "$digest" "$file" | sha256sum -c -
+            "$signer" verify --verbose --print-certs "$file" > certificate.txt
+            grep -Fx 'Number of signers: 1' certificate.txt
+            # Build Tools 37 uses a scheme label for the same v2 certificate.
+            grep -Fx -e "Signer #1 certificate SHA-256 digest: $CERT" \
+              -e "V2 Signer: certificate SHA-256 digest: $CERT" certificate.txt
+            grep -Fx 'Verified using v2 scheme (APK Signature Scheme v2): true' certificate.txt
+            "$(dirname "$signer")/aapt2" dump badging "$file" > app.txt
+            grep -F "package: name='com.sparcgx.salarymate' versionCode='$code' versionName='8.7.1'" app.txt
+            grep -Fx "application-label:'薪伴 SalaryMate'" app.txt
+            if grep -q 'application-debuggable' app.txt; then exit 1; fi
+          }
+          verify_apk SalaryMate_v8.7.1_Android.apk 661caeb3ccceac69482ab312514ea93534ad657eb6f456ddf7be7be4cbc1cbc3 31753253 8070101
+          verify_apk "$APK" "$SHA" 31753869 8070102
+          printf '%s  %s\n' "$SHA" "$APK" > SHA256SUMS.txt
       - name: Publish the verified APK and keep all older downloads
         env:
           GH_TOKEN: ${{ github.token }}
@@ -64,7 +71,7 @@ jobs:
           [官方搬移說明](https://salarymate.sparcgx2420.chatgpt.site/downloads/android/) · [GitHub 下載頁](https://sparcgx.github.io/SalaryMate/apk/) · [舊版 v7.7.8 封裝 2](https://salarymate.sparcgx2420.chatgpt.site/downloads/SalaryMate_v7.7.8_Android_build2.apk) · [Windows、Mac 與離線 HTML](https://github.com/sparcgx/SalaryMate/releases/latest)
           NOTES
           if ! gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false \
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target b54353eb5675b9be53143a64a83e538c5cc21a7f --latest=false \
               --title '薪伴 SalaryMate v8.7.1 · Android 年終獎金試算修正版 · 封裝 2' \
               --notes-file notes.md "$APK" SHA256SUMS.txt
           fi
