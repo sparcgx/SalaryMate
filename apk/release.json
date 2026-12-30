@@ -1,12 +1,13 @@
 {
   "name": "薪伴 SalaryMate",
   "version": "8.7.1",
-  "versionCode": 8070101,
+  "build": 2,
+  "versionCode": 8070102,
   "releasedAt": "2026-12-31",
-  "file": "SalaryMate_v8.7.1_Android.apk",
-  "bytes": 31753253,
-  "sha256": "661caeb3ccceac69482ab312514ea93534ad657eb6f456ddf7be7be4cbc1cbc3",
-  "url": "https://salarymate.sparcgx2420.chatgpt.site/downloads/SalaryMate_v8.7.1_Android.apk",
+  "file": "SalaryMate_v8.7.1_Android_build2.apk",
+  "bytes": 31753869,
+  "sha256": "a95b73b6248abe6f6ac87eadeea35ee640bdb891bd6a1cc3e0d976684c8fe3d7",
+  "url": "https://salarymate.sparcgx2420.chatgpt.site/downloads/SalaryMate_v8.7.1_Android_build2.apk",
   "minAndroid": "7.0",
   "applicationId": "com.sparcgx.salarymate",
   "certificateSHA256": "258b708bf3925bd85757e675e5dfdb5991533ec6019ff12b172650c11b77cb3a",
@@ -16,54 +17,58 @@
     "legacyAppId": "com.salarymate.personal.dev",
     "legacyApk": "https://salarymate.sparcgx2420.chatgpt.site/downloads/SalaryMate_v7.7.8_Android_build2.apk"
   },
+  "inPlaceUpdateFrom": {
+    "versionCode": 8070101,
+    "url": "https://salarymate.sparcgx2420.chatgpt.site/downloads/SalaryMate_v8.7.1_Android.apk"
+  },
   "parts": [
     {
-      "path": "apk/data/v8.7.1-00.bin",
+      "path": "apk/data/v8.7.1-build2-00.bin",
       "bytes": 4194304,
       "sha256": "e22300738b1a74f3a75f61c1b27e4a3205a2240fb0287091b5633d9ab395de2c",
       "gitBlob": "5dc1462025709af69ba711e74a4650bd307a27e8"
     },
     {
-      "path": "apk/data/v8.7.1-01.bin",
+      "path": "apk/data/v8.7.1-build2-01.bin",
       "bytes": 4194304,
       "sha256": "3f6c80b55b47b2370195d84d10451a71c970728930eb6ef9823a04a9b8cbd95f",
       "gitBlob": "29405ac34549e0f0af0e509b9af4cb91f9bca9cb"
     },
     {
-      "path": "apk/data/v8.7.1-02.bin",
+      "path": "apk/data/v8.7.1-build2-02.bin",
       "bytes": 4194304,
       "sha256": "8cb0379d31febf4f315988a093fba7cfb2c2f1313f1d9865341601586b20e492",
       "gitBlob": "70af85ccfbc486366db27403020def04438dd30c"
     },
     {
-      "path": "apk/data/v8.7.1-03.bin",
+      "path": "apk/data/v8.7.1-build2-03.bin",
       "bytes": 4194304,
       "sha256": "d6d85f526bb4aba05a00ceab7ae722026f01f839be35bde7a56518ac0fac1af9",
       "gitBlob": "6924d3c67584935f7f2148b2b6690e9dd860552f"
     },
     {
-      "path": "apk/data/v8.7.1-04.bin",
+      "path": "apk/data/v8.7.1-build2-04.bin",
       "bytes": 4194304,
-      "sha256": "35a3761e015c2c17af6728ea5d69c846622b994324d67e4be205fe1258772d59",
-      "gitBlob": "113fdaa72c172ba8bfadfe565d97b6ef63559fd9"
+      "sha256": "cef5f0b953a24a317f00ba2742946a017b342d3f82c63fc3579a26e451f1ef88",
+      "gitBlob": "58c64a2791f5de8e275365cad8f52d842d1177b7"
     },
     {
-      "path": "apk/data/v8.7.1-05.bin",
+      "path": "apk/data/v8.7.1-build2-05.bin",
       "bytes": 4194304,
-      "sha256": "7276afb8a71d80a23465c05b147f11f4c01ce19275e9cdfce1f15f77797e2ca9",
-      "gitBlob": "d53c050cc341dd2f17a5a3335e8b2d2f8ef0ee88"
+      "sha256": "7fa5e5ed4194088d6bb73203bb6e18c2a5bc3016fcdfbfcf34b72e8a604aad2b",
+      "gitBlob": "15661c2cbd2fd8faebe1fd2946aad4ef2dbbcbd2"
     },
     {
-      "path": "apk/data/v8.7.1-06.bin",
+      "path": "apk/data/v8.7.1-build2-06.bin",
       "bytes": 4194304,
-      "sha256": "c6ed29740c9051ef5fa95326c1527fed164e8c4f31d36fa4fe68254cc10d81d0",
-      "gitBlob": "384a0124c40ef61520f04c81ff42eb35eccbd88d"
+      "sha256": "48e01ed18848680f5a972dc2c1d8b01dd1cb0b7cbec32ba7e506b68a960d0e5d",
+      "gitBlob": "15a21beac94d886bd75800ff2f83f5b315b43032"
     },
     {
-      "path": "apk/data/v8.7.1-07.bin",
-      "bytes": 2393125,
-      "sha256": "4ad6574826020d6bb373a88711b82fc524d87857be6b55029cf004b2a6c24570",
-      "gitBlob": "d79ec7f43fce616947810d9bffe23a7e689a80fe"
+      "path": "apk/data/v8.7.1-build2-07.bin",
+      "bytes": 2393741,
+      "sha256": "88df22a541b6e11c2b84095861b315ae4a4fcf0495a0546a8346676ca3b36b4e",
+      "gitBlob": "f24a175120f982e30cfd0f5c6c18358fbea36e78"
     }
   ]
 }
