@@ -1,1 +1,1 @@
-a95b73b6248abe6f6ac87eadeea35ee640bdb891bd6a1cc3e0d976684c8fe3d7  SalaryMate_v8.7.1_Android_build2.apk
+0a06c1cb27f4a4e9ac4932a8813438a7a3c7a86852c4fb0df619c7b3813cd37f  SalaryMate_v8.7.2_Android.apk
