@@ -1,5 +1,26 @@
 # SalaryMate
 
+## v8.7.3 智慧分析與持股風險
+
+[開啟正式網站](https://salarymate.sparcgx2420.chatgpt.site/) · [桌面與離線版發行頁](https://github.com/sparcgx/SalaryMate/releases/tag/v8.7.3-desktop.1) · [Android 發行頁](https://github.com/sparcgx/SalaryMate/releases/tag/v8.7.3-android.1) · [測試與建置說明](sites-source/tests/v873/README.md)
+
+| 平台 | 下載 |
+| --- | --- |
+| Windows x64 | [EXE 安裝包](https://github.com/sparcgx/SalaryMate/releases/download/v8.7.3-desktop.1/SalaryMate_v8.7.3_win_x64.exe) |
+| Mac M 系列 | [ARM64 DMG](https://github.com/sparcgx/SalaryMate/releases/download/v8.7.3-desktop.1/SalaryMate_v8.7.3_mac_arm64.dmg) |
+| 薪伴 Android | [APK](https://github.com/sparcgx/SalaryMate/releases/download/v8.7.3-android.1/SalaryMate_v8.7.3_Android.apk) · [更新與搬移帳本](https://salarymate.sparcgx2420.chatgpt.site/downloads/android/) |
+| 單一離線網頁 | [HTML](https://github.com/sparcgx/SalaryMate/releases/download/v8.7.3-desktop.1/SalaryMate_v8.7.3_offline.html) |
+| 桌面內容更新 | [在桌面更新中心匯入 .smupdate](https://github.com/sparcgx/SalaryMate/releases/download/v8.7.3-desktop.1/SalaryMate_v8.7.3_content.smupdate) |
+
+在 5.0、6.0、7.0 開啟「股票投資 → 智慧分析」，選擇股票或 ETF。手機 5.0 可左右滑動「投資功能」頁籤列找到「智慧分析」。
+
+- **逐日看走勢。** 切換 20、60 或 120 個交易日，查看收盤價、均線和回落圖。用觸控、滑鼠或左右鍵選取日期，亦可加入第二檔標的比較。
+- **核對風險。** 同一檔持股會跨帳戶合計，依既有集中度門檻提示。可分別試算下跌 5%、10% 和 20% 時，這個部位對持股總市值的影響。
+- **看懂資料限制。** 過期報價、近期缺價、同日價格衝突或疑似價格斷點會顯示原因並暫停方向判讀。走勢使用未還原收盤價，未包含配息。自動報價只寫入相關行情欄位，保留舊薪資與交易紀錄。
+- **減少重複等待。** 切換期間直接重繪。可選擇在裝置保存最近 8 檔的公開收盤資料，保存期限 30 天。預設關閉，取消勾選即可清除。離線仍可查看已保存的歷史走勢。
+
+更新前建議匯出完整備份。薪伴 Android v8.7.1 與 v8.7.2 可直接更新，v7.7.8 及更早的不同套件請先匯出再匯入。Windows 未經發行者簽章，Mac 採臨時簽章且未經 Apple 公證。
+
 ## v8.7.2 跨平台常用工具
 
 [開啟正式網站](https://salarymate.sparcgx2420.chatgpt.site/) · [桌面與離線版發行頁](https://github.com/sparcgx/SalaryMate/releases/tag/v8.7.2-desktop.1) · [Android 發行頁](https://github.com/sparcgx/SalaryMate/releases/tag/v8.7.2-android.1) · [測試與建置說明](sites-source/tests/v872/README.md)

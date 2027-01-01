@@ -1,0 +1,72 @@
+{
+  "name": "薪伴 SalaryMate",
+  "version": "8.7.3",
+  "build": 1,
+  "versionCode": 8070301,
+  "releasedAt": "2027-01-02",
+  "file": "SalaryMate_v8.7.3_Android.apk",
+  "bytes": 31811449,
+  "sha256": "86848720a53c382a03b97fec46f63c20c45922429e537aacdda024f4cea2bc8f",
+  "url": "https://salarymate.sparcgx2420.chatgpt.site/downloads/SalaryMate_v8.7.3_Android.apk",
+  "minAndroid": "7.0",
+  "applicationId": "com.sparcgx.salarymate",
+  "certificateSHA256": "258b708bf3925bd85757e675e5dfdb5991533ec6019ff12b172650c11b77cb3a",
+  "migration": {
+    "method": "export-import",
+    "canReplaceLegacy": false,
+    "legacyAppId": "com.salarymate.personal.dev",
+    "legacyApk": "https://salarymate.sparcgx2420.chatgpt.site/downloads/SalaryMate_v7.7.8_Android_build2.apk"
+  },
+  "inPlaceUpdateFrom": {
+    "versionCode": 8070201,
+    "url": "https://salarymate.sparcgx2420.chatgpt.site/downloads/SalaryMate_v8.7.2_Android.apk",
+    "supportedVersionCodes": [
+      8070101,
+      8070102,
+      8070201
+    ]
+  },
+  "parts": [
+    {
+      "path": "apk/data/v8.7.3-00.bin",
+      "bytes": 4194304,
+      "sha256": "c58cab2296a4c33cf82f9001175ed2f0f0da858a94002deeb9e10d43f372f238"
+    },
+    {
+      "path": "apk/data/v8.7.3-01.bin",
+      "bytes": 4194304,
+      "sha256": "23a8794d1bfa1d342ab9dff344ab8743bbe401f9aebc7b2d1728547b43d5b19f"
+    },
+    {
+      "path": "apk/data/v8.7.3-02.bin",
+      "bytes": 4194304,
+      "sha256": "f5c22db3ab386d7fed32769e153f336d76789af743629f48741aa3903745cf17"
+    },
+    {
+      "path": "apk/data/v8.7.3-03.bin",
+      "bytes": 4194304,
+      "sha256": "d6d85f526bb4aba05a00ceab7ae722026f01f839be35bde7a56518ac0fac1af9"
+    },
+    {
+      "path": "apk/data/v8.7.3-04.bin",
+      "bytes": 4194304,
+      "sha256": "738296a0d93602c20f54694794b85564823ab1d8d26f9a1354d308891bf6703b"
+    },
+    {
+      "path": "apk/data/v8.7.3-05.bin",
+      "bytes": 4194304,
+      "sha256": "f2f8bdc69d282b4e010ac42d87e178f4962f2036e9a2f5b6fa6458353b6e62ac"
+    },
+    {
+      "path": "apk/data/v8.7.3-06.bin",
+      "bytes": 4194304,
+      "sha256": "d824e5cbb93e4a26d58bbae8cac076afcad80c6616a7697f0cc5486679b1eca2"
+    },
+    {
+      "path": "apk/data/v8.7.3-07.bin",
+      "bytes": 2451321,
+      "sha256": "6447c989c87ba41d9af34c61b7c2cf900fb7201eae7cc94ec53b18ce45f4fb51"
+    }
+  ],
+  "github": "https://github.com/sparcgx/SalaryMate/releases/download/v8.7.3-android.1/SalaryMate_v8.7.3_Android.apk"
+}

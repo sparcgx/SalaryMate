@@ -22,7 +22,9 @@ export function createPortableMarket(handleMarket) {
     }
     if(request.method!=='POST')return new Response('Method not allowed',{status:405,headers:cors});
     const headers=new Headers(request.headers);headers.delete('origin');headers.delete('authorization');headers.delete('cookie');
-    const forwarded=new Request(new URL(target,url.origin),{method:'POST',headers,body:request.body,duplex:'half'});
+    const to=new URL(target,url.origin);
+    if(target==='/api/stocks/history'&&url.search==='?range=120')to.search='?range=120';
+    const forwarded=new Request(to,{method:'POST',headers,body:request.body,duplex:'half'});
     const result=await handleMarket(forwarded),responseHeaders=new Headers(result.headers);
     for(const [key,value] of Object.entries(cors))responseHeaders.set(key,value);
     return new Response(result.body,{status:result.status,headers:responseHeaders});

@@ -141,7 +141,7 @@ async function run(browser,mode){
     }else await page.evaluate(()=>invokeAction('export-backup-json'));
     await page.waitForFunction(()=>!!window.saved?.records?.length);
     const exported=await page.evaluate(()=>saved);
-    assert.equal(exported.appVersion,'8.7.2');
+    assert.equal(exported.appVersion,'8.7.3');
     report.values=compare(old,exported);
     if(report.values.changed.length)fs.writeFileSync(dest('diff-'+mode+'.json'),JSON.stringify(exported,null,2));
     console.log(mode,JSON.stringify(report.values));

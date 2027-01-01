@@ -55,7 +55,7 @@ class NativeDataSafetyInstrumentedTest {
     private suspend fun stored(repo: NativeSalaryMateRepository): String {
         val data = JSONObject(repo.exportSnapshotPayload())
         data.remove("exportInfo")
-        assertEquals("8.7.2", data.getString("appVersion"))
+        assertEquals("8.7.3", data.getString("appVersion"))
         assertEquals(92500, data.getJSONArray("records").getJSONObject(0).getInt("bonus"))
         assertEquals(47600, data.getJSONArray("yearEndEstimates").getJSONObject(0).getInt("customBase"))
         assertEquals(101, data.getJSONObject("stockPortfolio").getJSONArray("transactions").getJSONObject(0).getInt("price"))

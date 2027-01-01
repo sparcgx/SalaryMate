@@ -35,17 +35,21 @@ export async function run(page) {
     assert.match(version,/年終獎金試算修正/);
     assert.match(version,/v8\.7\.1/);
     assert.match(version,/v8\.7\.0/);
-    assert(['8.7.1','8.7.2'].includes(build));
-    if(build==='8.7.2'){
+    assert(['8.7.1','8.7.2','8.7.3'].includes(build));
+    if(build==='8.7.3'){
+      assert.match(version,/v8\.7\.3/);
+      assert.match(version,/智慧分析與持股風險/);
+    }
+    if(build!=='8.7.1'){
       assert.match(version,/v8\.7\.2/);
       assert.match(version,/跨平台常用工具/);
       assert.match(history,/本薪＋伙食津貼/);
     }else assert.match(version,/本薪＋伙食津貼/);
     for(const type of ['win_x64.exe','mac_arm64.dmg']){
-      const tag=build==='8.7.2'?'v8.7.2-desktop.1':'v8.7.1-desktop.2';
+      const tag=build!=='8.7.1'?'v'+build+'-desktop.1':'v8.7.1-desktop.2';
       assert(links.includes('https://github.com/sparcgx/SalaryMate/releases/download/'+tag+'/SalaryMate_v'+build+'_'+type));
     }
-    reports.push({v,count:build==='8.7.2'?14:12,payrollMonth:'2026-12',payment:'2027-01-05',gross2026:0,gross2027:144300,bonus:92500,taxable:141100,withheld:4625,net:137575,version:build});
+    reports.push({v,count:build==='8.7.3'?16:build==='8.7.2'?14:12,payrollMonth:'2026-12',payment:'2027-01-05',gross2026:0,gross2027:144300,bonus:92500,taxable:141100,withheld:4625,net:137575,version:build});
   }
   return reports;
 }

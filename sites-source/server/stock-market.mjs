@@ -235,7 +235,7 @@ export function createStockMarket(fetcher=fetch, clock=()=>Date.now()) {
     if(navRequest&&items.some(x=>x.market!=='TW'))return json({error:'盤中淨值查詢僅支援台股 ETF'},400);
     if(historyRequest){
       if(Object.keys(d).some(k=>!['market','symbol'].includes(k)))return json({error:'歷史行情只接受市場與代號'},400);
-      try{return json({history:await lookupHistory(items[0]),errors:[]});}catch(e){return json({error:e.message},503);}
+      try{return json({history:await lookupHistory(items[0],url.search==='?range=120'),errors:[]});}catch(e){return json({error:e.message},503);}
     }
     if(dividendRequest){
       if(d.forecast!=null&&typeof d.forecast!=='boolean')return json({error:'公告查詢方式不正確'},400);

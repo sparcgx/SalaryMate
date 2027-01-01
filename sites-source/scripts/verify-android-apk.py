@@ -84,7 +84,7 @@ with ZipFile(apk) as archive:
             'android.permission.USE_FINGERPRINT', 'com.sparcgx.salarymate.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'}
         assert manifest['source'] == f"releases/web/v{manifest['version']}/SalaryMate.html"
         assert archive.read('assets/public/offline-source.bin') == (root / manifest['source']).read_bytes()
-        assert hashlib.sha256(archive.read('assets/public/offline-source.bin')).hexdigest() == '374855f064d6494754c4292eee758104141ea9a8e3ae943d1107705036086d58'
+        assert hashlib.sha256(archive.read('assets/public/offline-source.bin')).hexdigest() == '0851bbb84eb9eb1e85e5c19a0a6d59850263164079db78f00255f5dee646b47a'
         assert archive.read('assets/public/android-mobile.js') == (root / 'scripts/lib/android-mobile.js').read_bytes()
         assert archive.read('assets/public/android-legacy-backup.js') == (root / 'scripts/lib/android-legacy-backup.js').read_bytes()
         assert index.index('android-runtime.js') < index.index('android-legacy-backup.js') < index.index('android-mobile.js') < index.index('id="smx-shell"')
@@ -92,7 +92,7 @@ with ZipFile(apk) as archive:
         assert len([e for e in manifest['files'] if e['path'].endswith('.webp')]) == 21
         assert not re.search(r'id="smx-ui-v[567]"', index)
         assert 'ORDER.includes(current)' in index
-        assert 'Android v8.7.2' in index and 'SalaryMateMobile.applyScope' in index
+        assert 'Android v8.7.3' in index and 'SalaryMateMobile.applyScope' in index
         assert '薪伴 SalaryMate' in index and '從舊版匯入備份' in index and '直接覆蓋安裝' not in index
         assert b'window.SalaryMateLegal' in archive.read('assets/public/android-legal.js')
         for ui in ('v7', 'v6', 'v5'):

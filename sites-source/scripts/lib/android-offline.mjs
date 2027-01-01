@@ -6,7 +6,7 @@ import {optimizePortfolioShell, optimizePortfolioUI} from './android-portfolio-p
 import {optimizeRenderShell, optimizeRenderUI} from './android-render-perf.mjs';
 
 const sha = (bytes, format = 'hex') => createHash('sha256').update(bytes).digest(format);
-const approvedSource = '374855f064d6494754c4292eee758104141ea9a8e3ae943d1107705036086d58';
+const approvedSource = '0851bbb84eb9eb1e85e5c19a0a6d59850263164079db78f00255f5dee646b47a';
 
 // Fail the build if the input changes so a future release cannot silently lose
 // its Android adapters. The original file is also available for offline export.
@@ -109,29 +109,14 @@ function extractAppearance(shell, dir) {
   return shell.replaceAll('lookExamples', 'root.SalaryMateAndroidLooks.examples');
 }
 
-// The 8.3 timer commits through the active layout. During an upgrade a layout
-// may have normalized legacy rows and picked a different company for display.
-// Retain the raw ledger on automatic captures and persist just the daily point.
+// Daily snapshots are now isolated in the shared shell. Apply Android-only
+// scopes to explicit year-end estimate and preference writes as before.
 function isolateDailyHistory(shell) {
-  shell = once(shell, 'try{root.SMPerf83.capture(api)}catch',
-    'try{root.SalaryMateMobile.captureDaily(api)}catch');
-  shell = once(shell, '        rememberLook(next);',
-    '        if (!window.SalaryMateMobile.capturingDaily()) rememberLook(next);');
+  if (!shell.includes('if (daily873) {') || !shell.includes('raw.sm79.invest83.history = history;'))
+    throw Error('Missing shared daily snapshot guard');
   const guard = '      try { rawSet.call(this, key, out); }\n      catch (err) {';
   return once(shell, guard, [
-    '      if (window.SalaryMateMobile.capturingDaily()) {',
-    '        const raw = parse(rawGet.call(this, key));',
-    '        const history = mergedObj?.sm79?.invest83?.history;',
-    '        if (!isObj(raw) || !Array.isArray(history) || ci || clearing ||',
-    '            (raw.sm79 != null && !isObj(raw.sm79)) ||',
-    '            (raw.sm79?.invest83 != null && !isObj(raw.sm79.invest83)))',
-    '          throw Error("Unexpected automatic portfolio update");',
-    '        raw.sm79 ??= {};',
-    '        raw.sm79.invest83 ??= {};',
-    '        raw.sm79.invest83.history = history;',
-    '        mergedObj = raw;',
-    '        out = JSON.stringify(raw);',
-    '      } else if (window.SalaryMateMobile.scoped() && rawPrev != null) {',
+    '      if (!daily873 && window.SalaryMateMobile.scoped() && rawPrev != null) {',
     '        if (ci || clearing) throw Error("Conflicting Android ledger change");',
     '        mergedObj = window.SalaryMateMobile.applyScope(parse(rawPrev), mergedObj);',
     '        out = JSON.stringify(mergedObj);',
@@ -167,13 +152,13 @@ export function buildOffline(root, dir, version) {
   ].join('\n'));
   shell = once(shell,'三個介面共用這台裝置瀏覽器裡的帳本。','三個介面共用這台裝置上 App 裡的帳本。');
   shell = once(shell,'換裝置、換瀏覽器或清除瀏覽資料前','換裝置、移除 App 或清除資料前');
-  shell = once(shell,'薪伴 v8.7.2 · 可更新 v8.7.1，保留舊版下載','APK v8.7.2 · 可直接更新薪伴 v8.7.1');
+  shell = once(shell,'薪伴 v8.7.3 · 可更新 v8.7.1／v8.7.2，保留舊版下載','APK v8.7.3 · 可直接更新薪伴 v8.7.1／v8.7.2');
   shell = once(shell,'三種介面共用同一份資料，之後可以在每個介面的設定裡隨時切換。預設儲存在本機，可自行配對並手動同步加密帳本。',
     '三種介面共用同一份本機帳本，可隨時切換。');
   // Start in the classic layout so both plain and encrypted backups go through
   // the existing validation, preview, explicit decision and rollback path.
   shell = once(shell,'      cardsHtml(null) +',[
-    '      '+JSON.stringify('<aside class="sm-migration" aria-label="舊版帳本搬移"><div><strong>已經用過 SalaryMate？</strong><p>請保留舊 App，先在舊版匯出完整備份。新版會另行安裝，兩邊的帳本各自儲存。</p></div><button type="button" id="sm-android-migrate">從舊版匯入備份</button></aside>')+' +',
+    '      '+JSON.stringify('<aside class="sm-migration" aria-label="舊版帳本搬移"><div><strong>已經用過 SalaryMate？</strong><p>薪伴 v8.7.1 與 v8.7.2 可直接更新。更早的套件可與新版並存。請保留舊 App，先在舊版匯出完整備份，再匯入新版。</p></div><button type="button" id="sm-android-migrate">從舊版匯入備份</button></aside>')+' +',
     '      cardsHtml(null) +'
   ].join('\n'));
   shell = once(shell,"'<style>' + CSS + '</style></head><body class=\"sx sx-launch\">'",
@@ -185,10 +170,10 @@ export function buildOffline(root, dir, version) {
   // Recording a successful backup must not rewrite a pre-existing ledger.
   // Mark only the exported copy with this app's version. Legacy UI internals
   // keep their own layout version when writing to device storage.
-  shell = once(shell, '    return out;\n  }\n\n  window.SalaryMateShell = Object.freeze({',
+  shell = once(shell, '    return out;\n  }\n\n  var perf873=window.SMPerf83;',
     '    var exported = Object.assign({}, out, {appVersion:SHELL_VERSION});\n' +
     '    if (isObj(out.exportInfo)) exported.exportInfo = Object.assign({}, out.exportInfo, {appVersion:SHELL_VERSION});\n' +
-    '    return exported;\n  }\n\n  window.SalaryMateShell = Object.freeze({');
+    '    return exported;\n  }\n\n  var perf873=window.SMPerf83;');
   shell = once(shell,"var last = n.lastBackupAt ? String(n.lastBackupAt).slice(0, 10) : '';",
     "var last = String(root.SalaryMateMobile.lastBackup(n.lastBackupAt) || '').slice(0, 10);");
   shell = once(shell,'7.0、6.0、5.0 三個介面整合在同一個檔案，預設在本機儲存，跨裝置同步需自行啟用。',
@@ -196,8 +181,8 @@ export function buildOffline(root, dir, version) {
   shell = once(shell,"{ label: '檔案名稱', value: esc(fileName) }",
     "{ label: 'Android 安裝檔', value: 'SalaryMate_v' + VERSION + '_Android.apk' }");
   shell = once(shell, 'class="sx-brand">SalaryMate 個人薪資帳本', 'class="sx-brand">薪伴 SalaryMate');
-  shell = once(shell, 'SalaryMate v8.7.2 · 選擇介面', '薪伴 SalaryMate v8.7.2 · 選擇介面');
-  const performanceNote = '薪伴 SalaryMate · Android v8.7.2 可直接更新薪伴 v8.7.1。更早的舊套件可並存，請先備份再匯入。';
+  shell = once(shell, 'SalaryMate v8.7.3 · 選擇介面', '薪伴 SalaryMate v8.7.3 · 選擇介面');
+  const performanceNote = '薪伴 SalaryMate · Android v8.7.3 可直接更新薪伴 v8.7.1／v8.7.2。更早的舊套件可並存，請先備份再匯入。';
   shell = once(shell, '  var UI_INFO = {', [
     '  RELEASES[0][4].push(' + JSON.stringify(performanceNote) + ');',
     '  var UI_INFO = {'
@@ -246,9 +231,9 @@ export function buildOffline(root, dir, version) {
       ui = once(ui,'const ok = commitStateMutation(() => {\n        SMYearEnd871.remember(',
         'const ok = window.SalaryMateMobile.saveEstimate(draft,true,()=>commitStateMutation(() => {\n        SMYearEnd871.remember(');
       ui = once(ui,"}, '年終規則儲存失敗。原本資料保持不變。');", "}, '年終規則儲存失敗。原本資料保持不變。'));");
-      const items = '"Tools across all interfaces"],"items":[';
+      const items = '"Price analysis and portfolio risk"],"items":[';
       ui = once(ui,items,items + JSON.stringify([performanceNote,
-        'Android v8.7.2 updates SalaryMate v8.7.1 in place. Keep earlier packages until you have backed up and migrated your ledger.']) + ',');
+        'Android v8.7.3 updates SalaryMate v8.7.1 and v8.7.2 in place. Keep earlier packages until you have backed up and migrated your ledger.']) + ',');
       const legal = ui.match(/<script data-module="legal-data.js">([\s\S]*?)<\/script>/);
       if (!legal?.[1].includes('window.SalaryMateLegal')) throw Error('Missing bundled legal information');
       new Script(legal[1]);
