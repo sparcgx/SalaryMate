@@ -23,3 +23,12 @@ node scripts/build-stock-worker.mjs --use-built-assets
 - 已核對 22 個站台異動檔案，包括套用後的封裝程式。正式站的 v8.7.2 離線下載與 GitHub 原檔完全相同。
 - 逐一測試更新中心、既有 PWA 快取升級、離線重新載入與舊版 Android 下載。使用合成帳本，公開文件不包含使用者資料或簽署私鑰。
 
+## 重新檢查公開網址與兩版單一 HTML
+
+在正式站為 v8.7.2 期間，可從具備 Chrome 及 `playwright-core` 的工作目錄執行 [check-live.mjs](check-live.mjs)。下例假設目前位於 `sites-source`，兩份未修改的 HTML 存放在 `downloads`。程式先核對兩版檔案的 SHA-256。它只使用暫時瀏覽器和合成帳本，不需要 GitHub 或網站帳號。
+
+```sh
+node release-evidence/v8.7.2/check-live.mjs downloads/SalaryMate_v8.7.2_offline.html web results downloads/SalaryMate_v8.7.1_offline.html
+```
+
+測試會先在 v8.7.1 的各介面建立每日快照後的基準，再逐一檢查正式站與單檔版。每次都要保持目前介面、五個工具均可操作、年度合計符合測試帳本、版本查詢僅發出一次且不附帳本、Cookie 或來源頁，重新載入後的儲存內容也必須一致。HTTP 回應中的版本檔權限僅限 `connect-src`。成功後在 `results/published-tools-872.json` 記錄結果。此項測試停用 Service Worker 以直接驗證伺服器回應，另行執行快取遷移及斷網重啟測試。
