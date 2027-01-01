@@ -37,7 +37,8 @@ function device(db,ui='v7'){
     removeItem(k){db.delete(k)}
   }
   const ctx=createContext({Storage,localStorage:new Storage(),URLSearchParams,
-    location:{search:'?ui='+ui},addEventListener(){},cleared:0,
+location:{search:'?ui='+ui},addEventListener(){},cleared:0,historyClears:0,updates:0,
+SMTools872:{changed(){ctx.updates++},clearHistory(){ctx.historyClears++}},
     SalaryMateMarket:{clearData(){ctx.cleared++}}
   });
   ctx.window=ctx;
@@ -59,6 +60,8 @@ for(const ui of ['v5','v6','v7']){
     assert.deepEqual(reloaded.sm79,before.sm79);
     assert.deepEqual(JSON.parse(JSON.stringify(ctx.completeData(reloaded,before))).sm79,before.sm79);
     assert.equal(ctx.cleared,0);
+assert.equal(ctx.historyClears,0);
+if(storage.includes('SMTools872.changed'))assert.equal(ctx.updates,1);
     assert.equal(db.get(snapshotKey),'[]');
   });
   test(ui+' · explicitly clearing a finance-only ledger also removes its snapshot',()=>{
@@ -71,6 +74,7 @@ for(const ui of ['v5','v6','v7']){
     const reset=ctx.SalaryMateShell.withClear8;
     const copy=new Map(db);
     assert.equal(reset(()=>false),false);
+assert.equal(ctx.historyClears,0);
     assert.deepEqual(db,copy);
     assert.equal(ctx.clearing8,false);
     assert.equal(reset(()=>{
@@ -81,6 +85,7 @@ for(const ui of ['v5','v6','v7']){
     const reloaded=JSON.parse(device(db,ui).localStorage.getItem(dataKey));
     assert.deepEqual(reloaded.sm79,{});
     assert.equal(ctx.cleared,1);
+if(storage.includes('SMTools872.clearHistory'))assert.equal(ctx.historyClears,1);
     for(const key of [snapshotKey,linkKey,pendingKey,undoKey])assert.equal(db.has(key),false,key);
   });
 }

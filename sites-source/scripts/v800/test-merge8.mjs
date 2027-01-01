@@ -74,7 +74,10 @@ for(const [name,source] of Object.entries(views))test(name+' · bundled import, 
    const file={text:async()=>JSON.stringify(incoming)};
    if(action==='legacy')delete incoming.sm79;
    if(action==='malformed')incoming.sm79.finance8.entries[0].amount=-500;
-   let writes=0,reviewed,changes;
+let writes=0,reviewed,changes,recoveryCopies=0;
+// These isolated handlers run without the shell. Verify their pre-commit handoff.
+ctx.window.SMTools872={async beforeImport(){recoveryCopies++}};
+ctx.window.SalaryMateShell={fresh8:()=>action!=='stale'};
    ctx.window.SMMerge={...sm,review:async(a,b,m)=>{
      reviewed=m;changes=sm.diff(a,b);
      return action==='cancel'?null:sm.apply(b,changes,['overwrite','merge'].includes(m))
@@ -116,6 +119,8 @@ for(const [name,source] of Object.entries(views))test(name+' · bundled import, 
    }
    const stop=['stale','cancel','malformed'].includes(action),saved=!stop&&action!=='failed';
    assert.equal(writes,stop?0:1,action+' save count');
+if(source.includes('window.SMTools872.beforeImport()')&&!stop)
+ assert.equal(recoveryCopies,1,action+' pre-import callback');
    if(!stop)assert.equal(reviewed,mode);
    assert.equal(ctx.state.overtimeLogs[0].hours,saved&&replace?8:10);
    const ext=ctx.state.sm79;
