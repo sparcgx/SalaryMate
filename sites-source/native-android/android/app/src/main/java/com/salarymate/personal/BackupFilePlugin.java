@@ -109,6 +109,35 @@ public class BackupFilePlugin extends Plugin {
     }
 
     @PluginMethod
+    public void printAnnualReport(PluginCall call) {
+        Activity activity = getActivity();
+        if (activity == null) { call.reject("無法開啟列印服務"); return; }
+        final AnnualReportPrintAdapter report;
+        try {
+            report = new AnnualReportPrintAdapter(activity, call.getData(), getBridge()::execute);
+        } catch (org.json.JSONException | IllegalArgumentException invalid) {
+            call.reject("報表格式不正確"); return;
+        }
+        activity.runOnUiThread(() -> {
+            try {
+                PrintManager manager = activity.getSystemService(PrintManager.class);
+                if (manager == null || activity.isFinishing() || activity.isDestroyed()
+                        || !getBridge().getWebView().isShown()) {
+                    call.reject("無法開啟列印服務"); return;
+                }
+                PrintAttributes attributes = new PrintAttributes.Builder()
+                        .setMediaSize(PrintAttributes.MediaSize.ISO_A4.asLandscape()).build();
+                if (manager.print("SalaryMate_Annual", report, attributes) == null) {
+                    call.reject("無法開啟列印服務"); return;
+                }
+                call.resolve();
+            } catch (RuntimeException error) {
+                call.reject("無法開啟列印服務");
+            }
+        });
+    }
+
+    @PluginMethod
     public void printPage(PluginCall call) {
         Activity activity = getActivity();
         activity.runOnUiThread(() -> {

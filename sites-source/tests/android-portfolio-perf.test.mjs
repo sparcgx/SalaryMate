@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { optimizePortfolioShell, optimizePortfolioUI } from '../scripts/lib/android-portfolio-perf.mjs';
 
-const source = readFileSync(new URL('../releases/web/v8.7.1/SalaryMate.html', import.meta.url), 'utf8');
+const source = readFileSync(new URL('../releases/web/v8.7.2/SalaryMate.html', import.meta.url), 'utf8');
 const scripts = Object.fromEntries([...source.matchAll(/<script[^>]* id="(smx-(?:ui-v[567]|shell))">([\s\S]*?)<\/script>/g)].map(m => [m[1], m[2]]));
 function calculator(text) {
   const js = text.slice(text.indexOf('// Shared by the 6.0'), text.indexOf('})(globalThis);', text.indexOf('root.SalaryMatePortfolio =')));

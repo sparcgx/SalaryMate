@@ -60,7 +60,7 @@ const origin='https://salarymate.sparcgx2420.chatgpt.site', key='salarymate_v5_f
     const result=await page.evaluate(()=>({version:SalaryMateShell.version,art:SalaryMateArt.names().length,android:!!window.SalaryMateAndroid,storage:window.ledger()?.appVersion||null,h:document.body.innerText.trim().slice(0,70),width:[document.documentElement.scrollWidth,innerWidth],data:document.body.dataset.dataState||'',main:document.querySelector('main')?.innerText.length||0}));
     console.log('startup',code,JSON.stringify(result)); report[code||'picker']=result;
     await page.screenshot({path:path.join(dir,(code||'picker')+'.png')});
-    assert.equal(result.version,'8.7.1');assert.equal(result.art,21);assert.equal(result.android,true);assert.notEqual(result.data,'failure');
+    assert.equal(result.version,'8.7.2');assert.equal(result.art,21);assert.equal(result.android,true);assert.notEqual(result.data,'failure');
     assert.ok(result.h.length>10);assert.ok(result.main>10);assert.ok(result.width[0]<=result.width[1]+1);
     if(code){assert.equal(await page.evaluate(async()=>{const urls=SalaryMateArt.names().map(k=>SalaryMateArt.url(k));return (await Promise.all(urls.map(async url=>{const img=new Image();img.src=url;await img.decode();return img.naturalWidth>0}))).every(Boolean)}),true)}
     assert.deepEqual(errors,[]);
@@ -99,15 +99,15 @@ const origin='https://salarymate.sparcgx2420.chatgpt.site', key='salarymate_v5_f
     assert.equal(existing.appVersion,oldVersion);
     old=false;
     await page.goto(origin+'/');
-    console.log(oldVersion+' -> 8.7.1 existing ledger loaded');
+    console.log(oldVersion+' -> 8.7.2 existing ledger loaded');
   }else await seed(example);
   await check('v5');
   await page.evaluate(()=>window.print());
   assert.equal(await page.evaluate(()=>window.prints),1);
   await action('open-version-center');
   await page.waitForSelector('#versionCenterPanel');
-  assert.match(await page.locator('#versionCenterPanel').innerText(),/8\.7\.1/);
-  assert.match(await page.locator('#versionCenterPanel').innerText(),/Android v8.7.1/);
+  assert.match(await page.locator('#versionCenterPanel').innerText(),/8\.7\.2/);
+  assert.match(await page.locator('#versionCenterPanel').innerText(),/Android v8.7.2/);
   await page.evaluate(()=>SalaryMateData.handleBackButton());
   assert.equal(await page.evaluate(()=>!!window.SalaryMateLegal),false);
   await action('open-legal');
@@ -117,7 +117,7 @@ const origin='https://salarymate.sparcgx2420.chatgpt.site', key='salarymate_v5_f
   await action('open-legal');
   assert.equal(await page.evaluate(()=>performance.getEntriesByType('resource').filter(e=>e.name.includes('android-legal.js')).length),1);
   await page.evaluate(()=>SalaryMateData.handleBackButton());
-  console.log('Android v8.7.1 version center + offline legal on demand PASS');
+  console.log('Android v8.7.2 version center + offline legal on demand PASS');
   const oldData=await page.evaluate(()=>JSON.parse(SalaryMateData.exportPayload()));
   console.log('classic',oldData.records?.length,oldData.companies?.length,oldData.stockPortfolio?.assets?.length);
   assert.equal(oldData.records?.length,1);
@@ -150,8 +150,8 @@ const origin='https://salarymate.sparcgx2420.chatgpt.site', key='salarymate_v5_f
     assert.equal(await back(),'handled');assert.equal(await back(),'exit');
     await action('open-version-center');
     await page.waitForSelector('#appModal[open]');
-    assert.match(await page.locator('#appModal').innerText(),/8\.7\.1/);
-    assert.match(await page.locator('#appModal').innerText(),/Android v8.7.1/);
+    assert.match(await page.locator('#appModal').innerText(),/8\.7\.2/);
+    assert.match(await page.locator('#appModal').innerText(),/Android v8.7.2/);
     await page.waitForFunction(()=>document.documentElement.classList.contains('fx-paused'));
     assert.equal(await back(),'handled');
     await page.waitForFunction(()=>!document.documentElement.classList.contains('fx-paused'));
@@ -207,7 +207,7 @@ const origin='https://salarymate.sparcgx2420.chatgpt.site', key='salarymate_v5_f
     await page.waitForFunction(()=>savedDocs.at(-1)?.mimeType==='text/csv');
     await action('download-self-html');
     await page.waitForFunction(()=>savedDocs.at(-1)?.encoding==='bundled-html');
-    assert.equal(await page.evaluate(()=>savedDocs.at(-1).fileName),'SalaryMate_v8.7.1_offline.html');
+    assert.equal(await page.evaluate(()=>savedDocs.at(-1).fileName),'SalaryMate_v8.7.2_offline.html');
     await page.reload();
     await check(code);
   }
@@ -238,6 +238,6 @@ const origin='https://salarymate.sparcgx2420.chatgpt.site', key='salarymate_v5_f
   console.log('Encrypted export, decrypt and import preview PASS');
   assert.deepEqual(errors,[]);
   console.log('PASS',JSON.stringify({dialogs,errors}));
-  fs.writeFileSync(path.join(dir,baseline?'baseline-check.json':'browser-check.json'),JSON.stringify({report,dialogs,errors,syntheticData:true,bridge:'simulated',assets:'android-8.7.1',oldVersion,oldAppLoaded:!!baseline},null,2));
+  fs.writeFileSync(path.join(dir,baseline?'baseline-check.json':'browser-check.json'),JSON.stringify({report,dialogs,errors,syntheticData:true,bridge:'simulated',assets:'android-8.7.2',oldVersion,oldAppLoaded:!!baseline},null,2));
   }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

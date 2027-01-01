@@ -14,7 +14,11 @@ const ledger=shell.slice(shell.lastIndexOf('(() => {',ledgerEnd),shell.indexOf('
 let checks=0;
 const ok=(expr,note)=>{assert.ok(expr,note);checks++};
 const eq=(value,expected,note)=>{assert.deepStrictEqual(JSON.parse(JSON.stringify(value)),expected,note);checks++};
-ok(shell.includes(core.trim()),'embedded guard must be up-to-date');
+// The 8.7.2 build adds exactly two UI hooks, with no changes to ledger logic.
+const shippedCore=shell.includes('root.SMTools872.') ? core
+ .replace('()=>closeMonth(api));',"()=>closeMonth(api));if(tab==='dashboard')root.SMTools872.pin(b);")
+ .replace('root.SM79api=api;api.track();','root.SM79api=api;api.track();root.SMTools872.attach(api);') : core;
+ok(shell.includes(shippedCore.trim()),'embedded guard must be up-to-date');
 ok(shell.includes(shifts.trim()),'embedded shifts must be up-to-date');
 for(const v of [5,6,7]){
   const s=source(v);

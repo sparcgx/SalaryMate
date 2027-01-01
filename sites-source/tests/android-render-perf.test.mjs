@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { optimizeRenderUI } from '../scripts/lib/android-render-perf.mjs';
 
-const source = readFileSync(new URL('../releases/web/v8.7.1/SalaryMate.html', import.meta.url), 'utf8');
+const source = readFileSync(new URL('../releases/web/v8.7.2/SalaryMate.html', import.meta.url), 'utf8');
 function leaveReader(text, fast) {
   const body = text.slice(text.indexOf(fast ? 'let dailyRenderCache =' : 'function getLeaveDailyEntries('),
     text.indexOf('function formatLeaveDateRangeText('));

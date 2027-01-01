@@ -1,5 +1,11 @@
 // Public release bytes are streamed with backpressure; never buffered in the Worker.
 export const androidRelease=Object.freeze({
+ version:'8.7.2',name:'SalaryMate_v8.7.2_Android.apk',bytes:31786749,
+ sha256:'0a06c1cb27f4a4e9ac4932a8813438a7a3c7a86852c4fb0df619c7b3813cd37f',
+ mirror:'76ced614e0ce5e69122be9ec8f2fbed735eed5b8',
+ parts:Object.freeze([4194304,4194304,4194304,4194304,4194304,4194304,4194304,2426621])
+});
+const android871Build2=Object.freeze({
   version:'8.7.1',build:2,name:'SalaryMate_v8.7.1_Android_build2.apk',bytes:31753869,
   sha256:'a95b73b6248abe6f6ac87eadeea35ee640bdb891bd6a1cc3e0d976684c8fe3d7',
   mirror:'2e7f1824c3f123c2fa50ab9a31c715097e4604c8',
@@ -27,7 +33,7 @@ const previousAndroidRelease=Object.freeze({
   sha256:'fb2abe5c70e5e3672a0ea7d12549ab45b4e6a4325fbbe390e0c8b421c74601b9',
   parts:[16777216,16777216,14288267]
 });
-const releases=[androidRelease,android871First,android778,android532,previousAndroidRelease];
+const releases=[androidRelease,android871Build2,android871First,android778,android532,previousAndroidRelease];
 const releaseForPath=pathname=>releases.find(release=>pathname==='/downloads/'+release.name);
 export const isAndroidDownloadPath=pathname=>Boolean(releaseForPath(pathname));
 export async function androidDownload(request,fetcher=fetch){
@@ -40,7 +46,7 @@ export async function androidDownload(request,fetcher=fetch){
     'x-content-type-options':'nosniff','x-checksum-sha256':release.sha256};
   if(request.method==='HEAD')return new Response(null,{headers});
   const abort=new AbortController();let reader;
-  // Each 8.7.1 package has its own commit-pinned copy. Do not retry a
+  // Each current or archived APK has its own commit-pinned copy. Do not retry a
   // partially consumed stream or prefetch the remaining chunks.
   let mirror=false;
   const source=async index=>{

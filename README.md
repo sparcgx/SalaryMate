@@ -1,5 +1,28 @@
 # SalaryMate
 
+## v8.7.2 跨平台常用工具
+
+[開啟正式網站](https://salarymate.sparcgx2420.chatgpt.site/) · [桌面與離線版發行頁](https://github.com/sparcgx/SalaryMate/releases/tag/v8.7.2-desktop.1) · [Android 發行頁](https://github.com/sparcgx/SalaryMate/releases/tag/v8.7.2-android.1) · [測試與建置說明](sites-source/tests/v872/README.md)
+
+| 平台 | 下載 |
+| --- | --- |
+| Windows x64 | [EXE 安裝包](https://github.com/sparcgx/SalaryMate/releases/download/v8.7.2-desktop.1/SalaryMate_v8.7.2_win_x64.exe) |
+| Mac M 系列 | [ARM64 DMG](https://github.com/sparcgx/SalaryMate/releases/download/v8.7.2-desktop.1/SalaryMate_v8.7.2_mac_arm64.dmg) |
+| 薪伴 Android | [APK](https://github.com/sparcgx/SalaryMate/releases/download/v8.7.2-android.1/SalaryMate_v8.7.2_Android.apk) · [更新與搬移帳本](https://salarymate.sparcgx2420.chatgpt.site/downloads/android/) |
+| 單一離線網頁 | [HTML](https://github.com/sparcgx/SalaryMate/releases/download/v8.7.2-desktop.1/SalaryMate_v8.7.2_offline.html) |
+| 桌面內容更新 | [在桌面更新中心匯入 .smupdate](https://github.com/sparcgx/SalaryMate/releases/download/v8.7.2-desktop.1/SalaryMate_v8.7.2_content.smupdate) |
+
+在 5.0、6.0、7.0 的「設定 → 系統與下載」開啟工具，或從首頁快速登記。桌面版也可用上方選單。開啟或關閉工具都會保留目前介面。
+
+- 快捷登記沿用原本的薪資、加班、請假及股票交易表單。
+- 備份與歷史版本可以預覽還原、比對合併，或另存 JSON。桌面版沿用指定的資料夾。網頁、離線 HTML 與 Android 可選擇開啟前景自動備份，歷史版本保留在目前裝置。
+- 年度 PDF 可選公司、年度、截止月份，按計薪月或給付日統計已登記的薪資。桌面版直接存檔，其他平台使用系統列印。
+- 各平台提供適合該裝置的設定和更新。檢查公開版本不會上傳帳本。
+
+**更新前請先另外匯出完整備份。** 清除網站資料、換瀏覽器、移動離線檔或移除 App，都可能使原本的本機歷史版本無法存取。Windows 安裝包未經發行者簽章，Mac 版為臨時簽章且未經公證。
+
+薪伴 v8.7.1 封裝 1、2 可直接覆蓋更新。v7.7.8 及更早 Android 版本仍可並存，請保留舊 App，先匯出再匯入新版。[v8.7.1 桌面與離線檔](https://github.com/sparcgx/SalaryMate/releases/tag/v8.7.1-desktop.2)及 [Android 舊檔](https://github.com/sparcgx/SalaryMate/releases/tag/v8.7.1-android.2)仍可下載。
+
 ## v8.7.1 年終獎金試算修正
 
 [開啟正式網站](https://salarymate.sparcgx2420.chatgpt.site) · [下載桌面安裝包、內容更新與離線 HTML](https://github.com/sparcgx/SalaryMate/releases/latest) · [瀏覽器驗收](sites-source/tests/v871/README.md)

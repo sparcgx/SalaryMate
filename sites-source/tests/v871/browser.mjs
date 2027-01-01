@@ -14,7 +14,7 @@ const origin='http://127.0.0.1:49531/';
 const resources=new Map([['SalaryMate.html',html]]);
 if(android) {
   const manifest=JSON.parse(await readFile(join(file,'android-asset-manifest.json')));
-  assert.equal(manifest.version,'8.7.1');
+  assert.equal(manifest.version,process.env.SM_TEST_VERSION||'8.7.1');
   for(const entry of manifest.files) {
     assert.match(entry.path,/^(?:android-[\w-]+\.js|art\/[\w-]+\.webp|index\.html|offline-source\.bin)$/);
     const data=await readFile(join(file,entry.path));

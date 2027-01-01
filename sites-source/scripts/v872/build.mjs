@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {entry,version} from '../standalone-872.mjs';
+import {upgrade872} from './upgrade.mjs';
+const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
+const dir=new URL('../../releases/web/v'+version+'/',import.meta.url);
+const base=await readFile(new URL('../v8.7.1/SalaryMate.html',dir),'utf8');
+assert.equal(sha(base),'6f4821fdaebc30dae5c3d275b282e6b720695a23da68d153382d348576f452df','Use the verified 8.7.1 build 2 input');
+const html=upgrade872(base);
+const offlineHash=sha(html);
+if (process.env.SM_OFFLINE_SHA256) assert.equal(offlineHash,process.env.SM_OFFLINE_SHA256,'Unexpected release digest');
+await mkdir(dir,{recursive:true});
+await writeFile(new URL('SalaryMate.html',dir),html);
+const offline=await entry({offline:true});
+assert.equal(sha(offline.html),offlineHash,'Offline adapter changed release content');
+await writeFile(new URL('SalaryMate_v'+version+'_offline.html',dir),html);
+console.log(JSON.stringify({version,offlineHash,bytes:Buffer.byteLength(html)}));

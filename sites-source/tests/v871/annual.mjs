@@ -12,7 +12,7 @@ export async function run(page) {
   await page.route('**/fixture.json',r=>r.fulfill({json:f}));
   const reports=[];
   for(const v of [5,6,7]){
-    const {early,late,version,links}=await page.evaluate(async v=>{
+    const {early,late,version,history,links,build}=await page.evaluate(async v=>{
       await setup(v);
       const q=s=>doc().querySelector(s);
       showPage(v,v===5?'tax:tax':'annual:tax');
@@ -25,7 +25,7 @@ export async function run(page) {
       await tick();q('[data-action="open-version-center"]').click();await tick();
       const version=doc().body.innerText;
       const links=[...doc().querySelectorAll('a[href*="github.com/sparcgx/SalaryMate/releases/"]')].map(a=>a.href);
-      return {early,late,version,links};
+      return {early,late,version,links,history:doc().body.textContent,build:win().SalaryMateSettings.version};
     },v);
     assert.match(early,/全年應發 \$0（含獎金欄 \$0）/);
     assert.match(late,/全年應發 \$144,300（含獎金欄 \$92,500）/);
@@ -35,11 +35,17 @@ export async function run(page) {
     assert.match(version,/年終獎金試算修正/);
     assert.match(version,/v8\.7\.1/);
     assert.match(version,/v8\.7\.0/);
-    assert.match(version,/本薪＋伙食津貼/);
+    assert(['8.7.1','8.7.2'].includes(build));
+    if(build==='8.7.2'){
+      assert.match(version,/v8\.7\.2/);
+      assert.match(version,/跨平台常用工具/);
+      assert.match(history,/本薪＋伙食津貼/);
+    }else assert.match(version,/本薪＋伙食津貼/);
     for(const type of ['win_x64.exe','mac_arm64.dmg']){
-      assert(links.includes('https://github.com/sparcgx/SalaryMate/releases/download/v8.7.1-desktop.2/SalaryMate_v8.7.1_'+type));
+      const tag=build==='8.7.2'?'v8.7.2-desktop.1':'v8.7.1-desktop.2';
+      assert(links.includes('https://github.com/sparcgx/SalaryMate/releases/download/'+tag+'/SalaryMate_v'+build+'_'+type));
     }
-    reports.push({v,count:11,payrollMonth:'2026-12',payment:'2027-01-05',gross2026:0,gross2027:144300,bonus:92500,taxable:141100,withheld:4625,net:137575,version:'8.7.1'});
+    reports.push({v,count:build==='8.7.2'?14:12,payrollMonth:'2026-12',payment:'2027-01-05',gross2026:0,gross2027:144300,bonus:92500,taxable:141100,withheld:4625,net:137575,version:build});
   }
   return reports;
 }

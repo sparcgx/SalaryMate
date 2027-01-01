@@ -96,6 +96,24 @@
     save(() => root.SalaryMateOfflineFile.save());
   }, true);
   root.print = async () => {
+    // Android may lay out its WebView again after returning from the print
+    // chooser. Snapshot only the text of the selected report before leaving it.
+    const report = find('#smt-print > .annual-report');
+    if (report) {
+      try {
+        const text = target => report.querySelector(target).textContent.trim();
+        const rows = Array.from(report.querySelector('table').rows, row =>
+          Array.from(row.cells, cell => cell.textContent.trim()));
+        await root.Capacitor.Plugins.BackupFile.printAnnualReport({
+          title:text('h2'), scope:text('p'), unit:text('caption'), note:text('.hint'), rows
+        });
+      } catch {
+        throw Object.assign(new Error('無法開啟報表列印服務，請檢查手機列印設定。'), {friendly:true});
+      } finally {
+        root.dispatchEvent(new Event('afterprint'));
+      }
+      return;
+    }
     try { await root.Capacitor.Plugins.BackupFile.printPage(); }
     catch { notify('無法開啟列印服務，請檢查手機列印設定。', true); }
   };
@@ -122,7 +140,7 @@
     // in the classic layout. A busy sync operation may veto cancellation.
     const shared = [...doc.querySelectorAll('dialog.n79[open],dialog.sm-pay-dialog[open]')].at(-1);
     if (shared) {
-      if (dirty.has(shared) && !root.confirm('有尚未儲存的變更，確定放棄並返回嗎？')) return 'blocked';
+      if (!shared.smToolsCanClose872 && dirty.has(shared) && !root.confirm('有尚未儲存的變更，確定放棄並返回嗎？')) return 'blocked';
       if (!shared.dispatchEvent(new Event('cancel', {cancelable:true}))) return 'blocked';
       if (shared.open) shared.close();
       return 'handled';

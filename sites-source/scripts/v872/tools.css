@@ -1,0 +1,93 @@
+@media screen {
+  dialog.n79.sm-tools {width:min(664px,calc(100vw - 24px));overflow-wrap:anywhere;font-size:1rem;line-height:1.6}
+  dialog.n79.sm-tools:is(.smt-wide,.smt-native) {width:min(940px,calc(100vw - 24px))}
+  dialog.sm-tools .n79-body {display:block;min-width:0;padding:clamp(14px,3vw,24px)}
+  dialog.sm-tools .n79-head {padding:12px clamp(14px,3vw,24px)}
+  dialog.sm-tools .n79-head .n79-close {display:grid!important;place-items:center!important;flex:none;width:42px!important;min-height:42px!important;padding:0!important;line-height:1!important;text-align:center!important}
+  dialog.sm-tools .n79-close svg.v5-ui-icon {display:none!important}
+  dialog.sm-tools :is(.smt-intro,.smt-hint,.smt-empty,.hint,.smt-notes,.smt-report p) {margin:0 0 14px;line-height:1.65;color:var(--n-ink)}
+  dialog.sm-tools .smt-intro {font-weight:700}
+  dialog.sm-tools :is(.smt-hint,.smt-notes,.smt-empty,.hint,small) {font-size:.9rem;font-weight:400;color:var(--n-muted);white-space:normal}
+  dialog.sm-tools .smt-notes {padding-left:1.4em;list-style:disc}
+  dialog.sm-tools .smt-empty {padding:18px 12px;text-align:center;background:var(--n-bg);border-radius:12px}
+  dialog.sm-tools :is(.smt-buttons,.smt-folder,.form-actions) {position:static;display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0 0;padding:0;background:transparent}
+  dialog.sm-tools .smt-folder {margin:0 0 14px}
+  dialog.sm-tools .smt-folder span {flex:1 1 210px;min-width:0;font-size:.92rem}
+  dialog.sm-tools :is(.smt-btn,[data-update-action]) {display:inline-flex;align-items:center;justify-content:center;gap:4px;max-width:100%;min-width:0;width:auto;height:auto;min-height:44px;margin:0;padding:9px 15px;background:var(--n-card);border:1px solid var(--n-line);border-radius:10px;box-shadow:none;color:var(--n-ink);font:inherit;font-size:.94rem;font-weight:600;line-height:1.45;white-space:normal;overflow-wrap:anywhere;text-decoration:none;text-align:center;cursor:pointer}
+  dialog.sm-tools :is(.smt-btn,[data-update-action]):hover:not(:disabled) {border-color:var(--n-accent);box-shadow:0 0 0 1px var(--n-accent)}
+  dialog.sm-tools :is(button,a,input,select,[tabindex]):focus-visible {outline:3px solid var(--n-accent);outline-offset:2px}
+  dialog.sm-tools :is(.smt-btn.smt-main,[data-update-action].primary) {background:var(--n-accent);border-color:var(--n-accent);color:var(--n-on)}
+  dialog.sm-tools :is(.smt-btn,[data-update-action]):disabled {cursor:default;opacity:.55}
+  dialog.sm-tools .smt-buttons+.smt-hint {margin:14px 0 0}
+  dialog.sm-tools :is(.smt-quick,.smt-grid) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  dialog.sm-tools .smt-quick .smt-btn {align-items:flex-start;flex-direction:column;justify-content:flex-start;padding:18px;text-align:left;min-height:94px;background:var(--n-bg)}
+  dialog.sm-tools .smt-quick b {font-size:1.08rem}
+  dialog.sm-tools #desktopOptionsForm {display:block;margin:0;padding:0}
+  dialog.sm-tools .smt-group {padding:0 0 18px;margin:0 0 18px;border-bottom:1px solid var(--n-line)}
+  dialog.sm-tools .smt-grid+.smt-hint {margin:14px 0 0}
+  dialog.sm-tools .smt-check {display:flex;align-items:center;gap:10px;min-height:44px;text-align:left;font:inherit;font-weight:650;cursor:pointer;color:var(--n-ink)}
+  dialog.sm-tools .smt-check input {flex:none;appearance:auto;accent-color:var(--n-accent);width:20px;height:20px;min-height:0;padding:0;margin:0}
+  dialog.sm-tools .smt-label {display:flex;flex-direction:column;gap:6px;min-width:0;position:relative;color:var(--n-muted);font:inherit;font-size:.9rem}
+  dialog.sm-tools .smt-label::after {position:absolute;content:"";right:16px;bottom:19px;pointer-events:none;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg)}
+  dialog.sm-tools .smt-label select {appearance:none;min-width:0;width:100%;max-width:100%;height:46px;margin:0;padding:8px 36px 8px 12px;border-radius:10px;background:var(--n-card);color:var(--n-ink);border:1px solid var(--n-line);font:inherit;font-size:1rem;text-overflow:ellipsis;cursor:pointer}
+  dialog.sm-tools .smt-history {margin-top:18px}
+  dialog.sm-tools .smt-history ol {margin:0;padding:0;list-style:none}
+  dialog.sm-tools .smt-history li {display:block;border-top:1px solid var(--n-line);padding:15px 0}
+  dialog.sm-tools .smt-history small {display:block;margin-top:4px}
+  dialog.sm-tools .smt-history .smt-btn {font-size:.9rem;padding:7px 12px}
+  dialog.sm-tools .smt-status:not(:empty) {position:sticky;bottom:0;z-index:3;padding:12px;margin-top:16px;background:var(--n-bg);color:var(--n-ink);border-left:4px solid var(--n-accent);font-size:.94rem}
+  dialog.sm-tools .smt-status.smt-error {border-color:#c9642b}
+  dialog.sm-tools .smt-filters {grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr))}
+  dialog.sm-tools .smt-report {margin:20px 0 14px}
+  dialog.sm-tools .annual-report {display:block;background:none;min-width:0;padding:0;box-shadow:none;color:inherit}
+  dialog.sm-tools .annual-report h2 {font-size:1.23rem;margin:0 0 6px;color:var(--n-ink)}
+  dialog.sm-tools .smt-table {max-width:100%;overflow-x:auto;margin:0 0 12px}
+  dialog.sm-tools .smt-table table {width:100%;min-width:max-content;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.9375rem;color:var(--n-ink)}
+  dialog.sm-tools .smt-table caption {text-align:left;font-size:.89rem;color:var(--n-muted);padding:0 0 8px}
+  dialog.sm-tools .smt-table :is(th,td) {display:table-cell;position:static;white-space:nowrap;padding:11px 10px;text-align:right;border:0;border-bottom:1px solid var(--n-line);background:var(--n-card);color:inherit}
+  dialog.sm-tools .smt-table th:first-child {position:sticky;left:0;text-align:left}
+  dialog.sm-tools .smt-table :is(thead,tfoot) :is(th,td) {background:var(--n-bg);font-weight:700}
+  dialog.sm-tools #desktopUpdatePanel {overflow-wrap:anywhere;color:var(--n-ink)}
+  dialog.sm-tools #desktopUpdatePanel :is(progress,pre) {max-width:100%}
+  dialog.sm-tools #desktopUpdatePanel :is(.notice,.hint) {margin:12px 0;color:inherit}
+  #smt-print {display:none!important}
+  @media (max-width:740px) {
+    dialog.sm-tools .smt-filters {grid-template-columns:repeat(2,minmax(0,1fr))}
+    dialog.sm-tools .smt-table {overflow:visible}
+    dialog.sm-tools .smt-table :is(table,tbody,tfoot,caption) {display:block;min-width:0;width:100%;max-width:100%;white-space:normal}
+    dialog.sm-tools .smt-table thead {position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%)}
+    dialog.sm-tools .smt-table tr {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-bottom:8px;border-top:1px solid var(--n-line)}
+    dialog.sm-tools .smt-table :is(th,td) {display:block;position:static;min-width:0;border:none;padding:5px 8px;white-space:normal;text-align:left;overflow-wrap:anywhere;font-size:.95rem}
+    dialog.sm-tools .smt-table th:first-child {grid-column:1/-1;position:static;left:auto;padding-top:10px;font-size:1rem}
+    dialog.sm-tools .smt-table td::before {content:attr(data-smt-title);display:block;padding:0 0 2px;font-size:.875rem;font-weight:400;line-height:1.5;color:var(--n-muted)}
+    dialog.sm-tools .smt-table tfoot tr {background:var(--n-bg);border-radius:0 0 10px 10px}
+  }
+  @media (max-width:480px) {
+    dialog.sm-tools .smt-table tr {grid-template-columns:repeat(2,minmax(0,1fr))}
+    dialog.sm-tools :is(.smt-quick,.smt-grid) {grid-template-columns:minmax(0,1fr);gap:10px}
+    dialog.sm-tools .smt-quick .smt-btn {min-height:0;padding:12px 16px}
+    dialog.sm-tools .smt-buttons .smt-btn {flex:1 1 auto}
+    dialog.sm-tools .smt-btn {font-size:.94rem;padding:9px 12px}
+  }
+}
+@page smtAnnual {size:A4 landscape;margin:13mm}
+@media print {
+  html.smt-printing,html.smt-printing body {display:block!important;overflow:visible!important;position:static!important;width:auto!important;min-width:0!important;height:auto!important;margin:0!important;padding:0!important;background:white!important;transform:none!important}
+  html.smt-printing body > :not(#smt-print),html.smt-printing body::before,html.smt-printing body::after,html.smt-printing dialog::backdrop {display:none!important;visibility:hidden!important}
+  html.smt-printing #smt-print {page:smtAnnual;display:block!important;position:static!important;background:white!important;color:#102d37!important;font:11pt/1.5 system-ui,sans-serif!important}
+  html.smt-printing #smt-print * {visibility:visible!important;position:static!important;max-height:none!important;background:none!important;color:inherit!important;box-shadow:none!important;overflow:visible!important}
+  html.smt-printing #smt-print .annual-report {display:block!important;margin:0!important;padding:0!important;border:0!important;width:100%!important;min-width:0!important;font:inherit!important}
+  html.smt-printing #smt-print .annual-report h2 {margin:0 0 6pt!important;font:700 17pt/1.45 system-ui,sans-serif!important}
+  html.smt-printing #smt-print .annual-report p {margin:0 0 10pt!important;font:400 10.5pt/1.6 system-ui,sans-serif!important;overflow-wrap:anywhere}
+  html.smt-printing #smt-print .annual-report .hint {margin-top:10pt!important;font-size:9.5pt!important}
+  html.smt-printing #smt-print table {display:table!important;table-layout:auto;width:100%;min-width:0;border-collapse:collapse;font-size:10pt;font-variant-numeric:tabular-nums}
+  html.smt-printing #smt-print thead {display:table-header-group!important}
+  html.smt-printing #smt-print tbody {display:table-row-group!important}
+  html.smt-printing #smt-print tfoot {display:table-footer-group!important;font-weight:bold}
+  html.smt-printing #smt-print tr {display:table-row!important;break-inside:avoid}
+  html.smt-printing #smt-print :is(td,th) {display:table-cell!important;text-align:right;padding:5pt;border-bottom:1px solid #8ca7b0;white-space:normal}
+  html.smt-printing #smt-print :is(th,td)::before {display:none!important}
+  html.smt-printing #smt-print table {margin:0!important;font-size:10pt!important}
+  html.smt-printing #smt-print caption {text-align:left;margin:0!important;padding:3pt 0!important;font-size:9.5pt!important}
+  html.smt-printing #smt-print :is(thead,tfoot) :is(th,td) {font-weight:700!important;background:#edf4f5!important;print-color-adjust:exact}
+}

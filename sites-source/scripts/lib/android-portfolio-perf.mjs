@@ -1,4 +1,4 @@
-// Apply only to the audited v8.7.1 templates. Fail the build on source drift.
+// Apply only to the audited v8.7.2 templates. Fail the build on source drift.
 function once(text, before, after) {
   if (!text.includes(before) || text.indexOf(before) !== text.lastIndexOf(before)) {
     throw new Error('Unexpected SalaryMate portfolio source: ' + before.slice(0, 70));
