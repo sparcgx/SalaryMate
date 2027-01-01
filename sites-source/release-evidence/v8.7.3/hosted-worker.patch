@@ -1,0 +1,80 @@
+--- a/scripts/build-stock-worker.mjs
++++ b/scripts/build-stock-worker.mjs
+@@ -1,7 +1,8 @@
+ import {readFile,readdir,mkdir,writeFile} from 'node:fs/promises';
+ import path from 'node:path';
+ import {gzipSync} from 'node:zlib';
+-import {entry,version,hash} from './standalone-872.mjs';
++import {entry,version,hash} from './standalone-873.mjs';
++import {entry as entry872} from './standalone-872.mjs';
+ import {entry as entry871} from './standalone-871.mjs';
+ import {entry as entry870} from './standalone-870.mjs';
+ import {entry as entry830} from './standalone-830.mjs';
+@@ -31,7 +32,7 @@
+ // Keep the Android installation and migration guide reachable on this origin
+ // while the independent GitHub Pages mirror is rebuilding.
+ for(const name of ['index.html','sm_payslip.png','release.json','SHA256SUMS.txt']){
+- const raw=await readFile(path.join(root,'releases/android/v8.7.2',name));
++ const raw=await readFile(path.join(root,'releases/android/v8.7.3',name));
+  files['/downloads/android/'+name]={type:types[path.extname(name)]||'text/plain; charset=utf-8',body:raw.toString('base64')};
+ }
+ files['/releases/SalaryMate_v7.7.3.html']={type:types['.html'],body:(await readFile(path.join(root,'releases/web/v7.7.3/SalaryMate.html'))).toString('base64')};
+@@ -46,6 +47,7 @@
+ files['/releases/SalaryMate_v8.3.0.html']={type:types['.html'],body:Buffer.from((await entry830({offline:true})).html).toString('base64')};
+ files['/releases/SalaryMate_v8.7.0.html']={type:types['.html'],body:Buffer.from((await entry870({offline:true})).html).toString('base64')};
+ files['/releases/SalaryMate_v8.7.1.html']={type:types['.html'],body:Buffer.from((await entry871({offline:true})).html).toString('base64')};
++files['/releases/SalaryMate_v8.7.2.html']={type:types['.html'],body:Buffer.from((await entry872({offline:true})).html).toString('base64')};
+ const offline=await entry({offline:true});
+ const download='/releases/SalaryMate_v'+version+'.html';
+ const bootstrap='pwa-'+version.replaceAll('.','')+'.js';
+@@ -58,7 +60,7 @@
+ const registerWorker="if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{});";
+ // Cached v5 views also apply their portable script hashes, so the download
+ // adapter cannot depend on a deferred external script completing first.
+-const updateAndroidLink="function updateAndroidLink() {\n  const item=globalThis.SalaryMateSettings?.downloads?.find(x=>x.key==='android');\n  if(!item)return;\n  item.desc='薪伴 v8.7.2 · 可更新 v8.7.1，保留舊版下載';\n  item.href='https://salarymate.sparcgx2420.chatgpt.site/downloads/SalaryMate_v8.7.2_Android.apk';\n  item.label='下載 .apk';\n}";
++const updateAndroidLink="function updateAndroidLink() {\n  const item=globalThis.SalaryMateSettings?.downloads?.find(x=>x.key==='android');\n  if(!item)return;\n  item.desc='薪伴 v8.7.3 · 可更新 v8.7.1／v8.7.2，保留舊版下載';\n  item.href='https://salarymate.sparcgx2420.chatgpt.site/downloads/SalaryMate_v8.7.3_Android.apk';\n  item.label='下載 .apk';\n}";
+ const hostedScript=registerWorker+"\ndocument.addEventListener('DOMContentLoaded',"+updateAndroidLink+",{once:true});";
+ const registration='<script id="smx-pwa-registration">'+hostedScript+'</script>';
+ const bootstrapTag='<script defer src="./'+bootstrap+'"></script>';
+@@ -68,7 +70,7 @@
+ manifest.name='SalaryMate v'+version+' 個人薪資與投資管理';
+ manifest.short_name='SalaryMate';
+ const worker=(await readFile(path.join(dist,devBase,'sw.js'),'utf8'))
+- .replace(/^const CACHE=.*?;$/m,"const CACHE='salarymate-v5-full-"+version+"'; // 8.7.2 refresh the cached policy for version checks")
++ .replace(/^const CACHE=.*?;$/m,"const CACHE='salarymate-v5-full-"+version+"'; // 8.7.3 smart analysis")
+  .replace(/^const SHELL=.*?;$/m,'const SHELL='+JSON.stringify(['./index.html','./'+bootstrap,'./manifest.webmanifest',...manifest.icons.map(i=>i.src)])+';')
+  .replace(/version=text\.match\([^\n]+?\?\.\[1\];/,'version=text.match(/<meta name="salarymate-build" content="([^"]+)">/)?.[1];');
+ const web={version,folder:'v'+version+'-assets/',policy:hostedToolsPolicy({scriptHashes:[...standalone.hashes,hash(hostedScript)],marketOrigin:'https://salarymate.sparcgx2420.chatgpt.site'}),files:new Map([
+@@ -79,7 +81,7 @@
+  files[devBase+name]={body:Buffer.from(content).toString('base64'),type:types[path.extname(name)]};
+ }
+ // Previously installed clients can request the previous bootstrap on their next visit.
+-for(const name of ['pwa-774.js','pwa-775.js','pwa-776.js','pwa-777.js','pwa-778.js','pwa-790.js','pwa-7120.js','pwa-800.js','pwa-830.js','pwa-870.js','pwa-871.js']) files[devBase+name]=files[devBase+bootstrap];
++for(const name of ['pwa-774.js','pwa-775.js','pwa-776.js','pwa-777.js','pwa-778.js','pwa-790.js','pwa-7120.js','pwa-800.js','pwa-830.js','pwa-870.js','pwa-871.js','pwa-872.js']) files[devBase+name]=files[devBase+bootstrap];
+ // The current shell and its single-file download differ only in their headers.
+ // Verify the common tail at build time. No substitutions in streamed client JS.
+ const marker='<script type="application/json" id="smx-ui-v7">';
+@@ -159,8 +161,12 @@
+ if(!styleMatch)throw Error('Missing style packages');
+ for(const asset of [...JSON.parse(optionalMatch[1]),...JSON.parse(styleMatch[1])]){if(!/^\.\/[a-z-]+\.(?:js|css)\?v=[a-zA-Z0-9.-]+$/.test(asset))throw Error('Unexpected optional asset');versionedUrls.push(devBase+asset.slice(2));}
+ const immutableArt=Object.keys(files).filter(name=>name.startsWith(devBase+'art/')&&/-(?:r\d+|r\d+-[a-d])\.(?:png|webp)$/.test(name));
+-const market=(await readFile(path.join(root,'server/stock-market.mjs'),'utf8')).replace(/^import .*;\r?\n/gm,'').replace('export function createStockMarket','function createStockMarket');
+-const history=(await readFile(path.join(root,'server/price-history.mjs'),'utf8')).replace(/^import .*;\r?\n/gm,'').replace(/^export /gm,'');
++const market=(await readFile(path.join(root,'server/stock-market.mjs'),'utf8')).replace(/^import .*;\r?\n/gm,'')
++ .replace('export function createStockMarket','function createStockMarket')
++ .replace('const lookupHistory=createPriceHistory(', 'const lookupHistory=createHostedPriceHistory(');
++if(!market.includes('const lookupHistory=createHostedPriceHistory('))throw Error('Hosted history adapter missing');
++const history=(await Promise.all(['price-history.mjs','hosted-history-873.mjs'].map(async file=>
++ (await readFile(path.join(root,'server',file),'utf8')).replace(/^import .*;\r?\n/gm,'').replace(/^export /gm,'')))).join('\n');
+ const hours=(await readFile(path.join(root,'server/market-hours.mjs'),'utf8')).replace(/^export /gm,'');
+ const twseClose=(await readFile(path.join(root,'server/twse-close.mjs'),'utf8')).replace(/^export /gm,'');
+ const dividends=(await readFile(path.join(root,'server/dividend-market.mjs'),'utf8')).replace('export function createDividendLookup','function createDividendLookup');
+@@ -239,7 +245,7 @@
+  const route=url.pathname.endsWith('/')?url.pathname+'index.html':url.pathname;
+  const file=STATIC_FILES[route];if(!file)return new Response('Not found',{status:404});
+  const headers={'content-type':file.type,'cache-control':'no-cache','x-content-type-options':'nosniff','referrer-policy':'strict-origin-when-cross-origin'};
+- if(['/releases/SalaryMate_v7.7.5.html','/releases/SalaryMate_v7.7.6.html','/releases/SalaryMate_v7.7.7.html','/releases/SalaryMate_v7.7.8.html','/releases/SalaryMate_v7.9.0.html','/releases/SalaryMate_v7.12.0.html','/releases/SalaryMate_v8.0.0.html','/releases/SalaryMate_v8.3.0.html','/releases/SalaryMate_v8.7.0.html','/releases/SalaryMate_v8.7.1.html',${JSON.stringify(download)}].includes(route))headers['content-disposition']='attachment; filename="'+route.slice('/releases/'.length,-5)+'_offline.html"';
++ if(['/releases/SalaryMate_v7.7.5.html','/releases/SalaryMate_v7.7.6.html','/releases/SalaryMate_v7.7.7.html','/releases/SalaryMate_v7.7.8.html','/releases/SalaryMate_v7.9.0.html','/releases/SalaryMate_v7.12.0.html','/releases/SalaryMate_v8.0.0.html','/releases/SalaryMate_v8.3.0.html','/releases/SalaryMate_v8.7.0.html','/releases/SalaryMate_v8.7.1.html','/releases/SalaryMate_v8.7.2.html',${JSON.stringify(download)}].includes(route))headers['content-disposition']='attachment; filename="'+route.slice('/releases/'.length,-5)+'_offline.html"';
+  if(route.startsWith(${JSON.stringify(devBase+web.folder)})||IMMUTABLE_ART.has(route)||VERSIONED_ASSETS.has(route+url.search))headers['cache-control']='public, max-age=31536000, immutable';
+  if(route.startsWith('/dev/v5.0.0-dev.2/'))Object.assign(headers,DEV_SECURITY_HEADERS);
+  if(request.method==='HEAD')return new Response(null,{headers});
