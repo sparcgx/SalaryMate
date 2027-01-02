@@ -1,0 +1,5855 @@
+{
+  "version": "8.7.4",
+  "build": 2,
+  "mergeProof": [
+    {
+      "phase": "merge-original-3",
+      "view": 5,
+      "before": 2,
+      "after": 3,
+      "newTransactions": 1
+    },
+    {
+      "phase": "merge-original-3",
+      "view": 6,
+      "before": 2,
+      "after": 2,
+      "newTransactions": 1
+    },
+    {
+      "phase": "merge-original-3",
+      "view": 7,
+      "before": 2,
+      "after": 2,
+      "newTransactions": 1
+    },
+    {
+      "phase": "merge-original-4",
+      "view": 5,
+      "before": 2,
+      "after": 3,
+      "newTransactions": 1
+    },
+    {
+      "phase": "merge-original-4",
+      "view": 6,
+      "before": 2,
+      "after": 2,
+      "newTransactions": 1
+    },
+    {
+      "phase": "merge-original-4",
+      "view": 7,
+      "before": 2,
+      "after": 2,
+      "newTransactions": 1
+    },
+    {
+      "phase": "merge-repaired-4",
+      "view": 5,
+      "before": 2,
+      "after": 2,
+      "newTransactions": 1
+    },
+    {
+      "phase": "merge-repaired-4",
+      "view": 6,
+      "before": 2,
+      "after": 2,
+      "newTransactions": 1
+    },
+    {
+      "phase": "merge-repaired-4",
+      "view": 7,
+      "before": 2,
+      "after": 2,
+      "newTransactions": 1
+    }
+  ],
+  "mergePlatforms": [
+    {
+      "target": "web",
+      "view": 5,
+      "annualUnchanged": true,
+      "newTransactions": 1
+    },
+    {
+      "target": "web",
+      "view": 6,
+      "annualUnchanged": true,
+      "newTransactions": 1
+    },
+    {
+      "target": "web",
+      "view": 7,
+      "annualUnchanged": true,
+      "newTransactions": 1
+    },
+    {
+      "target": "file",
+      "view": 5,
+      "annualUnchanged": true,
+      "newTransactions": 1
+    },
+    {
+      "target": "file",
+      "view": 6,
+      "annualUnchanged": true,
+      "newTransactions": 1
+    },
+    {
+      "target": "file",
+      "view": 7,
+      "annualUnchanged": true,
+      "newTransactions": 1
+    },
+    {
+      "target": "android",
+      "view": 5,
+      "annualUnchanged": true,
+      "newTransactions": 1
+    },
+    {
+      "target": "android",
+      "view": 6,
+      "annualUnchanged": true,
+      "newTransactions": 1
+    },
+    {
+      "target": "android",
+      "view": 7,
+      "annualUnchanged": true,
+      "newTransactions": 1
+    },
+    {
+      "target": "win32",
+      "view": 5,
+      "annualUnchanged": true,
+      "newTransactions": 1
+    },
+    {
+      "target": "win32",
+      "view": 6,
+      "annualUnchanged": true,
+      "newTransactions": 1
+    },
+    {
+      "target": "win32",
+      "view": 7,
+      "annualUnchanged": true,
+      "newTransactions": 1
+    },
+    {
+      "target": "darwin",
+      "view": 5,
+      "annualUnchanged": true,
+      "newTransactions": 1
+    },
+    {
+      "target": "darwin",
+      "view": 6,
+      "annualUnchanged": true,
+      "newTransactions": 1
+    },
+    {
+      "target": "darwin",
+      "view": 7,
+      "annualUnchanged": true,
+      "newTransactions": 1
+    }
+  ],
+  "updateFirst": {
+    "usingOfflineMetadata": false,
+    "source": "v8.7.4-desktop.1",
+    "target": "v8.7.4-desktop.2",
+    "runtimeId": "278c1fc764ee7ff6eadebf815c92dae1ef3392812683009412f16125e77ded1e",
+    "oldSHA": "2aa7d740dabaac51f162651a9f4764124bd11e28c9e310e4b6909a880d4b9378",
+    "newSHA": "67415cba99c06a66740b41e45cca6c16191827463bd32a0815adaa3b9eda1a52",
+    "rawData": {
+      "companies": 2,
+      "records": 3,
+      "overtimeLogs": 2,
+      "leaveRecords": 2,
+      "investmentRecords": 1,
+      "compTimeCredits": 0,
+      "compTimeSettlements": 0,
+      "yearEndEstimates": 2,
+      "salaryAdjustments": 0,
+      "assets": 1,
+      "transactions": 2
+    },
+    "platforms": [
+      {
+        "platform": "win32",
+        "arch": "x64",
+        "method": "download",
+        "installer": "SalaryMate_v8.7.4_win_x64.exe",
+        "selected": "v8.7.4-desktop.2",
+        "confirmed": "v8.7.4-desktop.2",
+        "rollback": "v8.7.4-desktop.1",
+        "backupCount": 2,
+        "ledgerUnchanged": true,
+        "requests": [
+          [
+            "api.github.com",
+            200
+          ],
+          [
+            "github.com",
+            302
+          ],
+          [
+            "release-assets.githubusercontent.com",
+            200
+          ],
+          [
+            "github.com",
+            302
+          ],
+          [
+            "release-assets.githubusercontent.com",
+            200
+          ],
+          [
+            "api.github.com",
+            304
+          ],
+          [
+            "github.com",
+            302
+          ],
+          [
+            "release-assets.githubusercontent.com",
+            200
+          ]
+        ]
+      },
+      {
+        "platform": "darwin",
+        "arch": "arm64",
+        "method": "import",
+        "installer": "SalaryMate_v8.7.4_mac_arm64.dmg",
+        "selected": "v8.7.4-desktop.2",
+        "confirmed": "v8.7.4-desktop.2",
+        "rollback": "v8.7.4-desktop.1",
+        "backupCount": 2,
+        "ledgerUnchanged": true,
+        "requests": [
+          [
+            "api.github.com",
+            200
+          ],
+          [
+            "github.com",
+            302
+          ],
+          [
+            "release-assets.githubusercontent.com",
+            200
+          ],
+          [
+            "api.github.com",
+            304
+          ],
+          [
+            "github.com",
+            302
+          ],
+          [
+            "release-assets.githubusercontent.com",
+            200
+          ]
+        ]
+      }
+    ],
+    "passed": true
+  },
+  "verifiedTW": "2027-01-02T10:18:08+08:00",
+  "release": {
+    "commit": "3c0b028c60518f001dd5622ac4d6263458761981",
+    "firstBuild": "c87b642cacd284723a8242fae740662ec84fd715",
+    "firstRun": 53225816158,
+    "compatibilityCommit": "58b7e6589ceb0b9c7693c1d420323cfc6a48d09c",
+    "compatibilityRuns": [
+      {
+        "name": "SalaryMate web verification",
+        "id": 53224171703,
+        "result": "success"
+      },
+      {
+        "name": "SalaryMate desktop installers",
+        "id": 53224171676,
+        "result": "success"
+      }
+    ],
+    "withdrawnCandidates": [
+      {
+        "id": 53225022543,
+        "checks": [
+          {
+            "id": 164824450264,
+            "name": "android",
+            "status": "success"
+          },
+          {
+            "id": 164824450549,
+            "name": "windows",
+            "status": "failure"
+          },
+          {
+            "id": 164824450561,
+            "name": "mac",
+            "status": "failure"
+          },
+          {
+            "id": 164825172363,
+            "name": "publish",
+            "status": "skipped"
+          }
+        ]
+      },
+      {
+        "id": 53225458659,
+        "checks": [
+          {
+            "id": 164825899595,
+            "name": "mac",
+            "status": "failure"
+          },
+          {
+            "id": 164825899808,
+            "name": "android",
+            "status": "success"
+          },
+          {
+            "id": 164825899839,
+            "name": "windows",
+            "status": "success"
+          },
+          {
+            "id": 164826788772,
+            "name": "publish",
+            "status": "skipped"
+          }
+        ]
+      }
+    ],
+    "workflow": "https://github.com/sparcgx/SalaryMate/actions/runs/53232520048",
+    "siteBuild": 208,
+    "siteSource": "3e10bf55792e2858fdf77cbbd25c412777d9738e",
+    "siteStatus": "succeeded",
+    "site": "https://salarymate.sparcgx2420.chatgpt.site",
+    "tarCount": 116,
+    "tarBytes": 90009600,
+    "storedTarHash": "sha256:add952af79de0c862d140ad29f17e2c275a013f839e4d84c9bc2453cc7ec75a7",
+    "androidParts": "973f2ac290a0bb424dd9c6703021eada06e4b8fb",
+    "pagesCommit": "5ab4e9b75f97893e3206bc57fc0388bd82c430e7",
+    "jobs": [
+      {
+        "id": 164848678430,
+        "name": "windows",
+        "conclusion": "success",
+        "checkedSteps": [
+          "Set up job",
+          "Run actions/checkout@v4",
+          "Run actions/setup-node@v4",
+          "Run node ../scripts/desktop-874.mjs",
+          "Run npm ci --ignore-scripts --no-audit --no-fund",
+          "Run npm run assets",
+          "Check release assets, public quote fallback and data safety",
+          "Run payroll, ledger and new feature tests on the offline build",
+          "Run npm run package -- --win --x64",
+          "Run npm run verify -- x64",
+          "Test charts, quotes, menu, backup and annual PDF in all three interfaces",
+          "Install and start Windows application",
+          "Collect verified files",
+          "Run actions/upload-artifact@v4",
+          "Post Run actions/setup-node@v4",
+          "Post Run actions/checkout@v4",
+          "Complete job"
+        ],
+        "stepCount": 17
+      },
+      {
+        "id": 164848678683,
+        "name": "android",
+        "conclusion": "success",
+        "checkedSteps": [
+          "Set up job",
+          "Run actions/checkout@v4",
+          "Reassemble the signed release from immutable parts",
+          "Verify package, signing continuity and bundled offline source",
+          "Run actions/upload-artifact@v4",
+          "Post Run actions/checkout@v4",
+          "Complete job"
+        ],
+        "stepCount": 7
+      },
+      {
+        "id": 164848678723,
+        "name": "mac",
+        "conclusion": "success",
+        "checkedSteps": [
+          "Set up job",
+          "Run actions/checkout@v4",
+          "Run actions/setup-node@v4",
+          "Run node ../scripts/desktop-874.mjs",
+          "Run npm ci --ignore-scripts --no-audit --no-fund",
+          "Run npm run assets",
+          "Check release assets, public quote fallback and data safety",
+          "Verify desktop content and rollback including symbolic links",
+          "Run payroll, ledger and new feature tests on the offline build",
+          "Run npm run package -- --mac --arm64",
+          "Run npm run verify -- arm64",
+          "Test charts, quotes, menu, backup and annual PDF in all three interfaces",
+          "Verify ARM64 DMG and launch identical app payload on the macOS host",
+          "Collect verified files",
+          "Run actions/upload-artifact@v4",
+          "Post Run actions/setup-node@v4",
+          "Post Run actions/checkout@v4",
+          "Complete job"
+        ],
+        "stepCount": 18
+      },
+      {
+        "id": 164849546908,
+        "name": "publish",
+        "conclusion": "success",
+        "checkedSteps": [
+          "Set up job",
+          "Run actions/download-artifact@v4",
+          "Run actions/download-artifact@v4",
+          "Run actions/download-artifact@v4",
+          "Require all platform digests before publishing either release",
+          "Check both drafts and compare every SHA-256 before making either version public",
+          "Complete job"
+        ],
+        "stepCount": 7
+      }
+    ],
+    "artifacts": [
+      {
+        "name": "SalaryMate-874-win",
+        "bytes": 200333893,
+        "sha": "sha256:aaed2d9bffe8e7bc243f862ca3d522e5eabb3eb62c95a75353e9a2a45a9d59a2"
+      },
+      {
+        "name": "SalaryMate-874-android",
+        "bytes": 31824798,
+        "sha": "sha256:3c4d77b9fc387d5f51f97c68ac4aafa71fe2c8fa9090cc45f6f3f21969271415"
+      },
+      {
+        "name": "SalaryMate-874-mac",
+        "bytes": 166112176,
+        "sha": "sha256:a4bdaafaec9a9b7f9ee2c3a6e371b0f3ae60b99519e9a5ebb3c9afccd9bf5817"
+      }
+    ],
+    "publishedTW": "2027-01-02T10:03:51+08:00"
+  },
+  "hostBuild": {
+    "builds": [
+      {
+        "host": "win32",
+        "arch": "x64",
+        "zlib": "1.4-02826db",
+        "gzip": "67415cba99c06a66740b41e45cca6c16191827463bd32a0815adaa3b9eda1a52",
+        "gzipBytes": 40232433,
+        "raw": "0f5111e62102d879342815845172b20fcc9c90fa5af1f7e4514aa6d3f5dd0766",
+        "rawBytes": 61407727,
+        "files": 75,
+        "contentHash": "0c4be45d2aac336ad6d4914e0e8dba501005776b2a1912df90f7739afdd550dc",
+        "id": 164848678430,
+        "passedTests": 185
+      },
+      {
+        "host": "darwin",
+        "arch": "arm64",
+        "zlib": "1.4-02826db",
+        "gzip": "67415cba99c06a66740b41e45cca6c16191827463bd32a0815adaa3b9eda1a52",
+        "gzipBytes": 40232433,
+        "raw": "0f5111e62102d879342815845172b20fcc9c90fa5af1f7e4514aa6d3f5dd0766",
+        "rawBytes": 61407727,
+        "files": 75,
+        "contentHash": "0c4be45d2aac336ad6d4914e0e8dba501005776b2a1912df90f7739afdd550dc",
+        "id": 164848678723,
+        "passedTests": 185,
+        "contentUpdates": {
+          "pass": 19,
+          "fail": 0,
+          "skipped": 0,
+          "symlink": true
+        }
+      }
+    ],
+    "pages": [
+      {
+        "sha": "973f2ac290a0bb424dd9c6703021eada06e4b8fb",
+        "id": 53232314062,
+        "status": "success"
+      },
+      {
+        "sha": "5ab4e9b75f97893e3206bc57fc0388bd82c430e7",
+        "id": 53233066740,
+        "status": "success"
+      }
+    ]
+  },
+  "tags": {
+    "releases": [
+      {
+        "id": 507132834,
+        "html_url": "https://github.com/sparcgx/SalaryMate/releases/tag/v8.7.4-desktop.2",
+        "tag_name": "v8.7.4-desktop.2",
+        "published_at": "2027-01-02T02:00:29Z",
+        "target_commitish": "3c0b028c60518f001dd5622ac4d6263458761981",
+        "immutable": false,
+        "assets": [
+          {
+            "name": "SalaryMate_v8.7.4_content.json",
+            "size": 489,
+            "digest": "sha256:81dc5db7eaf095d0ad951f532a9832c19a1bfe8217716a8e3ce1edf7c5aa5d64",
+            "browser_download_url": "https://github.com/sparcgx/SalaryMate/releases/download/v8.7.4-desktop.2/SalaryMate_v8.7.4_content.json",
+            "downloadVerified": true
+          },
+          {
+            "name": "SalaryMate_v8.7.4_content.smupdate",
+            "size": 40232433,
+            "digest": "sha256:67415cba99c06a66740b41e45cca6c16191827463bd32a0815adaa3b9eda1a52",
+            "browser_download_url": "https://github.com/sparcgx/SalaryMate/releases/download/v8.7.4-desktop.2/SalaryMate_v8.7.4_content.smupdate",
+            "downloadVerified": true
+          },
+          {
+            "name": "SalaryMate_v8.7.4_mac_arm64.dmg",
+            "size": 166109760,
+            "digest": "sha256:2aa3c7344ebaf43fd48929782231213502e2f34a44942ecd1f49c60d3be0ffd8",
+            "browser_download_url": "https://github.com/sparcgx/SalaryMate/releases/download/v8.7.4-desktop.2/SalaryMate_v8.7.4_mac_arm64.dmg",
+            "downloadVerified": true
+          },
+          {
+            "name": "SalaryMate_v8.7.4_offline.html",
+            "size": 11542715,
+            "digest": "sha256:b3dcfeffd9ac714d653c654005c95627ebdee0ba21a886677dee5f02b8f866d1",
+            "browser_download_url": "https://github.com/sparcgx/SalaryMate/releases/download/v8.7.4-desktop.2/SalaryMate_v8.7.4_offline.html",
+            "downloadVerified": true
+          },
+          {
+            "name": "SalaryMate_v8.7.4_win_x64.exe",
+            "size": 148555409,
+            "digest": "sha256:6c6b1fa10946fd3f7e6cfd1b82c4adb6e6e49ae5891dd7bff77348f3fba3573d",
+            "browser_download_url": "https://github.com/sparcgx/SalaryMate/releases/download/v8.7.4-desktop.2/SalaryMate_v8.7.4_win_x64.exe",
+            "downloadVerified": true
+          },
+          {
+            "name": "SHA256SUMS-darwin-arm64.txt",
+            "size": 98,
+            "digest": "sha256:33db69b3712c50eddbde6dd734e308314884f34b59081eff7a626756bf26b3ac",
+            "browser_download_url": "https://github.com/sparcgx/SalaryMate/releases/download/v8.7.4-desktop.2/SHA256SUMS-darwin-arm64.txt",
+            "downloadVerified": true
+          },
+          {
+            "name": "SHA256SUMS-win32-x64.txt",
+            "size": 96,
+            "digest": "sha256:a67fd9c30ec1214e7d1b54c038981c55c69b3efa40c03ee72f4b6ed5ea6f0a18",
+            "browser_download_url": "https://github.com/sparcgx/SalaryMate/releases/download/v8.7.4-desktop.2/SHA256SUMS-win32-x64.txt",
+            "downloadVerified": true
+          },
+          {
+            "name": "SHA256SUMS.txt",
+            "size": 489,
+            "digest": "sha256:a698827d47c413acaa12a95d7d9204a738e359a704857ffea936e9da7d71ca51",
+            "browser_download_url": "https://github.com/sparcgx/SalaryMate/releases/download/v8.7.4-desktop.2/SHA256SUMS.txt",
+            "downloadVerified": true
+          },
+          {
+            "name": "verification-darwin-arm64.json",
+            "size": 718,
+            "digest": "sha256:8b4dc196dc3e4675caea21d45a9c063d6e63fb44005884fb5f9eb688465e156e",
+            "browser_download_url": "https://github.com/sparcgx/SalaryMate/releases/download/v8.7.4-desktop.2/verification-darwin-arm64.json",
+            "downloadVerified": true
+          },
+          {
+            "name": "verification-tools-arm64.json",
+            "size": 976,
+            "digest": "sha256:f8c5074c51c13bfc960337e8b3bc55fbf2ac7bedb75c426ffac50e05d8805de7",
+            "browser_download_url": "https://github.com/sparcgx/SalaryMate/releases/download/v8.7.4-desktop.2/verification-tools-arm64.json",
+            "downloadVerified": true
+          },
+          {
+            "name": "verification-tools-x64.json",
+            "size": 970,
+            "digest": "sha256:e8b6f70c388871026c5e0db11c39d057c11e3050f96bf4dc0093276da6cad69d",
+            "browser_download_url": "https://github.com/sparcgx/SalaryMate/releases/download/v8.7.4-desktop.2/verification-tools-x64.json",
+            "downloadVerified": true
+          },
+          {
+            "name": "verification-win32-x64.json",
+            "size": 713,
+            "digest": "sha256:b20f83759f55a3644b2ef42c261af7a3cb0dfd30dbe714f5415573a5984820c7",
+            "browser_download_url": "https://github.com/sparcgx/SalaryMate/releases/download/v8.7.4-desktop.2/verification-win32-x64.json",
+            "downloadVerified": true
+          }
+        ]
+      },
+      {
+        "id": 507132714,
+        "html_url": "https://github.com/sparcgx/SalaryMate/releases/tag/v8.7.4-android.2",
+        "tag_name": "v8.7.4-android.2",
+        "published_at": "2027-01-02T02:00:28Z",
+        "target_commitish": "3c0b028c60518f001dd5622ac4d6263458761981",
+        "immutable": false,
+        "assets": [
+          {
+            "name": "SalaryMate_v8.7.4_Android_build2.apk",
+            "size": 31824389,
+            "digest": "sha256:fa47bb10a9b37f255f392c60fc6a60d6cb805d4d7113dd23307291a66305f172",
+            "browser_download_url": "https://github.com/sparcgx/SalaryMate/releases/download/v8.7.4-android.2/SalaryMate_v8.7.4_Android_build2.apk",
+            "downloadVerified": true
+          },
+          {
+            "name": "SHA256SUMS.txt",
+            "size": 103,
+            "digest": "sha256:1f2019c87dbd1f174f1e9fd20867bf955c6b72e3cef1b4482168c59e0da39ca4",
+            "browser_download_url": "https://github.com/sparcgx/SalaryMate/releases/download/v8.7.4-android.2/SHA256SUMS.txt",
+            "downloadVerified": true
+          }
+        ]
+      }
+    ],
+    "latest": "v8.7.4-desktop.2",
+    "commit": "3c0b028c60518f001dd5622ac4d6263458761981"
+  },
+  "android": {
+    "version": "8.7.4",
+    "applicationId": "com.sparcgx.salarymate",
+    "versionCode": 8070402,
+    "minSdk": 24,
+    "targetSdk": 36,
+    "assetHashesVerified": 31,
+    "signatureV2": "PASS",
+    "zipAlignment16KB": "PASS",
+    "certificateSHA256": "258b708bf3925bd85757e675e5dfdb5991533ec6019ff12b172650c11b77cb3a",
+    "bytes": 31824389,
+    "sha256": "fa47bb10a9b37f255f392c60fc6a60d6cb805d4d7113dd23307291a66305f172",
+    "legacyCoexistence": {
+      "file": "SalaryMate_v7.7.8_Android_build2.apk",
+      "versionCode": 7070802,
+      "applicationId": "com.salarymate.personal.dev",
+      "certificateSHA256": "f8fd14dcf2a0fceb654bbdaacaf9c73bbd5a6d61088ea7b48bf9139c11107877",
+      "sha256": "3320f22f65bbb4714a50c33e2d06684f6db21c23aca1f7dc010f32d6fa72bd4d",
+      "sameSigningIdentity": false,
+      "canUpdateInPlace": false,
+      "migration": "export-import",
+      "separatePackage": true
+    },
+    "compatible": [
+      {
+        "file": "SalaryMate_v8.7.1_Android.apk",
+        "versionCode": 8070101,
+        "sha256": "661caeb3ccceac69482ab312514ea93534ad657eb6f456ddf7be7be4cbc1cbc3",
+        "sameSigningIdentity": true,
+        "sameStorageOrigin": true
+      },
+      {
+        "file": "SalaryMate_v8.7.1_Android_build2.apk",
+        "versionCode": 8070102,
+        "sha256": "a95b73b6248abe6f6ac87eadeea35ee640bdb891bd6a1cc3e0d976684c8fe3d7",
+        "sameSigningIdentity": true,
+        "sameStorageOrigin": true
+      },
+      {
+        "file": "SalaryMate_v8.7.2_Android.apk",
+        "versionCode": 8070201,
+        "sha256": "0a06c1cb27f4a4e9ac4932a8813438a7a3c7a86852c4fb0df619c7b3813cd37f",
+        "sameSigningIdentity": true,
+        "sameStorageOrigin": true
+      },
+      {
+        "file": "SalaryMate_v8.7.3_Android.apk",
+        "versionCode": 8070301,
+        "sha256": "86848720a53c382a03b97fec46f63c20c45922429e537aacdda024f4cea2bc8f",
+        "sameSigningIdentity": true,
+        "sameStorageOrigin": true
+      },
+      {
+        "file": "SalaryMate_v8.7.4_Android.apk",
+        "versionCode": 8070401,
+        "sha256": "92f6efb5388268eb821f135c0f8773d44d474bcabcaca82ea9b268793c30ab8c",
+        "sameSigningIdentity": true,
+        "sameStorageOrigin": true
+      }
+    ],
+    "emulator": {
+      "device": "Android 9 LDPlayer / Chrome WebView 124, 720x1280",
+      "changes": [
+        "exportInfo.exportedAt",
+        "stockPortfolio.marketData.autoRefresh",
+        "stockPortfolio.marketData.quoteEnabled",
+        "uiPreferences.companyFilter",
+        "updatedAt"
+      ],
+      "valuesCompared": 445,
+      "protectedValuesChanged": 0,
+      "fixtureValuesCompared": 50,
+      "counts": {
+        "schemaVersion": 1,
+        "appVersion": 1,
+        "companies": 102,
+        "records": 84,
+        "investmentRecords": 7,
+        "stockPortfolio": 121,
+        "overtimeLogs": 16,
+        "leaveRecords": 40,
+        "compTimeCredits": 0,
+        "compTimeSettlements": 0,
+        "yearEndEstimates": 27,
+        "salaryAdjustments": 0,
+        "overtimeCalculator": 25,
+        "hourlySettings": 6,
+        "sm79": 8,
+        "futureField": 1,
+        "marketSettings": 6
+      },
+      "retainedExistingDuplicates": true,
+      "beforeTransactions": 4,
+      "afterTransactions": 5,
+      "addedDividend": 111,
+      "annualEstimates": 3,
+      "afterRestart": true,
+      "sameSandbox": true,
+      "sameFirstInstall": true,
+      "syntheticData": true
+    },
+    "testReleaseUnitTest": {
+      "tests": 11,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    "testDebugUnitTest": {
+      "tests": 11,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    "lint": {
+      "errors": 0,
+      "warnings": 19,
+      "unchanged": true,
+      "types": {
+        "ObsoleteSdkInt": 1,
+        "UnusedResources": 12,
+        "IconDipSize": 1,
+        "IconDuplicatesConfig": 1,
+        "IconLocation": 1,
+        "UseKtx": 3
+      }
+    },
+    "instrumentation": 14,
+    "installedQuotes": {
+      "versionCode": 8070402,
+      "device": "Android 9, LDPlayer 720 × 1280",
+      "sha256": "fa47bb10a9b37f255f392c60fc6a60d6cb805d4d7113dd23307291a66305f172",
+      "installed": true,
+      "marketSynced": true,
+      "charts": [
+        {
+          "symbol": "6488",
+          "currency": "TWD",
+          "source": "TPEx 上櫃收盤日報",
+          "asOf": "2026-12-31",
+          "retrieved": 180,
+          "visible": 60,
+          "close": 604.0,
+          "ma20": 541.0,
+          "ma60": 670.1333
+        },
+        {
+          "symbol": "AAPL",
+          "currency": "USD",
+          "source": "Nasdaq 每日收盤",
+          "asOf": "2026-12-31",
+          "retrieved": 180,
+          "visible": 60,
+          "close": 337.33,
+          "ma20": 340.9055,
+          "ma60": 344.7971
+        },
+        {
+          "symbol": "0050",
+          "currency": "TWD",
+          "source": "TWSE 每日收盤",
+          "asOf": "2026-12-31",
+          "retrieved": 180,
+          "visible": 60,
+          "close": 90.9,
+          "ma20": 90.335,
+          "ma60": 98.2283
+        }
+      ],
+      "reinstalledFromSite": {
+        "passed": true,
+        "sameStorage": true,
+        "sameFirstInstall": true,
+        "updatedTimestampsOnly": true,
+        "changes": [
+          "exportInfo.exportedAt",
+          "stockPortfolio.assets.0.intradayCheckedAt",
+          "stockPortfolio.assets.0.navCheckedAt",
+          "stockPortfolio.assets.0.quoteCheckedAt",
+          "stockPortfolio.assets.1.quoteCheckedAt",
+          "stockPortfolio.assets.2.quoteCheckedAt",
+          "stockPortfolio.marketData.lastAttemptAt",
+          "stockPortfolio.marketData.lastSyncAt",
+          "updatedAt"
+        ],
+        "yearEndCount": 3,
+        "transactions": 5,
+        "companies": 2,
+        "payroll": 3,
+        "overtime": 2
+      }
+    }
+  },
+  "automation": {
+    "v790-test-core": {
+      "exitCode": 0
+    },
+    "v790-test-shifts": {
+      "exitCode": 0
+    },
+    "v790-test-forecast": {
+      "exitCode": 0
+    },
+    "v790-test-merge": {
+      "exitCode": 0
+    },
+    "v712-test-portfolio": {
+      "exitCode": 0
+    },
+    "v712-test-reminders": {
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "v800-test-finance": {
+      "tests": 7,
+      "pass": 7,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "v800-test-merge8": {
+      "tests": 5,
+      "pass": 5,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "v800-test-ocr": {
+      "tests": 7,
+      "pass": 7,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "v800-test-recovery": {
+      "tests": 11,
+      "pass": 11,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "v800-test-sync": {
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "v830-test-div": {
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "v830-test-invest": {
+      "tests": 16,
+      "pass": 16,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "v830-test-native": {
+      "tests": 17,
+      "pass": 17,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "v830-test-perf": {
+      "tests": 7,
+      "pass": 7,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "v830-test-switch": {
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "v870-test-alerts": {
+      "tests": 11,
+      "pass": 11,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "v870-test-allocation": {
+      "tests": 10,
+      "pass": 10,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "v870-test-brokers": {
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "v870-test-hub": {
+      "tests": 15,
+      "pass": 15,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "v871-test-annual871": {
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "v871-test-yearend": {
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "node874": {
+      "tests": 73,
+      "pass": 73,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "market-and-update": {
+      "tests": 117,
+      "pass": 116,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 1,
+      "todo": 0,
+      "reason": "Windows user could not create symbolic links. Run the same test without skips on macOS."
+    },
+    "legacy-desktop": {
+      "tests": 40,
+      "pass": 40,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "test-android-check": {
+      "tests": 44,
+      "pass": 44,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "test-legacy-desktop": {
+      "tests": 157,
+      "pass": 156,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 1,
+      "todo": 0,
+      "reason": "Windows user could not create symbolic links. Run the same test without skips on macOS."
+    },
+    "test-legacy-web": {
+      "tests": 47,
+      "pass": 47,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "test-ship-test": {
+      "tests": 185,
+      "pass": 185,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "hosted": {
+      "tests": 25,
+      "pass": 25,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  },
+  "suites": {
+    "core": [
+      "v790-test-core",
+      "v790-test-shifts",
+      "v790-test-forecast",
+      "v790-test-merge",
+      "v712-test-portfolio",
+      "v712-test-reminders",
+      "v800-test-finance",
+      "v800-test-merge8",
+      "v800-test-ocr",
+      "v800-test-recovery",
+      "v800-test-sync",
+      "v830-test-div",
+      "v830-test-invest",
+      "v830-test-native",
+      "v830-test-perf",
+      "v830-test-switch",
+      "v870-test-alerts",
+      "v870-test-allocation",
+      "v870-test-brokers",
+      "v870-test-hub",
+      "v871-test-annual871",
+      "v871-test-yearend",
+      "node874",
+      "market-and-update",
+      "legacy-desktop"
+    ],
+    "old2": [
+      "existing-web-all",
+      "existing-web-bonus",
+      "existing-web-annual",
+      "existing-web-history",
+      "existing-android-all",
+      "existing-android-bonus",
+      "existing-android-annual",
+      "existing-android-history"
+    ],
+    "signed-tests": [
+      "android-bridge",
+      "android-bridge532",
+      "migrate",
+      "legacy778",
+      "upgrade871",
+      "upgrade872",
+      "upgrade873",
+      "upgrade874"
+    ],
+    "recovery2": [
+      "win32-failover",
+      "darwin-failover",
+      "web-failover",
+      "file-failover",
+      "android-failover"
+    ],
+    "all-platform": [
+      "web-signals",
+      "web-quotes",
+      "web-history",
+      "web-functional",
+      "android-signals",
+      "android-quotes",
+      "android-history",
+      "android-functional",
+      "file-signals",
+      "file-quotes",
+      "file-history",
+      "file-functional",
+      "win32-signals",
+      "win32-quotes",
+      "win32-history",
+      "win32-functional",
+      "darwin-signals",
+      "darwin-quotes",
+      "darwin-history",
+      "darwin-functional",
+      "startup-web",
+      "startup-android",
+      "startup-file",
+      "startup-win32",
+      "startup-darwin"
+    ],
+    "ship-render": [
+      "win32-quotes",
+      "win32-history",
+      "win32-signals",
+      "win32-functional",
+      "darwin-quotes",
+      "darwin-history",
+      "darwin-signals",
+      "darwin-functional",
+      "startup-win32",
+      "startup-darwin"
+    ],
+    "layouts": [
+      "web-geometry",
+      "web-layout",
+      "file-geometry",
+      "file-layout",
+      "win32-geometry",
+      "win32-layout",
+      "darwin-geometry",
+      "darwin-layout",
+      "android-geometry",
+      "android-layout"
+    ]
+  },
+  "benchmark": {
+    "us20": {
+      "8.7.3": {
+        "ms": 303.54,
+        "calls": 21,
+        "ok": 20,
+        "maxActive": 5
+      },
+      "8.7.4": {
+        "ms": 136.55,
+        "calls": 21,
+        "ok": 20,
+        "maxActive": 5
+      },
+      "pct": 55
+    },
+    "shared": {
+      "8.7.3": {
+        "ms": 63.31,
+        "calls": 25,
+        "ok": 20,
+        "maxActive": 25
+      },
+      "8.7.4": {
+        "ms": 63.1,
+        "calls": 5,
+        "ok": 20,
+        "maxActive": 5
+      },
+      "pct": 0.3
+    },
+    "batch90": {
+      "8.7.3": {
+        "ms": 108.21,
+        "calls": 4,
+        "ok": 90,
+        "maxActive": 1
+      },
+      "8.7.4": {
+        "ms": 63.32,
+        "calls": 4,
+        "ok": 90,
+        "maxActive": 2
+      },
+      "pct": 41.5
+    },
+    "partial40": {
+      "8.7.3": {
+        "ms": 233.23,
+        "calls": 22,
+        "ok": 40,
+        "maxActive": 3
+      },
+      "8.7.4": {
+        "ms": 57.84,
+        "calls": 3,
+        "ok": 40,
+        "maxActive": 2
+      },
+      "pct": 75.2
+    }
+  },
+  "archive": {
+    "days": 180,
+    "securities": 1043,
+    "total": 182393,
+    "missing": 3900,
+    "ex": 1103,
+    "matching": 177314,
+    "latest": 1028,
+    "unavailable": [],
+    "independent": 720,
+    "milliseconds": 638
+  },
+  "releaseFiles": [
+    {
+      "name": "SalaryMate_v8.7.4_win_x64.exe",
+      "ext": "win_x64.exe",
+      "sha256": "6c6b1fa10946fd3f7e6cfd1b82c4adb6e6e49ae5891dd7bff77348f3fba3573d",
+      "bytes": 148555409,
+      "links": [
+        "https://github.com/sparcgx/SalaryMate/releases/download/v8.7.4-desktop.2/SalaryMate_v8.7.4_win_x64.exe"
+      ]
+    },
+    {
+      "name": "SalaryMate_v8.7.4_mac_arm64.dmg",
+      "ext": "mac_arm64.dmg",
+      "sha256": "2aa3c7344ebaf43fd48929782231213502e2f34a44942ecd1f49c60d3be0ffd8",
+      "bytes": 166109760,
+      "links": [
+        "https://github.com/sparcgx/SalaryMate/releases/download/v8.7.4-desktop.2/SalaryMate_v8.7.4_mac_arm64.dmg"
+      ]
+    },
+    {
+      "name": "SalaryMate_v8.7.4_Android_build2.apk",
+      "ext": "Android_build2.apk",
+      "sha256": "fa47bb10a9b37f255f392c60fc6a60d6cb805d4d7113dd23307291a66305f172",
+      "bytes": 31824389,
+      "links": [
+        "https://github.com/sparcgx/SalaryMate/releases/download/v8.7.4-android.2/SalaryMate_v8.7.4_Android_build2.apk",
+        "https://salarymate.sparcgx2420.chatgpt.site/downloads/SalaryMate_v8.7.4_Android_build2.apk"
+      ]
+    },
+    {
+      "name": "SalaryMate_v8.7.4_offline.html",
+      "ext": "offline.html",
+      "sha256": "b3dcfeffd9ac714d653c654005c95627ebdee0ba21a886677dee5f02b8f866d1",
+      "bytes": 11542715,
+      "links": [
+        "https://github.com/sparcgx/SalaryMate/releases/download/v8.7.4-desktop.2/SalaryMate_v8.7.4_offline.html",
+        "https://salarymate.sparcgx2420.chatgpt.site/releases/SalaryMate_v8.7.4.html"
+      ]
+    },
+    {
+      "name": "SalaryMate_v8.7.4_content.smupdate",
+      "ext": "content.smupdate",
+      "sha256": "67415cba99c06a66740b41e45cca6c16191827463bd32a0815adaa3b9eda1a52",
+      "bytes": 40232433,
+      "links": [
+        "https://github.com/sparcgx/SalaryMate/releases/download/v8.7.4-desktop.2/SalaryMate_v8.7.4_content.smupdate"
+      ]
+    },
+    {
+      "name": "SalaryMate_v8.7.4_content.json",
+      "ext": "content.json",
+      "sha256": "81dc5db7eaf095d0ad951f532a9832c19a1bfe8217716a8e3ce1edf7c5aa5d64",
+      "bytes": 489,
+      "links": [
+        "https://github.com/sparcgx/SalaryMate/releases/download/v8.7.4-desktop.2/SalaryMate_v8.7.4_content.json"
+      ]
+    }
+  ],
+  "siteTar": {
+    "sha256": "736176be38ea02f691267773de1754d541190fac699a076b68d95e34bd0975af",
+    "worker": "cf9adadeef96ef903f99138d4fb0c1d0c889476dd0c4a0d4d00d106849e816dc",
+    "size": 69816549,
+    "files": 116,
+    "verified": 115,
+    "host": "1cd11285067fcf1e9ba08fa46ec18fda86c80118cf76dd2d33fadfc79bf5365f"
+  },
+  "worker": {
+    "digest": "cf9adadeef96ef903f99138d4fb0c1d0c889476dd0c4a0d4d00d106849e816dc",
+    "actions": [
+      "entry and UI redirect",
+      "release identity",
+      "CSP",
+      "worker upgrade",
+      "exact APK and chunk failover",
+      "installation guide"
+    ],
+    "market": [
+      {
+        "symbol": "2330",
+        "rows": 180,
+        "legacy": 62,
+        "providerRequests": 10
+      },
+      {
+        "symbol": "0050",
+        "rows": 180,
+        "legacy": 62,
+        "providerRequests": 10
+      },
+      {
+        "symbol": "6488",
+        "rows": 180,
+        "legacy": 62,
+        "providerRequests": 0
+      },
+      {
+        "symbol": "5274",
+        "rows": 180,
+        "legacy": 62,
+        "providerRequests": 0
+      },
+      {
+        "symbol": "8069",
+        "rows": 180,
+        "legacy": 62,
+        "providerRequests": 0
+      },
+      {
+        "symbol": "00679B",
+        "rows": 180,
+        "legacy": 62,
+        "providerRequests": 0
+      }
+    ],
+    "android": [
+      [
+        "v8.7.4-build2",
+        "fa47bb10a9b37f255f392c60fc6a60d6cb805d4d7113dd23307291a66305f172"
+      ],
+      [
+        "v8.7.4",
+        "92f6efb5388268eb821f135c0f8773d44d474bcabcaca82ea9b268793c30ab8c"
+      ],
+      [
+        "v8.7.3",
+        "86848720a53c382a03b97fec46f63c20c45922429e537aacdda024f4cea2bc8f"
+      ],
+      [
+        "v8.7.2",
+        "0a06c1cb27f4a4e9ac4932a8813438a7a3c7a86852c4fb0df619c7b3813cd37f"
+      ],
+      [
+        "v8.7.1-build2",
+        "a95b73b6248abe6f6ac87eadeea35ee640bdb891bd6a1cc3e0d976684c8fe3d7"
+      ],
+      [
+        "v8.7.1",
+        "661caeb3ccceac69482ab312514ea93534ad657eb6f456ddf7be7be4cbc1cbc3"
+      ],
+      [
+        "v7.7.8-build2",
+        "3320f22f65bbb4714a50c33e2d06684f6db21c23aca1f7dc010f32d6fa72bd4d"
+      ],
+      [
+        "v5.3.2",
+        "628e131eca4dddbe4d77dddd6faa0bc62f94ac62bfa6eb08608f737ca1786d85"
+      ],
+      [
+        "v5.0.0",
+        "fb2abe5c70e5e3672a0ea7d12549ab45b4e6a4325fbbe390e0c8b421c74601b9"
+      ]
+    ],
+    "archives": [
+      [
+        "8.7.0",
+        "f943343a2c2e746a6ff765ab7f92c20134ed8e74735700e9134938007dd52173"
+      ],
+      [
+        "8.7.1",
+        "6f4821fdaebc30dae5c3d275b282e6b720695a23da68d153382d348576f452df"
+      ],
+      [
+        "8.7.2",
+        "374855f064d6494754c4292eee758104141ea9a8e3ae943d1107705036086d58"
+      ],
+      [
+        "8.7.3",
+        "0851bbb84eb9eb1e85e5c19a0a6d59850263164079db78f00255f5dee646b47a"
+      ],
+      [
+        "8.7.4",
+        "b3dcfeffd9ac714d653c654005c95627ebdee0ba21a886677dee5f02b8f866d1"
+      ]
+    ],
+    "passed": true
+  },
+  "routes": {
+    "worker": "cf9adadeef96ef903f99138d4fb0c1d0c889476dd0c4a0d4d00d106849e816dc",
+    "checks": [
+      {
+        "path": "/dev/v5.0.0-dev.2/pwa-871.js",
+        "bytes": 519,
+        "sha256": "635dd8ad0b3e70106b12ef404afbd7c717a1c818f8de9ec157a3ed4de3e855b6",
+        "equal": true
+      },
+      {
+        "path": "/dev/v5.0.0-dev.2/pwa-872.js",
+        "bytes": 519,
+        "sha256": "635dd8ad0b3e70106b12ef404afbd7c717a1c818f8de9ec157a3ed4de3e855b6",
+        "equal": true
+      },
+      {
+        "path": "/dev/v5.0.0-dev.2/pwa-873.js",
+        "bytes": 519,
+        "sha256": "635dd8ad0b3e70106b12ef404afbd7c717a1c818f8de9ec157a3ed4de3e855b6",
+        "equal": true
+      },
+      {
+        "path": "/dev/v5.0.0-dev.2/pwa-874.js",
+        "bytes": 519,
+        "sha256": "635dd8ad0b3e70106b12ef404afbd7c717a1c818f8de9ec157a3ed4de3e855b6",
+        "equal": true
+      },
+      {
+        "path": "/dev/v5.0.0-dev.2/manifest.webmanifest",
+        "bytes": 361,
+        "sha256": "b12d8ae1d8940e16e0c47b57f263ac2527ece7ac538a180a3865140a548f911e",
+        "equal": true
+      },
+      {
+        "path": "/dev/v5.0.0-dev.2/sw.js",
+        "bytes": 6581,
+        "sha256": "1e72651a6b3ce1b3a4388ebeb7aa305c231a3aaea27248ffd3f9b8cc1a78edcb",
+        "equal": true
+      },
+      {
+        "path": "/dev/v5.0.0-dev.2/icons/icon-192.png",
+        "bytes": 7483,
+        "sha256": "4688c9f2e1db290be5a7f377075e7cced909546a09ba3b95a729bee74c6b950d",
+        "equal": true
+      },
+      {
+        "path": "/dev/v5.0.0-dev.2/icons/icon-512.png",
+        "bytes": 25021,
+        "sha256": "c7513317fff6a936f67b2fbed768da55d65d771349bbe250baa9066f0d0457b8",
+        "equal": true
+      },
+      {
+        "path": "/downloads/android/release.json",
+        "bytes": 2528,
+        "sha256": "b3ffecb6429dc5834b1a894b1542d945604da9d72e9e3ae3ce3e5066b2ba1a3a",
+        "equal": true
+      },
+      {
+        "path": "/downloads/android/SHA256SUMS.txt",
+        "bytes": 103,
+        "sha256": "1f2019c87dbd1f174f1e9fd20867bf955c6b72e3cef1b4482168c59e0da39ca4",
+        "equal": true
+      },
+      {
+        "path": "/downloads/android/sm_payslip.png",
+        "bytes": 991834,
+        "sha256": "108347bfc56fd75ea01f597495d811e648dd566c5fdbf0ff9dc0fb4a5356e4e9",
+        "equal": true
+      }
+    ],
+    "published": true,
+    "views": [
+      5,
+      6,
+      7
+    ],
+    "redirectsMatched": true
+  },
+  "market": [
+    {
+      "symbol": "0050",
+      "market": "TW",
+      "source": "TWSE 每日收盤",
+      "currency": "TWD",
+      "provider": "https://www.twse.com.tw/zh/trading/historical/stock-day.html",
+      "expected": "2026-12-31",
+      "asOf": "2026-12-31",
+      "rows": 180,
+      "partial": false,
+      "observations": 180,
+      "changes": 1,
+      "gaps": 0,
+      "status": "ready",
+      "issues": [],
+      "compared": 15,
+      "metrics": {
+        "price": 90.9,
+        "sma20": 90.33500000000001,
+        "sma60": 98.2283333333333,
+        "rsi": 48.35903610518826,
+        "volatility": 43.14535723262935,
+        "change1": -0.6557377049180246,
+        "change5": 4.422745548535345,
+        "change20": -6.5775950668036876,
+        "change60": -19.414893617021267,
+        "distance20": 0.6254497149499105,
+        "distance60": -7.460508678758638,
+        "maxDrawdown": -27.510729613733908,
+        "currentDrawdown": -21.97424892703862,
+        "peakDate": "2026-10-06",
+        "troughDate": "2026-11-20",
+        "highDate": "2026-10-06",
+        "high": 116.5,
+        "slope": -1.4213613422452531,
+        "spread": -8.035699136365903
+      }
+    },
+    {
+      "symbol": "2330",
+      "market": "TW",
+      "source": "TWSE 每日收盤",
+      "currency": "TWD",
+      "provider": "https://www.twse.com.tw/zh/trading/historical/stock-day.html",
+      "expected": "2026-12-31",
+      "asOf": "2026-12-31",
+      "rows": 180,
+      "partial": false,
+      "observations": 180,
+      "changes": 3,
+      "gaps": 0,
+      "status": "ready",
+      "issues": [],
+      "compared": 15,
+      "metrics": {
+        "price": 2150,
+        "sma20": 2124,
+        "sma60": 2258.75,
+        "rsi": 49.76428495949252,
+        "volatility": 40.65394536714637,
+        "change1": -1.1494252873563204,
+        "change5": 4.1162227602905554,
+        "change20": -6.926406926406925,
+        "change60": -14.000000000000002,
+        "distance20": 1.2241054613935987,
+        "distance60": -4.814609850581075,
+        "maxDrawdown": -22.630560928433276,
+        "currentDrawdown": -16.82785299806576,
+        "peakDate": "2026-10-06",
+        "troughDate": "2026-11-20",
+        "highDate": "2026-10-06",
+        "high": 2585,
+        "slope": -1.1403304631138034,
+        "spread": -5.965688987271722
+      }
+    },
+    {
+      "symbol": "6488",
+      "market": "TW",
+      "source": "TPEx 上櫃收盤日報",
+      "currency": "TWD",
+      "provider": "https://data.gov.tw/dataset/11371",
+      "expected": "2026-12-31",
+      "asOf": "2026-12-31",
+      "rows": 180,
+      "partial": false,
+      "observations": 180,
+      "changes": 2,
+      "gaps": 0,
+      "status": "ready",
+      "issues": [],
+      "compared": 15,
+      "metrics": {
+        "price": 604,
+        "sma20": 541,
+        "sma60": 670.1333333333333,
+        "rsi": 56.03135396485317,
+        "volatility": 83.21598145288495,
+        "change1": 5.779334500875666,
+        "change5": 17.054263565891482,
+        "change20": 6.90265486725663,
+        "change60": -49.2436974789916,
+        "distance20": 11.645101663585944,
+        "distance60": -9.86868284918424,
+        "maxDrawdown": -63.66255144032922,
+        "currentDrawdown": -50.288065843621396,
+        "peakDate": "2026-10-07",
+        "troughDate": "2026-11-20",
+        "highDate": "2026-10-07",
+        "high": 1215,
+        "slope": 0.3245248029670744,
+        "spread": -19.269797055312377
+      }
+    },
+    {
+      "symbol": "8069",
+      "market": "TW",
+      "source": "TPEx 上櫃收盤日報",
+      "currency": "TWD",
+      "provider": "https://data.gov.tw/dataset/11371",
+      "expected": "2026-12-31",
+      "asOf": "2026-12-31",
+      "rows": 180,
+      "partial": false,
+      "observations": 180,
+      "changes": 1,
+      "gaps": 0,
+      "status": "ready",
+      "issues": [],
+      "compared": 15,
+      "metrics": {
+        "price": 149.5,
+        "sma20": 137.675,
+        "sma60": 140.6,
+        "rsi": 60.18740187870189,
+        "volatility": 54.5776720253103,
+        "change1": 1.7006802721088343,
+        "change5": 4.545454545454541,
+        "change20": 21.54471544715446,
+        "change60": 4.181184668989557,
+        "distance20": 8.589068458325766,
+        "distance60": 6.330014224751079,
+        "maxDrawdown": -24.20382165605095,
+        "currentDrawdown": -4.777070063694266,
+        "peakDate": "2026-10-19",
+        "troughDate": "2026-12-07",
+        "highDate": "2026-10-19",
+        "high": 157,
+        "slope": 4.279492520355999,
+        "spread": -2.0803698435277296
+      }
+    },
+    {
+      "symbol": "5274",
+      "market": "TW",
+      "source": "TPEx 上櫃收盤日報",
+      "currency": "TWD",
+      "provider": "https://data.gov.tw/dataset/11371",
+      "expected": "2026-12-31",
+      "asOf": "2026-12-31",
+      "rows": 180,
+      "partial": false,
+      "observations": 121,
+      "changes": 2,
+      "gaps": 0,
+      "status": "ready",
+      "issues": [],
+      "compared": 15,
+      "metrics": {
+        "price": 9915,
+        "sma20": 11082.5,
+        "sma60": 12744.583333333334,
+        "rsi": 42.06925243256601,
+        "volatility": 98.83155512810391,
+        "change1": 1.9537275064267279,
+        "change5": -6.638418079096042,
+        "change20": -11.19570085087327,
+        "change60": -47.37261146496815,
+        "distance20": -10.53462666365892,
+        "distance60": -22.20224278288162,
+        "maxDrawdown": -59.73360655737705,
+        "currentDrawdown": -49.205942622950815,
+        "peakDate": "2026-10-05",
+        "troughDate": "2026-11-20",
+        "highDate": "2026-10-05",
+        "high": 19520,
+        "slope": -1.3376065522690328,
+        "spread": -13.041488213947105
+      }
+    },
+    {
+      "symbol": "00679B",
+      "market": "TW",
+      "source": "TPEx 上櫃收盤日報",
+      "currency": "TWD",
+      "provider": "https://data.gov.tw/dataset/11371",
+      "expected": "2026-12-31",
+      "asOf": "2026-12-31",
+      "rows": 180,
+      "partial": false,
+      "observations": 180,
+      "changes": 3,
+      "gaps": 0,
+      "status": "ready",
+      "issues": [],
+      "compared": 15,
+      "metrics": {
+        "price": 25.9,
+        "sma20": 26.389999999999997,
+        "sma60": 26.13183333333333,
+        "rsi": 35.808105988871105,
+        "volatility": 8.396531730387027,
+        "change1": -0.6520905255082532,
+        "change5": -1.4084507042253613,
+        "change20": -0.5376344086021501,
+        "change60": 5.241771637545711,
+        "distance20": -1.8567639257294322,
+        "distance60": -0.8871682685868354,
+        "maxDrawdown": -4.038532789922189,
+        "currentDrawdown": -4.038532789922189,
+        "peakDate": "2026-11-05",
+        "troughDate": "2026-12-31",
+        "highDate": "2026-11-05",
+        "high": 26.99,
+        "slope": -0.23061509961819215,
+        "spread": 0.9879393587642227
+      }
+    },
+    {
+      "symbol": "AAPL",
+      "market": "US",
+      "source": "Nasdaq 每日收盤",
+      "currency": "USD",
+      "provider": "https://www.nasdaq.com/market-activity/stocks/aapl/historical",
+      "expected": "2026-12-31",
+      "asOf": "2026-12-31",
+      "rows": 180,
+      "partial": false,
+      "observations": 180,
+      "changes": 0,
+      "gaps": 0,
+      "status": "ready",
+      "issues": [],
+      "compared": 15,
+      "metrics": {
+        "price": 337.33,
+        "sma20": 340.9055,
+        "sma60": 344.79708333333326,
+        "rsi": 44.08327439335628,
+        "volatility": 20.588212509626967,
+        "change1": -0.7794576151538446,
+        "change5": -1.489355488713029,
+        "change20": -3.880894714346772,
+        "change60": 1.1090129784491864,
+        "distance20": -1.048824380950153,
+        "distance60": -2.165645736079058,
+        "maxDrawdown": -8.916717799966534,
+        "currentDrawdown": -5.9156579461148056,
+        "peakDate": "2026-11-27",
+        "troughDate": "2026-12-16",
+        "highDate": "2026-11-27",
+        "high": 358.54,
+        "slope": -0.8740620770169127,
+        "spread": -1.1286590059612078
+      }
+    },
+    {
+      "symbol": "QQQ",
+      "market": "US",
+      "source": "Nasdaq 每日收盤",
+      "currency": "USD",
+      "provider": "https://www.nasdaq.com/market-activity/etf/qqq/historical",
+      "expected": "2026-12-31",
+      "asOf": "2026-12-31",
+      "rows": 180,
+      "partial": false,
+      "observations": 180,
+      "changes": 0,
+      "gaps": 0,
+      "status": "ready",
+      "issues": [],
+      "compared": 15,
+      "metrics": {
+        "price": 662.52,
+        "sma20": 659.0350000000001,
+        "sma60": 680.0463333333331,
+        "rsi": 48.94024194893767,
+        "volatility": 27.566567172735763,
+        "change1": -1.0617803861834196,
+        "change5": -2.1764167380326604,
+        "change20": -0.5613424188755101,
+        "change60": -12.787299581391675,
+        "distance20": 0.5288034778122341,
+        "distance60": -2.577226355655149,
+        "maxDrawdown": -19.700948886806646,
+        "currentDrawdown": -12.56516173307115,
+        "peakDate": "2026-10-07",
+        "troughDate": "2026-11-20",
+        "highDate": "2026-10-07",
+        "high": 757.73,
+        "slope": 0.6647491992307852,
+        "spread": -3.089691437691211
+      }
+    }
+  ],
+  "standaloneMarket": {
+    "sha256": "67415cba99c06a66740b41e45cca6c16191827463bd32a0815adaa3b9eda1a52",
+    "tag": "v8.7.4-desktop.2",
+    "sameAPI": [
+      "api/dividend-market.mjs",
+      "api/fx-observations.json",
+      "api/fx-snapshot.mjs",
+      "api/hosted-history-873.mjs",
+      "api/intraday-nav.mjs",
+      "api/market-hours.mjs",
+      "api/market-reader-874.mjs",
+      "api/price-history.mjs",
+      "api/reference-api.mjs",
+      "api/stock-market.mjs",
+      "api/tpex-archive-874.mjs",
+      "api/tpex-history-874.mjs",
+      "api/twse-close.mjs"
+    ],
+    "checked": [
+      {
+        "symbol": "6488",
+        "rows": 180,
+        "source": "TPEx 上櫃收盤日報",
+        "asOf": "2026-12-31",
+        "matched": 15,
+        "elapsed": 3
+      },
+      {
+        "symbol": "5274",
+        "rows": 180,
+        "source": "TPEx 上櫃收盤日報",
+        "asOf": "2026-12-31",
+        "matched": 15,
+        "elapsed": 1
+      },
+      {
+        "symbol": "8069",
+        "rows": 180,
+        "source": "TPEx 上櫃收盤日報",
+        "asOf": "2026-12-31",
+        "matched": 15,
+        "elapsed": 1
+      },
+      {
+        "symbol": "00679B",
+        "rows": 180,
+        "source": "TPEx 上櫃收盤日報",
+        "asOf": "2026-12-31",
+        "matched": 15,
+        "elapsed": 1
+      },
+      {
+        "symbol": "2330",
+        "rows": 180,
+        "source": "TWSE 每日收盤",
+        "asOf": "2026-12-31",
+        "matched": 15,
+        "elapsed": 922
+      },
+      {
+        "symbol": "0050",
+        "rows": 180,
+        "source": "TWSE 每日收盤",
+        "asOf": "2026-12-31",
+        "matched": 15,
+        "elapsed": 28
+      },
+      {
+        "symbol": "AAPL",
+        "rows": 180,
+        "source": "Nasdaq 每日收盤",
+        "asOf": "2026-12-31",
+        "matched": 15,
+        "elapsed": 25
+      },
+      {
+        "symbol": "QQQ",
+        "rows": 180,
+        "source": "Nasdaq 每日收盤",
+        "asOf": "2026-12-31",
+        "matched": 15,
+        "elapsed": 27
+      }
+    ],
+    "passed": true
+  },
+  "measurements": {
+    "before": {
+      "times": [
+        "2027-01-01T23:08:50+00:00",
+        "2027-01-01T23:12:31+00:00",
+        "2027-01-01T23:15:37+00:00",
+        "2027-01-01T23:24:24+00:00",
+        "2027-01-01T23:30:33+00:00"
+      ],
+      "groups": {
+        "quotes-TW": {
+          "attempts": 5,
+          "success": 5,
+          "http": {
+            "200": 5
+          },
+          "times": {
+            "n": 5,
+            "ms": [
+              1946,
+              1286,
+              1578,
+              933,
+              884
+            ],
+            "median": 1286,
+            "min": 884,
+            "max": 1946
+          },
+          "successMedian": 1286
+        },
+        "quotes-US": {
+          "attempts": 5,
+          "success": 5,
+          "http": {
+            "200": 5
+          },
+          "times": {
+            "n": 5,
+            "ms": [
+              867,
+              382,
+              393,
+              423,
+              164
+            ],
+            "median": 393,
+            "min": 164,
+            "max": 867
+          },
+          "successMedian": 393
+        },
+        "quotes-mixed": {
+          "attempts": 5,
+          "success": 5,
+          "http": {
+            "200": 5
+          },
+          "times": {
+            "n": 5,
+            "ms": [
+              965,
+              853,
+              957,
+              1882,
+              885
+            ],
+            "median": 957,
+            "min": 853,
+            "max": 1882
+          },
+          "successMedian": 957
+        },
+        "OTC": {
+          "attempts": 15,
+          "success": 0,
+          "http": {
+            "503": 15
+          },
+          "times": {
+            "n": 15,
+            "ms": [
+              1078,
+              1114,
+              1180,
+              189,
+              261,
+              191,
+              202,
+              115,
+              131,
+              1172,
+              887,
+              961,
+              858,
+              1260,
+              1395
+            ],
+            "median": 887,
+            "min": 115,
+            "max": 1395
+          },
+          "successMedian": null
+        },
+        "TWSE": {
+          "attempts": 10,
+          "success": 10,
+          "http": {
+            "200": 10
+          },
+          "times": {
+            "n": 10,
+            "ms": [
+              189,
+              115,
+              93,
+              1081,
+              327,
+              72,
+              266,
+              116,
+              69,
+              60
+            ],
+            "median": 115.5,
+            "min": 60,
+            "max": 1081
+          },
+          "successMedian": 115.5
+        },
+        "US": {
+          "attempts": 10,
+          "success": 10,
+          "http": {
+            "200": 10
+          },
+          "times": {
+            "n": 10,
+            "ms": [
+              363,
+              644,
+              74,
+              101,
+              80,
+              75,
+              117,
+              118,
+              62,
+              127
+            ],
+            "median": 109.0,
+            "min": 62,
+            "max": 644
+          },
+          "successMedian": 109.0
+        }
+      },
+      "historyMs": {
+        "6488": [
+          1078,
+          189,
+          202,
+          1172,
+          858
+        ],
+        "5274": [
+          1114,
+          261,
+          115,
+          887,
+          1260
+        ],
+        "8069": [
+          1180,
+          191,
+          131,
+          961,
+          1395
+        ],
+        "2330": [
+          189,
+          93,
+          327,
+          266,
+          69
+        ],
+        "0050": [
+          115,
+          1081,
+          72,
+          116,
+          60
+        ],
+        "AAPL": [
+          363,
+          74,
+          80,
+          117,
+          62
+        ],
+        "QQQ": [
+          644,
+          101,
+          75,
+          118,
+          127
+        ]
+      },
+      "verifiedQuotes": 60,
+      "priceRequests": 15,
+      "fx": 10,
+      "etfNAV": 10,
+      "matchedSeries": 20,
+      "matchedRows": 3600
+    },
+    "after": {
+      "times": [
+        "2027-01-02T02:04:52+00:00",
+        "2027-01-02T02:06:03+00:00",
+        "2027-01-02T02:07:20+00:00",
+        "2027-01-02T02:08:31+00:00",
+        "2027-01-02T02:09:48+00:00"
+      ],
+      "groups": {
+        "quotes-TW": {
+          "attempts": 5,
+          "success": 5,
+          "http": {
+            "200": 5
+          },
+          "times": {
+            "n": 5,
+            "ms": [
+              314,
+              454,
+              400,
+              146,
+              342
+            ],
+            "median": 342,
+            "min": 146,
+            "max": 454
+          },
+          "successMedian": 342
+        },
+        "quotes-US": {
+          "attempts": 5,
+          "success": 5,
+          "http": {
+            "200": 5
+          },
+          "times": {
+            "n": 5,
+            "ms": [
+              267,
+              88,
+              328,
+              74,
+              193
+            ],
+            "median": 193,
+            "min": 74,
+            "max": 328
+          },
+          "successMedian": 193
+        },
+        "quotes-mixed": {
+          "attempts": 5,
+          "success": 5,
+          "http": {
+            "200": 5
+          },
+          "times": {
+            "n": 5,
+            "ms": [
+              370,
+              456,
+              275,
+              353,
+              143
+            ],
+            "median": 353,
+            "min": 143,
+            "max": 456
+          },
+          "successMedian": 353
+        },
+        "OTC": {
+          "attempts": 15,
+          "success": 15,
+          "http": {
+            "200": 15
+          },
+          "times": {
+            "n": 15,
+            "ms": [
+              76,
+              700,
+              115,
+              73,
+              78,
+              78,
+              83,
+              94,
+              67,
+              90,
+              139,
+              76,
+              111,
+              78,
+              83
+            ],
+            "median": 83,
+            "min": 67,
+            "max": 700
+          },
+          "successMedian": 83
+        },
+        "TWSE": {
+          "attempts": 10,
+          "success": 10,
+          "http": {
+            "200": 10
+          },
+          "times": {
+            "n": 10,
+            "ms": [
+              278,
+              408,
+              217,
+              249,
+              117,
+              168,
+              197,
+              98,
+              195,
+              115
+            ],
+            "median": 196.0,
+            "min": 98,
+            "max": 408
+          },
+          "successMedian": 196.0
+        },
+        "US": {
+          "attempts": 10,
+          "success": 10,
+          "http": {
+            "200": 10
+          },
+          "times": {
+            "n": 10,
+            "ms": [
+              145,
+              126,
+              81,
+              419,
+              130,
+              121,
+              152,
+              118,
+              95,
+              76
+            ],
+            "median": 123.5,
+            "min": 76,
+            "max": 419
+          },
+          "successMedian": 123.5
+        }
+      },
+      "historyMs": {
+        "6488": [
+          76,
+          73,
+          83,
+          90,
+          111
+        ],
+        "5274": [
+          700,
+          78,
+          94,
+          139,
+          78
+        ],
+        "8069": [
+          115,
+          78,
+          67,
+          76,
+          83
+        ],
+        "2330": [
+          278,
+          217,
+          117,
+          197,
+          195
+        ],
+        "0050": [
+          408,
+          249,
+          168,
+          98,
+          115
+        ],
+        "AAPL": [
+          145,
+          81,
+          130,
+          152,
+          95
+        ],
+        "QQQ": [
+          126,
+          419,
+          121,
+          118,
+          76
+        ]
+      },
+      "verifiedQuotes": 60,
+      "priceRequests": 15,
+      "fx": 10,
+      "etfNAV": 10,
+      "matchedSeries": 35,
+      "matchedRows": 6300
+    },
+    "summary": {
+      "quotes-TW": {
+        "old": 1286,
+        "now": 342,
+        "reductionPct": 73.4
+      },
+      "quotes-US": {
+        "old": 393,
+        "now": 193,
+        "reductionPct": 50.9
+      },
+      "quotes-mixed": {
+        "old": 957,
+        "now": 353,
+        "reductionPct": 63.1
+      },
+      "OTC": {
+        "old": null,
+        "now": 83,
+        "reductionPct": null
+      },
+      "TWSE": {
+        "old": 115.5,
+        "now": 196.0,
+        "reductionPct": -69.7
+      },
+      "US": {
+        "old": 109.0,
+        "now": 123.5,
+        "reductionPct": -13.3
+      }
+    },
+    "expected": {
+      "AAPL": {
+        "price": 337.33,
+        "date": "2026-12-31",
+        "currency": "USD"
+      },
+      "QQQ": {
+        "price": 662.52,
+        "date": "2026-12-31",
+        "currency": "USD"
+      },
+      "0050": {
+        "price": 90.9,
+        "date": "2026-12-31",
+        "currency": "TWD"
+      },
+      "2330": {
+        "price": 2150,
+        "date": "2026-12-31",
+        "currency": "TWD"
+      },
+      "6488": {
+        "price": 604,
+        "date": "2026-12-31",
+        "currency": "TWD"
+      },
+      "5274": {
+        "price": 9915,
+        "date": "2026-12-31",
+        "currency": "TWD"
+      },
+      "8069": {
+        "price": 149.5,
+        "date": "2026-12-31",
+        "currency": "TWD"
+      }
+    },
+    "extra": [
+      {
+        "key": "sessions",
+        "status": 200,
+        "ms": 112,
+        "rows": 0
+      },
+      {
+        "key": "lookup-6488",
+        "status": 200,
+        "ms": 1823,
+        "rows": 0
+      },
+      {
+        "key": "lookup-AAPL",
+        "status": 200,
+        "ms": 107,
+        "rows": 0
+      },
+      {
+        "key": "hist-short",
+        "status": 200,
+        "ms": 76,
+        "rows": 62
+      }
+    ],
+    "desktopRequestsMs": [
+      307,
+      3
+    ],
+    "OTC": "6488,5274,8069",
+    "asOf": "2026-12-31",
+    "passed": true
+  },
+  "twseSerial": {
+    "start": "2027-01-02T02:10:16+00:00",
+    "results": [
+      {
+        "symbol": "0050",
+        "ms": 103,
+        "connectionMS": 37,
+        "ttfbExclSetup": 65,
+        "newConnections": 1,
+        "rows": 180,
+        "status": 200
+      },
+      {
+        "symbol": "2330",
+        "ms": 350,
+        "connectionMS": 0,
+        "ttfbExclSetup": 349,
+        "newConnections": 0,
+        "rows": 180,
+        "status": 200
+      },
+      {
+        "symbol": "2330",
+        "ms": 59,
+        "connectionMS": 0,
+        "ttfbExclSetup": 57,
+        "newConnections": 0,
+        "rows": 180,
+        "status": 200
+      },
+      {
+        "symbol": "0050",
+        "ms": 60,
+        "connectionMS": 0,
+        "ttfbExclSetup": 59,
+        "newConnections": 0,
+        "rows": 180,
+        "status": 200
+      },
+      {
+        "symbol": "0050",
+        "ms": 60,
+        "connectionMS": 0,
+        "ttfbExclSetup": 60,
+        "newConnections": 0,
+        "rows": 180,
+        "status": 200
+      },
+      {
+        "symbol": "2330",
+        "ms": 133,
+        "connectionMS": 0,
+        "ttfbExclSetup": 131,
+        "newConnections": 0,
+        "rows": 180,
+        "status": 200
+      },
+      {
+        "symbol": "2330",
+        "ms": 145,
+        "connectionMS": 0,
+        "ttfbExclSetup": 144,
+        "newConnections": 0,
+        "rows": 180,
+        "status": 200
+      },
+      {
+        "symbol": "0050",
+        "ms": 109,
+        "connectionMS": 0,
+        "ttfbExclSetup": 108,
+        "newConnections": 0,
+        "rows": 180,
+        "status": 200
+      },
+      {
+        "symbol": "0050",
+        "ms": 73,
+        "connectionMS": 0,
+        "ttfbExclSetup": 72,
+        "newConnections": 0,
+        "rows": 180,
+        "status": 200
+      },
+      {
+        "symbol": "2330",
+        "ms": 57,
+        "connectionMS": 0,
+        "ttfbExclSetup": 56,
+        "newConnections": 0,
+        "rows": 180,
+        "status": 200
+      },
+      {
+        "symbol": "2330",
+        "ms": 58,
+        "connectionMS": 0,
+        "ttfbExclSetup": 56,
+        "newConnections": 0,
+        "rows": 180,
+        "status": 200
+      },
+      {
+        "symbol": "0050",
+        "ms": 54,
+        "connectionMS": 0,
+        "ttfbExclSetup": 54,
+        "newConnections": 0,
+        "rows": 180,
+        "status": 200
+      }
+    ],
+    "medianBySymbol": {
+      "0050": 66.5,
+      "2330": 96.0
+    }
+  },
+  "twseFresh": {
+    "start": "2027-01-02T02:11:29+00:00",
+    "results": [
+      {
+        "symbol": "0050",
+        "ms": 103,
+        "connectionMS": 30,
+        "ttfbExclSetup": 73,
+        "newConnections": 1,
+        "rows": 180,
+        "status": 200
+      },
+      {
+        "symbol": "2330",
+        "ms": 101,
+        "connectionMS": 32,
+        "ttfbExclSetup": 69,
+        "newConnections": 1,
+        "rows": 180,
+        "status": 200
+      },
+      {
+        "symbol": "2330",
+        "ms": 92,
+        "connectionMS": 35,
+        "ttfbExclSetup": 56,
+        "newConnections": 1,
+        "rows": 180,
+        "status": 200
+      },
+      {
+        "symbol": "0050",
+        "ms": 69,
+        "connectionMS": 33,
+        "ttfbExclSetup": 36,
+        "newConnections": 1,
+        "rows": 180,
+        "status": 200
+      },
+      {
+        "symbol": "0050",
+        "ms": 269,
+        "connectionMS": 32,
+        "ttfbExclSetup": 235,
+        "newConnections": 1,
+        "rows": 180,
+        "status": 200
+      },
+      {
+        "symbol": "2330",
+        "ms": 90,
+        "connectionMS": 37,
+        "ttfbExclSetup": 53,
+        "newConnections": 1,
+        "rows": 180,
+        "status": 200
+      },
+      {
+        "symbol": "2330",
+        "ms": 173,
+        "connectionMS": 38,
+        "ttfbExclSetup": 135,
+        "newConnections": 1,
+        "rows": 180,
+        "status": 200
+      },
+      {
+        "symbol": "0050",
+        "ms": 371,
+        "connectionMS": 36,
+        "ttfbExclSetup": 333,
+        "newConnections": 1,
+        "rows": 180,
+        "status": 200
+      },
+      {
+        "symbol": "0050",
+        "ms": 105,
+        "connectionMS": 30,
+        "ttfbExclSetup": 75,
+        "newConnections": 1,
+        "rows": 180,
+        "status": 200
+      },
+      {
+        "symbol": "2330",
+        "ms": 92,
+        "connectionMS": 48,
+        "ttfbExclSetup": 42,
+        "newConnections": 1,
+        "rows": 180,
+        "status": 200
+      },
+      {
+        "symbol": "2330",
+        "ms": 94,
+        "connectionMS": 34,
+        "ttfbExclSetup": 59,
+        "newConnections": 1,
+        "rows": 180,
+        "status": 200
+      },
+      {
+        "symbol": "0050",
+        "ms": 84,
+        "connectionMS": 35,
+        "ttfbExclSetup": 48,
+        "newConnections": 1,
+        "rows": 180,
+        "status": 200
+      }
+    ],
+    "medianBySymbol": {
+      "0050": 104.0,
+      "2330": 93.0
+    }
+  },
+  "usSerial": {
+    "start": "2027-01-02T02:11:01+00:00",
+    "results": [
+      {
+        "symbol": "AAPL",
+        "ms": 99,
+        "connectionMS": 37,
+        "ttfbExclSetup": 60,
+        "newConnections": 1,
+        "rows": 180,
+        "status": 200
+      },
+      {
+        "symbol": "QQQ",
+        "ms": 100,
+        "connectionMS": 0,
+        "ttfbExclSetup": 98,
+        "newConnections": 0,
+        "rows": 180,
+        "status": 200
+      },
+      {
+        "symbol": "QQQ",
+        "ms": 203,
+        "connectionMS": 0,
+        "ttfbExclSetup": 200,
+        "newConnections": 0,
+        "rows": 180,
+        "status": 200
+      },
+      {
+        "symbol": "AAPL",
+        "ms": 175,
+        "connectionMS": 1,
+        "ttfbExclSetup": 173,
+        "newConnections": 0,
+        "rows": 180,
+        "status": 200
+      },
+      {
+        "symbol": "AAPL",
+        "ms": 50,
+        "connectionMS": 0,
+        "ttfbExclSetup": 48,
+        "newConnections": 0,
+        "rows": 180,
+        "status": 200
+      },
+      {
+        "symbol": "QQQ",
+        "ms": 62,
+        "connectionMS": 0,
+        "ttfbExclSetup": 61,
+        "newConnections": 0,
+        "rows": 180,
+        "status": 200
+      },
+      {
+        "symbol": "QQQ",
+        "ms": 63,
+        "connectionMS": 0,
+        "ttfbExclSetup": 63,
+        "newConnections": 0,
+        "rows": 180,
+        "status": 200
+      },
+      {
+        "symbol": "AAPL",
+        "ms": 66,
+        "connectionMS": 0,
+        "ttfbExclSetup": 64,
+        "newConnections": 0,
+        "rows": 180,
+        "status": 200
+      },
+      {
+        "symbol": "AAPL",
+        "ms": 549,
+        "connectionMS": 0,
+        "ttfbExclSetup": 546,
+        "newConnections": 0,
+        "rows": 180,
+        "status": 200
+      },
+      {
+        "symbol": "QQQ",
+        "ms": 122,
+        "connectionMS": 0,
+        "ttfbExclSetup": 120,
+        "newConnections": 0,
+        "rows": 180,
+        "status": 200
+      },
+      {
+        "symbol": "QQQ",
+        "ms": 91,
+        "connectionMS": 0,
+        "ttfbExclSetup": 90,
+        "newConnections": 0,
+        "rows": 180,
+        "status": 200
+      },
+      {
+        "symbol": "AAPL",
+        "ms": 76,
+        "connectionMS": 0,
+        "ttfbExclSetup": 75,
+        "newConnections": 0,
+        "rows": 180,
+        "status": 200
+      }
+    ],
+    "medianBySymbol": {
+      "AAPL": 87.5,
+      "QQQ": 95.5
+    }
+  },
+  "usFresh": {
+    "start": "2027-01-02T02:12:32+00:00",
+    "results": [
+      {
+        "symbol": "AAPL",
+        "ms": 111,
+        "connectionMS": 31,
+        "ttfbExclSetup": 78,
+        "newConnections": 1,
+        "rows": 180,
+        "status": 200
+      },
+      {
+        "symbol": "QQQ",
+        "ms": 154,
+        "connectionMS": 34,
+        "ttfbExclSetup": 120,
+        "newConnections": 1,
+        "rows": 180,
+        "status": 200
+      },
+      {
+        "symbol": "QQQ",
+        "ms": 81,
+        "connectionMS": 34,
+        "ttfbExclSetup": 47,
+        "newConnections": 1,
+        "rows": 180,
+        "status": 200
+      },
+      {
+        "symbol": "AAPL",
+        "ms": 141,
+        "connectionMS": 31,
+        "ttfbExclSetup": 108,
+        "newConnections": 1,
+        "rows": 180,
+        "status": 200
+      },
+      {
+        "symbol": "AAPL",
+        "ms": 105,
+        "connectionMS": 44,
+        "ttfbExclSetup": 60,
+        "newConnections": 1,
+        "rows": 180,
+        "status": 200
+      },
+      {
+        "symbol": "QQQ",
+        "ms": 105,
+        "connectionMS": 47,
+        "ttfbExclSetup": 57,
+        "newConnections": 1,
+        "rows": 180,
+        "status": 200
+      },
+      {
+        "symbol": "QQQ",
+        "ms": 93,
+        "connectionMS": 39,
+        "ttfbExclSetup": 54,
+        "newConnections": 1,
+        "rows": 180,
+        "status": 200
+      },
+      {
+        "symbol": "AAPL",
+        "ms": 300,
+        "connectionMS": 27,
+        "ttfbExclSetup": 272,
+        "newConnections": 1,
+        "rows": 180,
+        "status": 200
+      },
+      {
+        "symbol": "AAPL",
+        "ms": 89,
+        "connectionMS": 32,
+        "ttfbExclSetup": 56,
+        "newConnections": 1,
+        "rows": 180,
+        "status": 200
+      },
+      {
+        "symbol": "QQQ",
+        "ms": 83,
+        "connectionMS": 28,
+        "ttfbExclSetup": 55,
+        "newConnections": 1,
+        "rows": 180,
+        "status": 200
+      },
+      {
+        "symbol": "QQQ",
+        "ms": 94,
+        "connectionMS": 41,
+        "ttfbExclSetup": 53,
+        "newConnections": 1,
+        "rows": 180,
+        "status": 200
+      },
+      {
+        "symbol": "AAPL",
+        "ms": 130,
+        "connectionMS": 43,
+        "ttfbExclSetup": 85,
+        "newConnections": 1,
+        "rows": 180,
+        "status": 200
+      }
+    ],
+    "medianBySymbol": {
+      "AAPL": 120.5,
+      "QQQ": 93.5
+    }
+  },
+  "update": {
+    "usingOfflineMetadata": false,
+    "source": "v8.7.3-desktop.1",
+    "target": "v8.7.4-desktop.2",
+    "runtimeId": "278c1fc764ee7ff6eadebf815c92dae1ef3392812683009412f16125e77ded1e",
+    "oldSHA": "f17bf26aac0ff80e08a9dadbe4a68a89a76ba75f6b4e53183ac22354fc0e29d8",
+    "newSHA": "67415cba99c06a66740b41e45cca6c16191827463bd32a0815adaa3b9eda1a52",
+    "rawData": {
+      "companies": 2,
+      "records": 3,
+      "overtimeLogs": 2,
+      "leaveRecords": 2,
+      "investmentRecords": 1,
+      "compTimeCredits": 0,
+      "compTimeSettlements": 0,
+      "yearEndEstimates": 2,
+      "salaryAdjustments": 0,
+      "assets": 1,
+      "transactions": 2
+    },
+    "platforms": [
+      {
+        "platform": "win32",
+        "arch": "x64",
+        "method": "download",
+        "installer": "SalaryMate_v8.7.4_win_x64.exe",
+        "selected": "v8.7.4-desktop.2",
+        "confirmed": "v8.7.4-desktop.2",
+        "rollback": "v8.7.3-desktop.1",
+        "backupCount": 2,
+        "ledgerUnchanged": true,
+        "requests": [
+          [
+            "api.github.com",
+            200
+          ],
+          [
+            "github.com",
+            302
+          ],
+          [
+            "release-assets.githubusercontent.com",
+            200
+          ],
+          [
+            "github.com",
+            302
+          ],
+          [
+            "release-assets.githubusercontent.com",
+            200
+          ],
+          [
+            "api.github.com",
+            304
+          ],
+          [
+            "github.com",
+            302
+          ],
+          [
+            "release-assets.githubusercontent.com",
+            200
+          ]
+        ]
+      },
+      {
+        "platform": "darwin",
+        "arch": "arm64",
+        "method": "import",
+        "installer": "SalaryMate_v8.7.4_mac_arm64.dmg",
+        "selected": "v8.7.4-desktop.2",
+        "confirmed": "v8.7.4-desktop.2",
+        "rollback": "v8.7.3-desktop.1",
+        "backupCount": 2,
+        "ledgerUnchanged": true,
+        "requests": [
+          [
+            "api.github.com",
+            200
+          ],
+          [
+            "github.com",
+            302
+          ],
+          [
+            "release-assets.githubusercontent.com",
+            200
+          ],
+          [
+            "api.github.com",
+            304
+          ],
+          [
+            "github.com",
+            302
+          ],
+          [
+            "release-assets.githubusercontent.com",
+            200
+          ]
+        ]
+      }
+    ],
+    "passed": true
+  },
+  "channels": {
+    "mirror-raw": {
+      "parts": [
+        {
+          "url": "https://raw.githubusercontent.com/sparcgx/SalaryMate/973f2ac290a0bb424dd9c6703021eada06e4b8fb/apk/data/v8.7.4-build2-00.bin",
+          "sha256": "e25cafeccdfeacdb40f194b09d481374bc98196c7dc51355c19de7f46790cb34",
+          "bytes": 4194304,
+          "status": 200,
+          "sec": 1.08
+        },
+        {
+          "url": "https://raw.githubusercontent.com/sparcgx/SalaryMate/973f2ac290a0bb424dd9c6703021eada06e4b8fb/apk/data/v8.7.4-build2-01.bin",
+          "sha256": "49ffb4217c950356538b1403448952f98789ebdc30706eb3d3884ae64d7ba3dc",
+          "bytes": 4194304,
+          "status": 200,
+          "sec": 1.16
+        },
+        {
+          "url": "https://raw.githubusercontent.com/sparcgx/SalaryMate/973f2ac290a0bb424dd9c6703021eada06e4b8fb/apk/data/v8.7.4-build2-02.bin",
+          "sha256": "df0f1cd10fda652d66f4502758ec9cb2f727caeee5cbec93cf1cb355c774be3f",
+          "bytes": 4194304,
+          "status": 200,
+          "sec": 2.03
+        },
+        {
+          "url": "https://raw.githubusercontent.com/sparcgx/SalaryMate/973f2ac290a0bb424dd9c6703021eada06e4b8fb/apk/data/v8.7.4-build2-03.bin",
+          "sha256": "d6d85f526bb4aba05a00ceab7ae722026f01f839be35bde7a56518ac0fac1af9",
+          "bytes": 4194304,
+          "status": 200,
+          "sec": 1.19
+        },
+        {
+          "url": "https://raw.githubusercontent.com/sparcgx/SalaryMate/973f2ac290a0bb424dd9c6703021eada06e4b8fb/apk/data/v8.7.4-build2-04.bin",
+          "sha256": "e6cbc3c96d6af86a3bdbba5ce03513e55a75a1b7c6622b72adc6d93a9bd85330",
+          "bytes": 4194304,
+          "status": 200,
+          "sec": 0.98
+        },
+        {
+          "url": "https://raw.githubusercontent.com/sparcgx/SalaryMate/973f2ac290a0bb424dd9c6703021eada06e4b8fb/apk/data/v8.7.4-build2-05.bin",
+          "sha256": "afca260d006d9441a9f9c1da45a4d6228e30c9acd183ae5f2202b5be65102198",
+          "bytes": 4194304,
+          "status": 200,
+          "sec": 1.22
+        },
+        {
+          "url": "https://raw.githubusercontent.com/sparcgx/SalaryMate/973f2ac290a0bb424dd9c6703021eada06e4b8fb/apk/data/v8.7.4-build2-06.bin",
+          "sha256": "49f3780090d1c35826600176fe559d1ec232d3457a997304cfe1a2fcc2fff62e",
+          "bytes": 4194304,
+          "status": 200,
+          "sec": 1.09
+        },
+        {
+          "url": "https://raw.githubusercontent.com/sparcgx/SalaryMate/973f2ac290a0bb424dd9c6703021eada06e4b8fb/apk/data/v8.7.4-build2-07.bin",
+          "sha256": "010016a500275924826ecb9dfe707b54e3a562f5613df2be5468369313e6305b",
+          "bytes": 2464261,
+          "status": 200,
+          "sec": 0.95
+        }
+      ],
+      "sha256": "fa47bb10a9b37f255f392c60fc6a60d6cb805d4d7113dd23307291a66305f172",
+      "size": 31824389,
+      "passed": true
+    },
+    "mirror-pages": {
+      "parts": [
+        {
+          "url": "https://sparcgx.github.io/SalaryMate/apk/data/v8.7.4-build2-00.bin",
+          "sha256": "e25cafeccdfeacdb40f194b09d481374bc98196c7dc51355c19de7f46790cb34",
+          "bytes": 4194304,
+          "status": 200,
+          "sec": 1.11
+        },
+        {
+          "url": "https://sparcgx.github.io/SalaryMate/apk/data/v8.7.4-build2-01.bin",
+          "sha256": "49ffb4217c950356538b1403448952f98789ebdc30706eb3d3884ae64d7ba3dc",
+          "bytes": 4194304,
+          "status": 200,
+          "sec": 2.97
+        },
+        {
+          "url": "https://sparcgx.github.io/SalaryMate/apk/data/v8.7.4-build2-02.bin",
+          "sha256": "df0f1cd10fda652d66f4502758ec9cb2f727caeee5cbec93cf1cb355c774be3f",
+          "bytes": 4194304,
+          "status": 200,
+          "sec": 1.45
+        },
+        {
+          "url": "https://sparcgx.github.io/SalaryMate/apk/data/v8.7.4-build2-03.bin",
+          "sha256": "d6d85f526bb4aba05a00ceab7ae722026f01f839be35bde7a56518ac0fac1af9",
+          "bytes": 4194304,
+          "status": 200,
+          "sec": 2.14
+        },
+        {
+          "url": "https://sparcgx.github.io/SalaryMate/apk/data/v8.7.4-build2-04.bin",
+          "sha256": "e6cbc3c96d6af86a3bdbba5ce03513e55a75a1b7c6622b72adc6d93a9bd85330",
+          "bytes": 4194304,
+          "status": 200,
+          "sec": 1.95
+        },
+        {
+          "url": "https://sparcgx.github.io/SalaryMate/apk/data/v8.7.4-build2-05.bin",
+          "sha256": "afca260d006d9441a9f9c1da45a4d6228e30c9acd183ae5f2202b5be65102198",
+          "bytes": 4194304,
+          "status": 200,
+          "sec": 0.98
+        },
+        {
+          "url": "https://sparcgx.github.io/SalaryMate/apk/data/v8.7.4-build2-06.bin",
+          "sha256": "49f3780090d1c35826600176fe559d1ec232d3457a997304cfe1a2fcc2fff62e",
+          "bytes": 4194304,
+          "status": 200,
+          "sec": 1.3
+        },
+        {
+          "url": "https://sparcgx.github.io/SalaryMate/apk/data/v8.7.4-build2-07.bin",
+          "sha256": "010016a500275924826ecb9dfe707b54e3a562f5613df2be5468369313e6305b",
+          "bytes": 2464261,
+          "status": 200,
+          "sec": 0.95
+        }
+      ],
+      "sha256": "fa47bb10a9b37f255f392c60fc6a60d6cb805d4d7113dd23307291a66305f172",
+      "size": 31824389,
+      "passed": true
+    },
+    "site": [
+      {
+        "name": "formal-SalaryMate_v5.0.0_Android.apk",
+        "url": "https://salarymate.sparcgx2420.chatgpt.site/downloads/SalaryMate_v5.0.0_Android.apk",
+        "status": 200,
+        "bytes": 47842699,
+        "sha256": "fb2abe5c70e5e3672a0ea7d12549ab45b4e6a4325fbbe390e0c8b421c74601b9"
+      },
+      {
+        "name": "formal-SalaryMate_v5.3.2_Android.apk",
+        "url": "https://salarymate.sparcgx2420.chatgpt.site/downloads/SalaryMate_v5.3.2_Android.apk",
+        "status": 200,
+        "bytes": 47925028,
+        "sha256": "628e131eca4dddbe4d77dddd6faa0bc62f94ac62bfa6eb08608f737ca1786d85"
+      },
+      {
+        "name": "formal-SalaryMate_v7.7.8_Android_build2.apk",
+        "url": "https://salarymate.sparcgx2420.chatgpt.site/downloads/SalaryMate_v7.7.8_Android_build2.apk",
+        "status": 200,
+        "bytes": 30613416,
+        "sha256": "3320f22f65bbb4714a50c33e2d06684f6db21c23aca1f7dc010f32d6fa72bd4d"
+      },
+      {
+        "name": "formal-SalaryMate_v8.7.1_Android.apk",
+        "url": "https://salarymate.sparcgx2420.chatgpt.site/downloads/SalaryMate_v8.7.1_Android.apk",
+        "status": 200,
+        "bytes": 31753253,
+        "sha256": "661caeb3ccceac69482ab312514ea93534ad657eb6f456ddf7be7be4cbc1cbc3"
+      },
+      {
+        "name": "formal-SalaryMate_v8.7.1_Android_build2.apk",
+        "url": "https://salarymate.sparcgx2420.chatgpt.site/downloads/SalaryMate_v8.7.1_Android_build2.apk",
+        "status": 200,
+        "bytes": 31753869,
+        "sha256": "a95b73b6248abe6f6ac87eadeea35ee640bdb891bd6a1cc3e0d976684c8fe3d7"
+      },
+      {
+        "name": "formal-SalaryMate_v8.7.2_Android.apk",
+        "url": "https://salarymate.sparcgx2420.chatgpt.site/downloads/SalaryMate_v8.7.2_Android.apk",
+        "status": 200,
+        "bytes": 31786749,
+        "sha256": "0a06c1cb27f4a4e9ac4932a8813438a7a3c7a86852c4fb0df619c7b3813cd37f"
+      },
+      {
+        "name": "formal-SalaryMate_v8.7.3_Android.apk",
+        "url": "https://salarymate.sparcgx2420.chatgpt.site/downloads/SalaryMate_v8.7.3_Android.apk",
+        "status": 200,
+        "bytes": 31811449,
+        "sha256": "86848720a53c382a03b97fec46f63c20c45922429e537aacdda024f4cea2bc8f"
+      },
+      {
+        "name": "formal-SalaryMate_v8.7.4_Android.apk",
+        "url": "https://salarymate.sparcgx2420.chatgpt.site/downloads/SalaryMate_v8.7.4_Android.apk",
+        "status": 200,
+        "bytes": 31822985,
+        "sha256": "92f6efb5388268eb821f135c0f8773d44d474bcabcaca82ea9b268793c30ab8c"
+      },
+      {
+        "name": "formal-SalaryMate_v8.7.4_Android_build2.apk",
+        "url": "https://salarymate.sparcgx2420.chatgpt.site/downloads/SalaryMate_v8.7.4_Android_build2.apk",
+        "status": 200,
+        "bytes": 31824389,
+        "sha256": "fa47bb10a9b37f255f392c60fc6a60d6cb805d4d7113dd23307291a66305f172"
+      },
+      {
+        "name": "formal-SalaryMate_v8.7.4_offline.html",
+        "url": "https://salarymate.sparcgx2420.chatgpt.site/releases/SalaryMate_v8.7.4.html",
+        "status": 200,
+        "bytes": 11542715,
+        "sha256": "b3dcfeffd9ac714d653c654005c95627ebdee0ba21a886677dee5f02b8f866d1"
+      },
+      {
+        "name": "formal-guide-SHA256SUMS.txt",
+        "url": "https://salarymate.sparcgx2420.chatgpt.site/downloads/android/SHA256SUMS.txt",
+        "status": 200,
+        "bytes": 103,
+        "sha256": "1f2019c87dbd1f174f1e9fd20867bf955c6b72e3cef1b4482168c59e0da39ca4"
+      },
+      {
+        "name": "formal-guide-release.json",
+        "url": "https://salarymate.sparcgx2420.chatgpt.site/downloads/android/release.json",
+        "status": 200,
+        "bytes": 2528,
+        "sha256": "b3ffecb6429dc5834b1a894b1542d945604da9d72e9e3ae3ce3e5066b2ba1a3a"
+      },
+      {
+        "name": "formal-guide-sm_payslip.png",
+        "url": "https://salarymate.sparcgx2420.chatgpt.site/downloads/android/sm_payslip.png",
+        "status": 200,
+        "bytes": 991834,
+        "sha256": "108347bfc56fd75ea01f597495d811e648dd566c5fdbf0ff9dc0fb4a5356e4e9"
+      },
+      {
+        "name": "formal-guide.html",
+        "url": "https://salarymate.sparcgx2420.chatgpt.site/downloads/android/",
+        "status": 200,
+        "bytes": 7519,
+        "sha256": "4e9f9778e310359d0a450e9c1b04d95a11140b11c0cd2e21bef81a8c44418bb9"
+      },
+      {
+        "name": "formal-health.json",
+        "url": "https://salarymate.sparcgx2420.chatgpt.site/api/health",
+        "status": 200,
+        "bytes": 59,
+        "sha256": "7f96541cd8463cd70eaf042b7ad30e4e5ca5495de38d857a2d25bd7c66836f00"
+      },
+      {
+        "name": "formal-older-v871.html",
+        "url": "https://salarymate.sparcgx2420.chatgpt.site/releases/SalaryMate_v8.7.1.html",
+        "status": 200,
+        "bytes": 11444039,
+        "sha256": "6f4821fdaebc30dae5c3d275b282e6b720695a23da68d153382d348576f452df"
+      },
+      {
+        "name": "formal-older-v872.html",
+        "url": "https://salarymate.sparcgx2420.chatgpt.site/releases/SalaryMate_v8.7.2.html",
+        "status": 200,
+        "bytes": 11495945,
+        "sha256": "374855f064d6494754c4292eee758104141ea9a8e3ae943d1107705036086d58"
+      },
+      {
+        "name": "formal-older-v873.html",
+        "url": "https://salarymate.sparcgx2420.chatgpt.site/releases/SalaryMate_v8.7.3.html",
+        "status": 200,
+        "bytes": 11525917,
+        "sha256": "0851bbb84eb9eb1e85e5c19a0a6d59850263164079db78f00255f5dee646b47a"
+      },
+      {
+        "name": "formal-sw.js",
+        "url": "https://salarymate.sparcgx2420.chatgpt.site/dev/v5.0.0-dev.2/sw.js",
+        "status": 200,
+        "bytes": 6581,
+        "sha256": "1e72651a6b3ce1b3a4388ebeb7aa305c231a3aaea27248ffd3f9b8cc1a78edcb"
+      },
+      {
+        "name": "formal.html",
+        "url": "https://salarymate.sparcgx2420.chatgpt.site/dev/v5.0.0-dev.2/index.html",
+        "status": 200,
+        "bytes": 11544485,
+        "sha256": "a825b1816705061fc1ba691694375bf6c2cdd13792d5f72450830168cfe73f26"
+      }
+    ],
+    "pages": [
+      {
+        "name": "pages-apk-SHA256SUMS.txt",
+        "url": "https://sparcgx.github.io/SalaryMate/apk/SHA256SUMS.txt",
+        "status": 200,
+        "bytes": 103,
+        "sha256": "1f2019c87dbd1f174f1e9fd20867bf955c6b72e3cef1b4482168c59e0da39ca4"
+      },
+      {
+        "name": "pages-apk-index.html",
+        "url": "https://sparcgx.github.io/SalaryMate/apk/index.html",
+        "status": 200,
+        "bytes": 6405,
+        "sha256": "ecb4f3841ec0a0029a2c797f40cbe402473060f30c6d957a01a8012ae994c47e"
+      },
+      {
+        "name": "pages-apk-release.json",
+        "url": "https://sparcgx.github.io/SalaryMate/apk/release.json",
+        "status": 200,
+        "bytes": 2528,
+        "sha256": "b3ffecb6429dc5834b1a894b1542d945604da9d72e9e3ae3ce3e5066b2ba1a3a"
+      },
+      {
+        "name": "pages-apk-releases-v8.7.1-build2-index.html",
+        "url": "https://sparcgx.github.io/SalaryMate/apk/releases/v8.7.1-build2/index.html",
+        "status": 200,
+        "bytes": 5299,
+        "sha256": "a97566ca449812f9f639e028afe2406c0b5abe482d23d6e61ed8804dadb6d73c"
+      },
+      {
+        "name": "pages-apk-releases-v8.7.2-index.html",
+        "url": "https://sparcgx.github.io/SalaryMate/apk/releases/v8.7.2/index.html",
+        "status": 200,
+        "bytes": 5645,
+        "sha256": "331c58a3ce37c0b50b9a31403bb8e9a9eafb54870e19efd448a25f1ac28ef435"
+      },
+      {
+        "name": "pages-apk-releases-v8.7.3-index.html",
+        "url": "https://sparcgx.github.io/SalaryMate/apk/releases/v8.7.3/index.html",
+        "status": 200,
+        "bytes": 6028,
+        "sha256": "b14a5d84818e1075229ebd0e2404645990e5fa8378b797e3aa9e37511d4bde62"
+      },
+      {
+        "name": "pages-apk-releases-v8.7.4-build2-index.html",
+        "url": "https://sparcgx.github.io/SalaryMate/apk/releases/v8.7.4-build2/index.html",
+        "status": 200,
+        "bytes": 6405,
+        "sha256": "ecb4f3841ec0a0029a2c797f40cbe402473060f30c6d957a01a8012ae994c47e"
+      },
+      {
+        "name": "pages-apk-releases-v8.7.4-index.html",
+        "url": "https://sparcgx.github.io/SalaryMate/apk/releases/v8.7.4/index.html",
+        "status": 200,
+        "bytes": 6056,
+        "sha256": "e937f31a78f4bc8ed2558db72f5c8ccc95ef89b1efd155d9f1ba81446fc9d9bb"
+      },
+      {
+        "name": "pages-versions.json",
+        "url": "https://sparcgx.github.io/SalaryMate/versions.json",
+        "status": 200,
+        "bytes": 43,
+        "sha256": "3c71078632ff474a2491e857ee1c6ec8f31a68a913260f048b077664730cf248"
+      },
+      {
+        "name": "raw-versions.json",
+        "url": "https://raw.githubusercontent.com/sparcgx/SalaryMate/stable/v4.2.0-web/versions.json",
+        "status": 200,
+        "bytes": 43,
+        "sha256": "3c71078632ff474a2491e857ee1c6ec8f31a68a913260f048b077664730cf248"
+      }
+    ],
+    "desktop": [
+      {
+        "name": "github-SHA256SUMS.txt",
+        "url": "https://github.com/sparcgx/SalaryMate/releases/download/v8.7.4-desktop.2/SHA256SUMS.txt",
+        "status": 200,
+        "bytes": 489,
+        "sha256": "a698827d47c413acaa12a95d7d9204a738e359a704857ffea936e9da7d71ca51"
+      },
+      {
+        "name": "github-SalaryMate_v8.7.4_content.json",
+        "url": "https://github.com/sparcgx/SalaryMate/releases/download/v8.7.4-desktop.2/SalaryMate_v8.7.4_content.json",
+        "status": 200,
+        "bytes": 489,
+        "sha256": "81dc5db7eaf095d0ad951f532a9832c19a1bfe8217716a8e3ce1edf7c5aa5d64"
+      },
+      {
+        "name": "github-SalaryMate_v8.7.4_content.smupdate",
+        "url": "https://github.com/sparcgx/SalaryMate/releases/download/v8.7.4-desktop.2/SalaryMate_v8.7.4_content.smupdate",
+        "status": 200,
+        "bytes": 40232433,
+        "sha256": "67415cba99c06a66740b41e45cca6c16191827463bd32a0815adaa3b9eda1a52"
+      },
+      {
+        "name": "github-SalaryMate_v8.7.4_mac_arm64.dmg",
+        "url": "https://github.com/sparcgx/SalaryMate/releases/download/v8.7.4-desktop.2/SalaryMate_v8.7.4_mac_arm64.dmg",
+        "status": 200,
+        "bytes": 166109760,
+        "sha256": "2aa3c7344ebaf43fd48929782231213502e2f34a44942ecd1f49c60d3be0ffd8"
+      },
+      {
+        "name": "github-SalaryMate_v8.7.4_offline.html",
+        "url": "https://github.com/sparcgx/SalaryMate/releases/download/v8.7.4-desktop.2/SalaryMate_v8.7.4_offline.html",
+        "status": 200,
+        "bytes": 11542715,
+        "sha256": "b3dcfeffd9ac714d653c654005c95627ebdee0ba21a886677dee5f02b8f866d1"
+      },
+      {
+        "name": "github-SalaryMate_v8.7.4_win_x64.exe",
+        "url": "https://github.com/sparcgx/SalaryMate/releases/download/v8.7.4-desktop.2/SalaryMate_v8.7.4_win_x64.exe",
+        "status": 200,
+        "bytes": 148555409,
+        "sha256": "6c6b1fa10946fd3f7e6cfd1b82c4adb6e6e49ae5891dd7bff77348f3fba3573d"
+      },
+      {
+        "name": "github-older-v871.html",
+        "url": "https://github.com/sparcgx/SalaryMate/releases/download/v8.7.1-desktop.2/SalaryMate_v8.7.1_offline.html",
+        "status": 200,
+        "bytes": 11444039,
+        "sha256": "6f4821fdaebc30dae5c3d275b282e6b720695a23da68d153382d348576f452df"
+      },
+      {
+        "name": "github-older-v872.html",
+        "url": "https://github.com/sparcgx/SalaryMate/releases/download/v8.7.2-desktop.1/SalaryMate_v8.7.2_offline.html",
+        "status": 200,
+        "bytes": 11495945,
+        "sha256": "374855f064d6494754c4292eee758104141ea9a8e3ae943d1107705036086d58"
+      },
+      {
+        "name": "github-older-v873.html",
+        "url": "https://github.com/sparcgx/SalaryMate/releases/download/v8.7.3-desktop.1/SalaryMate_v8.7.3_offline.html",
+        "status": 200,
+        "bytes": 11525917,
+        "sha256": "0851bbb84eb9eb1e85e5c19a0a6d59850263164079db78f00255f5dee646b47a"
+      },
+      {
+        "name": "github-v874-first.html",
+        "url": "https://github.com/sparcgx/SalaryMate/releases/download/v8.7.4-desktop.1/SalaryMate_v8.7.4_offline.html",
+        "status": 200,
+        "bytes": 11540992,
+        "sha256": "cca8a6fdf6a1cc253f6680ddd6f95e068034c9c33756521e61915ab51d7a33c3"
+      },
+      {
+        "name": "verification-tools-arm64.json",
+        "url": "https://github.com/sparcgx/SalaryMate/releases/download/v8.7.4-desktop.2/verification-tools-arm64.json",
+        "status": 200,
+        "bytes": 976,
+        "sha256": "f8c5074c51c13bfc960337e8b3bc55fbf2ac7bedb75c426ffac50e05d8805de7"
+      },
+      {
+        "name": "verification-tools-x64.json",
+        "url": "https://github.com/sparcgx/SalaryMate/releases/download/v8.7.4-desktop.2/verification-tools-x64.json",
+        "status": 200,
+        "bytes": 970,
+        "sha256": "e8b6f70c388871026c5e0db11c39d057c11e3050f96bf4dc0093276da6cad69d"
+      }
+    ],
+    "android": [
+      {
+        "name": "github-SHA256SUMS-Android.txt",
+        "url": "https://github.com/sparcgx/SalaryMate/releases/download/v8.7.4-android.2/SHA256SUMS.txt",
+        "status": 200,
+        "bytes": 103,
+        "sha256": "1f2019c87dbd1f174f1e9fd20867bf955c6b72e3cef1b4482168c59e0da39ca4"
+      },
+      {
+        "name": "github-SalaryMate_v8.7.1_Android_build2.apk",
+        "url": "https://github.com/sparcgx/SalaryMate/releases/download/v8.7.1-android.2/SalaryMate_v8.7.1_Android_build2.apk",
+        "status": 200,
+        "bytes": 31753869,
+        "sha256": "a95b73b6248abe6f6ac87eadeea35ee640bdb891bd6a1cc3e0d976684c8fe3d7"
+      },
+      {
+        "name": "github-SalaryMate_v8.7.4_Android_build2.apk",
+        "url": "https://github.com/sparcgx/SalaryMate/releases/download/v8.7.4-android.2/SalaryMate_v8.7.4_Android_build2.apk",
+        "status": 200,
+        "bytes": 31824389,
+        "sha256": "fa47bb10a9b37f255f392c60fc6a60d6cb805d4d7113dd23307291a66305f172"
+      },
+      {
+        "name": "github-v872.apk",
+        "url": "https://github.com/sparcgx/SalaryMate/releases/download/v8.7.2-android.1/SalaryMate_v8.7.2_Android.apk",
+        "status": 200,
+        "bytes": 31786749,
+        "sha256": "0a06c1cb27f4a4e9ac4932a8813438a7a3c7a86852c4fb0df619c7b3813cd37f"
+      },
+      {
+        "name": "github-v873.apk",
+        "url": "https://github.com/sparcgx/SalaryMate/releases/download/v8.7.3-android.1/SalaryMate_v8.7.3_Android.apk",
+        "status": 200,
+        "bytes": 31811449,
+        "sha256": "86848720a53c382a03b97fec46f63c20c45922429e537aacdda024f4cea2bc8f"
+      },
+      {
+        "name": "github-v874-first.apk",
+        "url": "https://github.com/sparcgx/SalaryMate/releases/download/v8.7.4-android.1/SalaryMate_v8.7.4_Android.apk",
+        "status": 200,
+        "bytes": 31822985,
+        "sha256": "92f6efb5388268eb821f135c0f8773d44d474bcabcaca82ea9b268793c30ab8c"
+      }
+    ]
+  },
+  "browsers": [
+    {
+      "target": "web",
+      "styles": 2400,
+      "panels": 12000,
+      "widths": [
+        320,
+        390,
+        768,
+        1024,
+        1440
+      ],
+      "signals": 54,
+      "errors": 0,
+      "recoveries": [
+        {
+          "view": 5,
+          "prices": [
+            [
+              "6488",
+              604,
+              "鉅亨網 備援",
+              "2026-12-31"
+            ],
+            [
+              "AAPL",
+              337.33,
+              "鉅亨網 備援",
+              "2026-12-31"
+            ]
+          ],
+          "unchanged": true
+        },
+        {
+          "view": 6,
+          "prices": [
+            [
+              "6488",
+              604,
+              "鉅亨網",
+              "2026-12-31"
+            ],
+            [
+              "AAPL",
+              337.33,
+              "鉅亨網",
+              "2026-12-31"
+            ],
+            [
+              "5274",
+              9915,
+              "TPEx",
+              "2026-12-31"
+            ]
+          ],
+          "unchanged": true
+        },
+        {
+          "view": 7,
+          "prices": [
+            [
+              "6488",
+              604,
+              "鉅亨網",
+              "2026-12-31"
+            ],
+            [
+              "AAPL",
+              337.33,
+              "鉅亨網",
+              "2026-12-31"
+            ],
+            [
+              "5274",
+              9915,
+              "TPEx",
+              "2026-12-31"
+            ]
+          ],
+          "unchanged": true
+        }
+      ],
+      "quoteChecks": 3,
+      "functional": 36,
+      "backup": 24
+    },
+    {
+      "target": "file",
+      "styles": 2400,
+      "panels": 12000,
+      "widths": [
+        320,
+        390,
+        768,
+        1024,
+        1440
+      ],
+      "signals": 54,
+      "errors": 0,
+      "recoveries": [
+        {
+          "view": 5,
+          "prices": [
+            [
+              "6488",
+              604,
+              "鉅亨網 備援",
+              "2026-12-31"
+            ],
+            [
+              "AAPL",
+              337.33,
+              "鉅亨網 備援",
+              "2026-12-31"
+            ]
+          ],
+          "unchanged": true
+        },
+        {
+          "view": 6,
+          "prices": [
+            [
+              "6488",
+              604,
+              "鉅亨網",
+              "2026-12-31"
+            ],
+            [
+              "AAPL",
+              337.33,
+              "鉅亨網",
+              "2026-12-31"
+            ],
+            [
+              "5274",
+              9915,
+              "TPEx",
+              "2026-12-31"
+            ]
+          ],
+          "unchanged": true
+        },
+        {
+          "view": 7,
+          "prices": [
+            [
+              "6488",
+              604,
+              "鉅亨網",
+              "2026-12-31"
+            ],
+            [
+              "AAPL",
+              337.33,
+              "鉅亨網",
+              "2026-12-31"
+            ],
+            [
+              "5274",
+              9915,
+              "TPEx",
+              "2026-12-31"
+            ]
+          ],
+          "unchanged": true
+        }
+      ],
+      "quoteChecks": 3,
+      "functional": 36,
+      "backup": 24
+    },
+    {
+      "target": "android",
+      "styles": 2400,
+      "panels": 12000,
+      "widths": [
+        320,
+        390,
+        768,
+        1024,
+        1440
+      ],
+      "signals": 54,
+      "errors": 0,
+      "recoveries": [
+        {
+          "view": 5,
+          "prices": [
+            [
+              "6488",
+              604,
+              "鉅亨網 備援",
+              "2026-12-31"
+            ],
+            [
+              "AAPL",
+              337.33,
+              "鉅亨網 備援",
+              "2026-12-31"
+            ]
+          ],
+          "unchanged": true
+        },
+        {
+          "view": 6,
+          "prices": [
+            [
+              "6488",
+              604,
+              "鉅亨網",
+              "2026-12-31"
+            ],
+            [
+              "AAPL",
+              337.33,
+              "鉅亨網",
+              "2026-12-31"
+            ],
+            [
+              "5274",
+              9915,
+              "TPEx",
+              "2026-12-31"
+            ]
+          ],
+          "unchanged": true
+        },
+        {
+          "view": 7,
+          "prices": [
+            [
+              "6488",
+              604,
+              "鉅亨網",
+              "2026-12-31"
+            ],
+            [
+              "AAPL",
+              337.33,
+              "鉅亨網",
+              "2026-12-31"
+            ],
+            [
+              "5274",
+              9915,
+              "TPEx",
+              "2026-12-31"
+            ]
+          ],
+          "unchanged": true
+        }
+      ],
+      "quoteChecks": 3,
+      "functional": 36,
+      "backup": 24
+    },
+    {
+      "target": "win32",
+      "styles": 1920,
+      "panels": 9600,
+      "widths": [
+        480,
+        768,
+        1024,
+        1440
+      ],
+      "signals": 54,
+      "errors": 0,
+      "recoveries": [
+        {
+          "view": 5,
+          "prices": [
+            [
+              "6488",
+              604,
+              "鉅亨網 備援",
+              "2026-12-31"
+            ],
+            [
+              "AAPL",
+              337.33,
+              "鉅亨網 備援",
+              "2026-12-31"
+            ]
+          ],
+          "unchanged": true
+        },
+        {
+          "view": 6,
+          "prices": [
+            [
+              "6488",
+              604,
+              "鉅亨網",
+              "2026-12-31"
+            ],
+            [
+              "AAPL",
+              337.33,
+              "鉅亨網",
+              "2026-12-31"
+            ],
+            [
+              "5274",
+              9915,
+              "TPEx",
+              "2026-12-31"
+            ]
+          ],
+          "unchanged": true
+        },
+        {
+          "view": 7,
+          "prices": [
+            [
+              "6488",
+              604,
+              "鉅亨網",
+              "2026-12-31"
+            ],
+            [
+              "AAPL",
+              337.33,
+              "鉅亨網",
+              "2026-12-31"
+            ],
+            [
+              "5274",
+              9915,
+              "TPEx",
+              "2026-12-31"
+            ]
+          ],
+          "unchanged": true
+        }
+      ],
+      "quoteChecks": 3,
+      "functional": 39,
+      "backup": 15
+    },
+    {
+      "target": "darwin",
+      "styles": 1920,
+      "panels": 9600,
+      "widths": [
+        480,
+        768,
+        1024,
+        1440
+      ],
+      "signals": 54,
+      "errors": 0,
+      "recoveries": [
+        {
+          "view": 5,
+          "prices": [
+            [
+              "6488",
+              604,
+              "鉅亨網 備援",
+              "2026-12-31"
+            ],
+            [
+              "AAPL",
+              337.33,
+              "鉅亨網 備援",
+              "2026-12-31"
+            ]
+          ],
+          "unchanged": true
+        },
+        {
+          "view": 6,
+          "prices": [
+            [
+              "6488",
+              604,
+              "鉅亨網",
+              "2026-12-31"
+            ],
+            [
+              "AAPL",
+              337.33,
+              "鉅亨網",
+              "2026-12-31"
+            ],
+            [
+              "5274",
+              9915,
+              "TPEx",
+              "2026-12-31"
+            ]
+          ],
+          "unchanged": true
+        },
+        {
+          "view": 7,
+          "prices": [
+            [
+              "6488",
+              604,
+              "鉅亨網",
+              "2026-12-31"
+            ],
+            [
+              "AAPL",
+              337.33,
+              "鉅亨網",
+              "2026-12-31"
+            ],
+            [
+              "5274",
+              9915,
+              "TPEx",
+              "2026-12-31"
+            ]
+          ],
+          "unchanged": true
+        }
+      ],
+      "quoteChecks": 3,
+      "functional": 39,
+      "backup": 15
+    }
+  ],
+  "ui": {
+    "local-pwa": {
+      "init": 3,
+      "results": [
+        {
+          "start": 5,
+          "view": 5,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 129
+        },
+        {
+          "start": 5,
+          "view": 6,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 129
+        },
+        {
+          "start": 5,
+          "view": 7,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 129
+        },
+        {
+          "start": 6,
+          "view": 6,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 129
+        },
+        {
+          "start": 6,
+          "view": 5,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 129
+        },
+        {
+          "start": 6,
+          "view": 7,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 129
+        },
+        {
+          "start": 7,
+          "view": 7,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 129
+        },
+        {
+          "start": 7,
+          "view": 5,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 129
+        },
+        {
+          "start": 7,
+          "view": 6,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 129
+        }
+      ]
+    },
+    "local-pwa-upgrade873": {
+      "init": 3,
+      "results": [
+        {
+          "start": 5,
+          "view": 5,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 129
+        },
+        {
+          "start": 5,
+          "view": 6,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 129
+        },
+        {
+          "start": 5,
+          "view": 7,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 129
+        },
+        {
+          "start": 6,
+          "view": 6,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 129
+        },
+        {
+          "start": 6,
+          "view": 5,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 129
+        },
+        {
+          "start": 6,
+          "view": 7,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 129
+        },
+        {
+          "start": 7,
+          "view": 7,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 129
+        },
+        {
+          "start": 7,
+          "view": 5,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 129
+        },
+        {
+          "start": 7,
+          "view": 6,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 129
+        }
+      ]
+    },
+    "local-pwa-upgrade873-rich": {
+      "init": 3,
+      "results": [
+        {
+          "start": 5,
+          "view": 5,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 142
+        },
+        {
+          "start": 5,
+          "view": 6,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 142
+        },
+        {
+          "start": 5,
+          "view": 7,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 142
+        },
+        {
+          "start": 6,
+          "view": 6,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 142
+        },
+        {
+          "start": 6,
+          "view": 5,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 142
+        },
+        {
+          "start": 6,
+          "view": 7,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 142
+        },
+        {
+          "start": 7,
+          "view": 7,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 142
+        },
+        {
+          "start": 7,
+          "view": 5,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 142
+        },
+        {
+          "start": 7,
+          "view": 6,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 142
+        }
+      ]
+    },
+    "local-pwa-upgrade874": {
+      "init": 3,
+      "results": [
+        {
+          "start": 5,
+          "view": 5,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 129
+        },
+        {
+          "start": 5,
+          "view": 6,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 129
+        },
+        {
+          "start": 5,
+          "view": 7,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 129
+        },
+        {
+          "start": 6,
+          "view": 6,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 129
+        },
+        {
+          "start": 6,
+          "view": 5,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 129
+        },
+        {
+          "start": 6,
+          "view": 7,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 129
+        },
+        {
+          "start": 7,
+          "view": 7,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 129
+        },
+        {
+          "start": 7,
+          "view": 5,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 129
+        },
+        {
+          "start": 7,
+          "view": 6,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 129
+        }
+      ]
+    },
+    "local-pwa-upgrade874-rich": {
+      "init": 3,
+      "results": [
+        {
+          "start": 5,
+          "view": 5,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 142
+        },
+        {
+          "start": 5,
+          "view": 6,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 142
+        },
+        {
+          "start": 5,
+          "view": 7,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 142
+        },
+        {
+          "start": 6,
+          "view": 6,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 142
+        },
+        {
+          "start": 6,
+          "view": 5,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 142
+        },
+        {
+          "start": 6,
+          "view": 7,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 142
+        },
+        {
+          "start": 7,
+          "view": 7,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 142
+        },
+        {
+          "start": 7,
+          "view": 5,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 142
+        },
+        {
+          "start": 7,
+          "view": 6,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 142
+        }
+      ]
+    },
+    "production-pwa": {
+      "init": 3,
+      "results": [
+        {
+          "start": 5,
+          "view": 5,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 129
+        },
+        {
+          "start": 5,
+          "view": 6,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 129
+        },
+        {
+          "start": 5,
+          "view": 7,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 129
+        },
+        {
+          "start": 6,
+          "view": 6,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 129
+        },
+        {
+          "start": 6,
+          "view": 5,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 129
+        },
+        {
+          "start": 6,
+          "view": 7,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 129
+        },
+        {
+          "start": 7,
+          "view": 7,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 129
+        },
+        {
+          "start": 7,
+          "view": 5,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 129
+        },
+        {
+          "start": 7,
+          "view": 6,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 129
+        }
+      ]
+    },
+    "production-pwa-rich": {
+      "init": 3,
+      "results": [
+        {
+          "start": 5,
+          "view": 5,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 142
+        },
+        {
+          "start": 5,
+          "view": 6,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 142
+        },
+        {
+          "start": 5,
+          "view": 7,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 142
+        },
+        {
+          "start": 6,
+          "view": 6,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 142
+        },
+        {
+          "start": 6,
+          "view": 5,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 142
+        },
+        {
+          "start": 6,
+          "view": 7,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 142
+        },
+        {
+          "start": 7,
+          "view": 7,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 142
+        },
+        {
+          "start": 7,
+          "view": 5,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 142
+        },
+        {
+          "start": 7,
+          "view": 6,
+          "sameStorageBytes": true,
+          "fromServiceWorker": true,
+          "originalFields": 142
+        }
+      ]
+    },
+    "production-market-ui": [
+      {
+        "source": "web",
+        "view": 5,
+        "touch": true,
+        "buildHash": "b3dcfeffd9ac714d653c654005c95627ebdee0ba21a886677dee5f02b8f866d1",
+        "local": false,
+        "calls": [
+          "2330",
+          "AAPL"
+        ],
+        "errors": [],
+        "readyMs": 1160,
+        "observed": {
+          "date": "2026-12-31",
+          "rows": 180,
+          "status": "ready",
+          "price": 2150,
+          "volatility": 40.65394536714637,
+          "rsi": 49.76428495949252,
+          "dd": -22.630560928433276
+        },
+        "controls": [
+          "20% position",
+          "120 closes",
+          "drawdown",
+          "touch",
+          "US comparison",
+          "cache privacy",
+          "offline pause",
+          "reconnect",
+          "clear",
+          "same UI",
+          "ledger preserved"
+        ],
+        "passed": true
+      },
+      {
+        "source": "web",
+        "view": 6,
+        "touch": true,
+        "buildHash": "b3dcfeffd9ac714d653c654005c95627ebdee0ba21a886677dee5f02b8f866d1",
+        "local": false,
+        "calls": [
+          "2330",
+          "AAPL"
+        ],
+        "errors": [],
+        "readyMs": 855,
+        "observed": {
+          "date": "2026-12-31",
+          "rows": 180,
+          "status": "ready",
+          "price": 2150,
+          "volatility": 40.65394536714637,
+          "rsi": 49.76428495949252,
+          "dd": -22.630560928433276
+        },
+        "controls": [
+          "20% position",
+          "120 closes",
+          "drawdown",
+          "touch",
+          "US comparison",
+          "cache privacy",
+          "offline pause",
+          "reconnect",
+          "clear",
+          "same UI",
+          "ledger preserved"
+        ],
+        "passed": true
+      },
+      {
+        "source": "web",
+        "view": 7,
+        "touch": false,
+        "buildHash": "b3dcfeffd9ac714d653c654005c95627ebdee0ba21a886677dee5f02b8f866d1",
+        "local": false,
+        "calls": [
+          "2330",
+          "AAPL"
+        ],
+        "errors": [],
+        "readyMs": 387,
+        "observed": {
+          "date": "2026-12-31",
+          "rows": 180,
+          "status": "ready",
+          "price": 2150,
+          "volatility": 40.65394536714637,
+          "rsi": 49.76428495949252,
+          "dd": -22.630560928433276
+        },
+        "controls": [
+          "20% position",
+          "120 closes",
+          "drawdown",
+          "keyboard",
+          "US comparison",
+          "cache privacy",
+          "offline pause",
+          "reconnect",
+          "clear",
+          "same UI",
+          "ledger preserved"
+        ],
+        "passed": true
+      },
+      {
+        "source": "file",
+        "view": 5,
+        "touch": true,
+        "buildHash": "b3dcfeffd9ac714d653c654005c95627ebdee0ba21a886677dee5f02b8f866d1",
+        "local": false,
+        "calls": [
+          "2330",
+          "AAPL"
+        ],
+        "errors": [],
+        "readyMs": 597,
+        "observed": {
+          "date": "2026-12-31",
+          "rows": 180,
+          "status": "ready",
+          "price": 2150,
+          "volatility": 40.65394536714637,
+          "rsi": 49.76428495949252,
+          "dd": -22.630560928433276
+        },
+        "controls": [
+          "20% position",
+          "120 closes",
+          "drawdown",
+          "touch",
+          "US comparison",
+          "cache privacy",
+          "offline pause",
+          "reconnect",
+          "clear",
+          "same UI",
+          "ledger preserved"
+        ],
+        "passed": true
+      },
+      {
+        "source": "file",
+        "view": 6,
+        "touch": true,
+        "buildHash": "b3dcfeffd9ac714d653c654005c95627ebdee0ba21a886677dee5f02b8f866d1",
+        "local": false,
+        "calls": [
+          "2330",
+          "AAPL"
+        ],
+        "errors": [],
+        "readyMs": 550,
+        "observed": {
+          "date": "2026-12-31",
+          "rows": 180,
+          "status": "ready",
+          "price": 2150,
+          "volatility": 40.65394536714637,
+          "rsi": 49.76428495949252,
+          "dd": -22.630560928433276
+        },
+        "controls": [
+          "20% position",
+          "120 closes",
+          "drawdown",
+          "touch",
+          "US comparison",
+          "cache privacy",
+          "offline pause",
+          "reconnect",
+          "clear",
+          "same UI",
+          "ledger preserved"
+        ],
+        "passed": true
+      },
+      {
+        "source": "file",
+        "view": 7,
+        "touch": false,
+        "buildHash": "b3dcfeffd9ac714d653c654005c95627ebdee0ba21a886677dee5f02b8f866d1",
+        "local": false,
+        "calls": [
+          "2330",
+          "AAPL"
+        ],
+        "errors": [],
+        "readyMs": 260,
+        "observed": {
+          "date": "2026-12-31",
+          "rows": 180,
+          "status": "ready",
+          "price": 2150,
+          "volatility": 40.65394536714637,
+          "rsi": 49.76428495949252,
+          "dd": -22.630560928433276
+        },
+        "controls": [
+          "20% position",
+          "120 closes",
+          "drawdown",
+          "keyboard",
+          "US comparison",
+          "cache privacy",
+          "offline pause",
+          "reconnect",
+          "clear",
+          "same UI",
+          "ledger preserved"
+        ],
+        "passed": true
+      }
+    ],
+    "production-otc": [
+      {
+        "source": "web",
+        "ms": 1750,
+        "view": 5,
+        "buildHash": "b3dcfeffd9ac714d653c654005c95627ebdee0ba21a886677dee5f02b8f866d1",
+        "symbol": "6488",
+        "asOf": "2026-12-31",
+        "route": "service",
+        "label": "TPEx 上櫃收盤日報",
+        "matchedCloses": 180,
+        "compared": 15,
+        "status": "ready",
+        "chart": 120,
+        "ledgerUnchanged": true,
+        "calls": [
+          "service"
+        ],
+        "statuses": [
+          200
+        ],
+        "calendars": [
+          "sessions"
+        ],
+        "passed": true
+      },
+      {
+        "source": "web",
+        "ms": 1035,
+        "view": 6,
+        "buildHash": "b3dcfeffd9ac714d653c654005c95627ebdee0ba21a886677dee5f02b8f866d1",
+        "symbol": "6488",
+        "asOf": "2026-12-31",
+        "route": "service",
+        "label": "TPEx 上櫃收盤日報",
+        "matchedCloses": 180,
+        "compared": 15,
+        "status": "ready",
+        "chart": 120,
+        "ledgerUnchanged": true,
+        "calls": [
+          "service"
+        ],
+        "statuses": [
+          200
+        ],
+        "calendars": [],
+        "passed": true
+      },
+      {
+        "source": "web",
+        "ms": 533,
+        "view": 7,
+        "buildHash": "b3dcfeffd9ac714d653c654005c95627ebdee0ba21a886677dee5f02b8f866d1",
+        "symbol": "6488",
+        "asOf": "2026-12-31",
+        "route": "service",
+        "label": "TPEx 上櫃收盤日報",
+        "matchedCloses": 180,
+        "compared": 15,
+        "status": "ready",
+        "chart": 120,
+        "ledgerUnchanged": true,
+        "calls": [
+          "service"
+        ],
+        "statuses": [
+          200
+        ],
+        "calendars": [],
+        "passed": true
+      },
+      {
+        "source": "file",
+        "ms": 840,
+        "view": 5,
+        "buildHash": "b3dcfeffd9ac714d653c654005c95627ebdee0ba21a886677dee5f02b8f866d1",
+        "symbol": "6488",
+        "asOf": "2026-12-31",
+        "route": "service",
+        "label": "TPEx 上櫃收盤日報",
+        "matchedCloses": 180,
+        "compared": 15,
+        "status": "ready",
+        "chart": 120,
+        "ledgerUnchanged": true,
+        "calls": [
+          "service"
+        ],
+        "statuses": [
+          200
+        ],
+        "calendars": [
+          "sessions"
+        ],
+        "passed": true
+      },
+      {
+        "source": "file",
+        "ms": 565,
+        "view": 6,
+        "buildHash": "b3dcfeffd9ac714d653c654005c95627ebdee0ba21a886677dee5f02b8f866d1",
+        "symbol": "6488",
+        "asOf": "2026-12-31",
+        "route": "service",
+        "label": "TPEx 上櫃收盤日報",
+        "matchedCloses": 180,
+        "compared": 15,
+        "status": "ready",
+        "chart": 120,
+        "ledgerUnchanged": true,
+        "calls": [
+          "service"
+        ],
+        "statuses": [
+          200
+        ],
+        "calendars": [],
+        "passed": true
+      },
+      {
+        "source": "file",
+        "ms": 411,
+        "view": 7,
+        "buildHash": "b3dcfeffd9ac714d653c654005c95627ebdee0ba21a886677dee5f02b8f866d1",
+        "symbol": "6488",
+        "asOf": "2026-12-31",
+        "route": "service",
+        "label": "TPEx 上櫃收盤日報",
+        "matchedCloses": 180,
+        "compared": 15,
+        "status": "ready",
+        "chart": 120,
+        "ledgerUnchanged": true,
+        "calls": [
+          "service"
+        ],
+        "statuses": [
+          200
+        ],
+        "calendars": [],
+        "passed": true
+      }
+    ],
+    "production-quotes-ui": [
+      {
+        "source": "web",
+        "view": 5,
+        "calls": [
+          [
+            "/api/stocks/portable/quotes",
+            [
+              "AAPL",
+              "QQQ",
+              "0050",
+              "2330",
+              "6488",
+              "5274",
+              "8069"
+            ]
+          ]
+        ],
+        "responses": [
+          [
+            "salarymate.sparcgx2420.chatgpt.site",
+            200
+          ]
+        ],
+        "issues": [],
+        "errors": 0,
+        "local": false,
+        "ms": 168,
+        "fx": 33.093,
+        "independent": true,
+        "prices": [
+          [
+            "AAPL",
+            337.33,
+            "2026-12-31",
+            "Nasdaq 最新行情"
+          ],
+          [
+            "QQQ",
+            662.52,
+            "2026-12-31",
+            "Nasdaq 最新行情"
+          ],
+          [
+            "0050",
+            90.9,
+            "2026-12-31",
+            "TWSE 上市收盤"
+          ],
+          [
+            "2330",
+            2150,
+            "2026-12-31",
+            "TWSE 上市收盤"
+          ],
+          [
+            "6488",
+            604,
+            "2026-12-31",
+            "TPEx 上櫃收盤"
+          ],
+          [
+            "5274",
+            9915,
+            "2026-12-31",
+            "TPEx 上櫃收盤"
+          ],
+          [
+            "8069",
+            149.5,
+            "2026-12-31",
+            "TPEx 上櫃收盤"
+          ]
+        ],
+        "unchanged": true,
+        "passed": true
+      },
+      {
+        "source": "web",
+        "view": 6,
+        "calls": [
+          [
+            "cnyes",
+            [
+              "USDTWD",
+              "0050",
+              "2330",
+              "5274",
+              "6488",
+              "8069",
+              "AAPL",
+              "QQQ"
+            ]
+          ]
+        ],
+        "responses": [
+          [
+            "ws.api.cnyes.com",
+            200
+          ]
+        ],
+        "issues": [],
+        "errors": 0,
+        "local": false,
+        "ms": 47,
+        "fx": 33.088,
+        "independent": true,
+        "prices": [
+          [
+            "AAPL",
+            337.33,
+            "2026-12-31",
+            "鉅亨網"
+          ],
+          [
+            "QQQ",
+            662.52,
+            "2026-12-31",
+            "鉅亨網"
+          ],
+          [
+            "0050",
+            90.9,
+            "2026-12-31",
+            "鉅亨網"
+          ],
+          [
+            "2330",
+            2150,
+            "2026-12-31",
+            "鉅亨網"
+          ],
+          [
+            "6488",
+            604,
+            "2026-12-31",
+            "鉅亨網"
+          ],
+          [
+            "5274",
+            9915,
+            "2026-12-31",
+            "鉅亨網"
+          ],
+          [
+            "8069",
+            149.5,
+            "2026-12-31",
+            "鉅亨網"
+          ]
+        ],
+        "unchanged": true,
+        "passed": true
+      },
+      {
+        "source": "web",
+        "view": 7,
+        "calls": [
+          [
+            "cnyes",
+            [
+              "USDTWD",
+              "0050",
+              "2330",
+              "5274",
+              "6488",
+              "8069",
+              "AAPL",
+              "QQQ"
+            ]
+          ]
+        ],
+        "responses": [
+          [
+            "ws.api.cnyes.com",
+            200
+          ]
+        ],
+        "issues": [],
+        "errors": 0,
+        "local": false,
+        "ms": 47,
+        "fx": 33.088,
+        "independent": true,
+        "prices": [
+          [
+            "AAPL",
+            337.33,
+            "2026-12-31",
+            "鉅亨網"
+          ],
+          [
+            "QQQ",
+            662.52,
+            "2026-12-31",
+            "鉅亨網"
+          ],
+          [
+            "0050",
+            90.9,
+            "2026-12-31",
+            "鉅亨網"
+          ],
+          [
+            "2330",
+            2150,
+            "2026-12-31",
+            "鉅亨網"
+          ],
+          [
+            "6488",
+            604,
+            "2026-12-31",
+            "鉅亨網"
+          ],
+          [
+            "5274",
+            9915,
+            "2026-12-31",
+            "鉅亨網"
+          ],
+          [
+            "8069",
+            149.5,
+            "2026-12-31",
+            "鉅亨網"
+          ]
+        ],
+        "unchanged": true,
+        "passed": true
+      },
+      {
+        "source": "file",
+        "view": 5,
+        "calls": [
+          [
+            "/api/stocks/portable/quotes",
+            [
+              "AAPL",
+              "QQQ",
+              "0050",
+              "2330",
+              "6488",
+              "5274",
+              "8069"
+            ]
+          ]
+        ],
+        "responses": [
+          [
+            "salarymate.sparcgx2420.chatgpt.site",
+            200
+          ]
+        ],
+        "issues": [],
+        "errors": 0,
+        "local": false,
+        "ms": 833,
+        "fx": 33.093,
+        "independent": true,
+        "prices": [
+          [
+            "AAPL",
+            337.33,
+            "2026-12-31",
+            "Nasdaq 最新行情"
+          ],
+          [
+            "QQQ",
+            662.52,
+            "2026-12-31",
+            "Nasdaq 最新行情"
+          ],
+          [
+            "0050",
+            90.9,
+            "2026-12-31",
+            "TWSE 上市收盤"
+          ],
+          [
+            "2330",
+            2150,
+            "2026-12-31",
+            "TWSE 上市收盤"
+          ],
+          [
+            "6488",
+            604,
+            "2026-12-31",
+            "TPEx 上櫃收盤"
+          ],
+          [
+            "5274",
+            9915,
+            "2026-12-31",
+            "TPEx 上櫃收盤"
+          ],
+          [
+            "8069",
+            149.5,
+            "2026-12-31",
+            "TPEx 上櫃收盤"
+          ]
+        ],
+        "unchanged": true,
+        "passed": true
+      },
+      {
+        "source": "file",
+        "view": 6,
+        "calls": [
+          [
+            "cnyes",
+            [
+              "USDTWD",
+              "0050",
+              "2330",
+              "5274",
+              "6488",
+              "8069",
+              "AAPL",
+              "QQQ"
+            ]
+          ]
+        ],
+        "responses": [
+          [
+            "ws.api.cnyes.com",
+            200
+          ]
+        ],
+        "issues": [],
+        "errors": 0,
+        "local": false,
+        "ms": 44,
+        "fx": 33.088,
+        "independent": true,
+        "prices": [
+          [
+            "AAPL",
+            337.33,
+            "2026-12-31",
+            "鉅亨網"
+          ],
+          [
+            "QQQ",
+            662.52,
+            "2026-12-31",
+            "鉅亨網"
+          ],
+          [
+            "0050",
+            90.9,
+            "2026-12-31",
+            "鉅亨網"
+          ],
+          [
+            "2330",
+            2150,
+            "2026-12-31",
+            "鉅亨網"
+          ],
+          [
+            "6488",
+            604,
+            "2026-12-31",
+            "鉅亨網"
+          ],
+          [
+            "5274",
+            9915,
+            "2026-12-31",
+            "鉅亨網"
+          ],
+          [
+            "8069",
+            149.5,
+            "2026-12-31",
+            "鉅亨網"
+          ]
+        ],
+        "unchanged": true,
+        "passed": true
+      },
+      {
+        "source": "file",
+        "view": 7,
+        "calls": [
+          [
+            "cnyes",
+            [
+              "USDTWD",
+              "0050",
+              "2330",
+              "5274",
+              "6488",
+              "8069",
+              "AAPL",
+              "QQQ"
+            ]
+          ]
+        ],
+        "responses": [
+          [
+            "ws.api.cnyes.com",
+            200
+          ]
+        ],
+        "issues": [],
+        "errors": 0,
+        "local": false,
+        "ms": 45,
+        "fx": 33.088,
+        "independent": true,
+        "prices": [
+          [
+            "AAPL",
+            337.33,
+            "2026-12-31",
+            "鉅亨網"
+          ],
+          [
+            "QQQ",
+            662.52,
+            "2026-12-31",
+            "鉅亨網"
+          ],
+          [
+            "0050",
+            90.9,
+            "2026-12-31",
+            "鉅亨網"
+          ],
+          [
+            "2330",
+            2150,
+            "2026-12-31",
+            "鉅亨網"
+          ],
+          [
+            "6488",
+            604,
+            "2026-12-31",
+            "鉅亨網"
+          ],
+          [
+            "5274",
+            9915,
+            "2026-12-31",
+            "鉅亨網"
+          ],
+          [
+            "8069",
+            149.5,
+            "2026-12-31",
+            "鉅亨網"
+          ]
+        ],
+        "unchanged": true,
+        "passed": true
+      }
+    ],
+    "settled-tools": [
+      {
+        "src": "web",
+        "view": 5,
+        "errors": [],
+        "inputs": [
+          {
+            "method": "GET",
+            "payload": null,
+            "referrer": false,
+            "cookie": false
+          }
+        ],
+        "initialSnapshotCount": 1,
+        "comparedToOriginal": 11,
+        "initialDiff": [
+          "sm79"
+        ],
+        "tools": [
+          "quick",
+          "backups",
+          "pdf",
+          "options",
+          "updates"
+        ],
+        "check": "目前已是最新公開版本 v8.7.4。",
+        "differences": [
+          [],
+          []
+        ],
+        "savedFields": true,
+        "fieldsAfterReload": true,
+        "identicalBytes": true,
+        "passed": true
+      },
+      {
+        "src": "web",
+        "view": 6,
+        "errors": [],
+        "inputs": [
+          {
+            "method": "GET",
+            "payload": null,
+            "referrer": false,
+            "cookie": false
+          }
+        ],
+        "initialSnapshotCount": 1,
+        "comparedToOriginal": 11,
+        "initialDiff": [
+          "sm79"
+        ],
+        "tools": [
+          "quick",
+          "backups",
+          "pdf",
+          "options",
+          "updates"
+        ],
+        "check": "目前已是最新公開版本 v8.7.4。",
+        "differences": [
+          [],
+          []
+        ],
+        "savedFields": true,
+        "fieldsAfterReload": true,
+        "identicalBytes": true,
+        "passed": true
+      },
+      {
+        "src": "web",
+        "view": 7,
+        "errors": [],
+        "inputs": [
+          {
+            "method": "GET",
+            "payload": null,
+            "referrer": false,
+            "cookie": false
+          }
+        ],
+        "initialSnapshotCount": 1,
+        "comparedToOriginal": 11,
+        "initialDiff": [
+          "sm79"
+        ],
+        "tools": [
+          "quick",
+          "backups",
+          "pdf",
+          "options",
+          "updates"
+        ],
+        "check": "目前已是最新公開版本 v8.7.4。",
+        "differences": [
+          [],
+          []
+        ],
+        "savedFields": true,
+        "fieldsAfterReload": true,
+        "identicalBytes": true,
+        "passed": true
+      },
+      {
+        "src": "file",
+        "view": 5,
+        "errors": [],
+        "inputs": [
+          {
+            "method": "GET",
+            "payload": null,
+            "referrer": false,
+            "cookie": false
+          }
+        ],
+        "initialSnapshotCount": 1,
+        "comparedToOriginal": 11,
+        "initialDiff": [
+          "sm79"
+        ],
+        "tools": [
+          "quick",
+          "backups",
+          "pdf",
+          "options",
+          "updates"
+        ],
+        "check": "目前已是最新公開版本 v8.7.4。",
+        "differences": [
+          [],
+          []
+        ],
+        "savedFields": true,
+        "fieldsAfterReload": true,
+        "identicalBytes": true,
+        "passed": true
+      },
+      {
+        "src": "file",
+        "view": 6,
+        "errors": [],
+        "inputs": [
+          {
+            "method": "GET",
+            "payload": null,
+            "referrer": false,
+            "cookie": false
+          }
+        ],
+        "initialSnapshotCount": 1,
+        "comparedToOriginal": 11,
+        "initialDiff": [
+          "sm79"
+        ],
+        "tools": [
+          "quick",
+          "backups",
+          "pdf",
+          "options",
+          "updates"
+        ],
+        "check": "目前已是最新公開版本 v8.7.4。",
+        "differences": [
+          [],
+          []
+        ],
+        "savedFields": true,
+        "fieldsAfterReload": true,
+        "identicalBytes": true,
+        "passed": true
+      },
+      {
+        "src": "file",
+        "view": 7,
+        "errors": [],
+        "inputs": [
+          {
+            "method": "GET",
+            "payload": null,
+            "referrer": false,
+            "cookie": false
+          }
+        ],
+        "initialSnapshotCount": 1,
+        "comparedToOriginal": 11,
+        "initialDiff": [
+          "sm79"
+        ],
+        "tools": [
+          "quick",
+          "backups",
+          "pdf",
+          "options",
+          "updates"
+        ],
+        "check": "目前已是最新公開版本 v8.7.4。",
+        "differences": [
+          [],
+          []
+        ],
+        "savedFields": true,
+        "fieldsAfterReload": true,
+        "identicalBytes": true,
+        "passed": true
+      }
+    ]
+  },
+  "desktopVerification": [
+    {
+      "electron": "44.9.0",
+      "platform": "win32",
+      "arch": "x64",
+      "views": [
+        {
+          "v": 5,
+          "menu": 5,
+          "count": 1,
+          "pdfBytes": 78987,
+          "version": "8.7.4",
+          "analysis": {
+            "symbol": "0050",
+            "bars": 180,
+            "points": 120,
+            "curves": 3,
+            "drawdown": true,
+            "unchanged": true
+          }
+        },
+        {
+          "v": 6,
+          "menu": 5,
+          "count": 2,
+          "pdfBytes": 78987,
+          "version": "8.7.4",
+          "analysis": {
+            "symbol": "0050",
+            "bars": 180,
+            "points": 120,
+            "curves": 3,
+            "drawdown": true,
+            "unchanged": true
+          }
+        },
+        {
+          "v": 7,
+          "menu": 5,
+          "count": 3,
+          "pdfBytes": 78987,
+          "version": "8.7.4",
+          "analysis": {
+            "symbol": "0050",
+            "bars": 180,
+            "points": 120,
+            "curves": 3,
+            "drawdown": true,
+            "unchanged": true
+          }
+        }
+      ],
+      "errors": [],
+      "passed": true
+    },
+    {
+      "electron": "44.9.0",
+      "platform": "darwin",
+      "arch": "arm64",
+      "views": [
+        {
+          "v": 5,
+          "menu": 5,
+          "count": 1,
+          "pdfBytes": 228661,
+          "version": "8.7.4",
+          "analysis": {
+            "symbol": "0050",
+            "bars": 180,
+            "points": 120,
+            "curves": 3,
+            "drawdown": true,
+            "unchanged": true
+          }
+        },
+        {
+          "v": 6,
+          "menu": 5,
+          "count": 2,
+          "pdfBytes": 228661,
+          "version": "8.7.4",
+          "analysis": {
+            "symbol": "0050",
+            "bars": 180,
+            "points": 120,
+            "curves": 3,
+            "drawdown": true,
+            "unchanged": true
+          }
+        },
+        {
+          "v": 7,
+          "menu": 5,
+          "count": 3,
+          "pdfBytes": 228661,
+          "version": "8.7.4",
+          "analysis": {
+            "symbol": "0050",
+            "bars": 180,
+            "points": 120,
+            "curves": 3,
+            "drawdown": true,
+            "unchanged": true
+          }
+        }
+      ],
+      "errors": [],
+      "passed": true
+    }
+  ],
+  "regressionCases": {
+    "backup": [
+      "5 minute timer, unchanged skip",
+      "changed ledger creates verified copy",
+      "retention after 12 writes, newest 10 kept",
+      "damaged backup, delete guard and isolation",
+      "aborted write kept all other snapshots",
+      "storage unavailable leaves ledger intact",
+      "stale read fails closed",
+      "clear guarded by successful ledger reset"
+    ],
+    "functional": [
+      "home pin and five entries",
+      "in-place dialogs",
+      "record form and draft guard",
+      "overtime form and draft guard",
+      "leave form and draft guard",
+      "transaction form and draft guard",
+      "settings persist and dismissal guard",
+      "PDF scope, payroll vs payment, empty range, print privacy",
+      "update checks and privacy",
+      "verified backup, reload, original fields",
+      "cancel merge without writes",
+      "confirmed restore with pre-import recovery copy"
+    ],
+    "signals": [
+      "first selection is the only history request",
+      "two accounts, personal threshold and 20% scenario",
+      "20/60/120, keyboard, pointer, curve controls, drawdown and zero extra requests",
+      "explicit comparison, swap, per-instrument currency and cache reuse",
+      "opt-in public price cache only",
+      "cancelled slow selection cannot overwrite the next instrument",
+      "short holds direction",
+      "gap holds direction",
+      "extreme holds direction",
+      "partial holds direction",
+      "stale holds direction",
+      "invalid holds direction",
+      "escape source labels and block untrusted links",
+      "offline pause, cold persisted chart, reconnect and local deletion",
+      "numeric privacy mask",
+      "warm read and 36 range switches",
+      "individual stock detail stays available",
+      "ledger immutability, API privacy, interface and CSP"
+    ]
+  },
+  "rollout": {
+    "initialAPK": 404,
+    "initialShell": "prior build",
+    "recovery": "new APK and cache validated before five measured rounds",
+    "excludedProbe": "2027-01-02T02:03:20+00:00"
+  },
+  "legacy": {
+    "web-all": {
+      "passed": true
+    },
+    "web-annual": {
+      "v": 5,
+      "count": 18,
+      "payrollMonth": "2026-12",
+      "payment": "2027-01-05",
+      "gross2026": 0,
+      "gross2027": 144300,
+      "bonus": 92500,
+      "taxable": 141100,
+      "withheld": 4625,
+      "net": 137575,
+      "version": "8.7.4"
+    },
+    "web-bonus": {
+      "v": 5,
+      "count": 149,
+      "choices": {
+        "fixed": "經常性全薪 $43,000",
+        "base": "本薪／底薪 $34,000",
+        "meal": "本薪＋伙食津貼 $37,000",
+        "custom": "自訂金額"
+      },
+      "examples": [
+        [
+          0.5,
+          18500,
+          0,
+          0,
+          18500
+        ],
+        [
+          1,
+          37000,
+          0,
+          0,
+          37000
+        ],
+        [
+          1.5,
+          55500,
+          0,
+          0,
+          55500
+        ],
+        [
+          2,
+          74000,
+          0,
+          0,
+          74000
+        ],
+        [
+          2.5,
+          92500,
+          4625,
+          0,
+          87875
+        ],
+        [
+          3,
+          111000,
+          5550,
+          0,
+          105450
+        ]
+      ],
+      "archived": {
+        "records": 4,
+        "estimates": 2,
+        "transactions": 5
+      },
+      "layouts": {
+        "total": 80,
+        "styles": [
+          "default",
+          "glass",
+          "autumn",
+          "doodle",
+          "cream",
+          "dusk",
+          "pencil",
+          "studio",
+          "macaron-luxe",
+          "pixel-luxe"
+        ],
+        "palettes": [
+          "horizon",
+          "aurora",
+          "blossom",
+          "opal",
+          "citrus",
+          "synthwave",
+          "afterglow",
+          "ember",
+          "supernova",
+          "riviera",
+          "sorbet",
+          "absinthe",
+          "lagoon",
+          "sunset",
+          "ultraviolet",
+          "reef"
+        ],
+        "widths": [
+          320,
+          390,
+          768,
+          1024,
+          1440
+        ],
+        "failures": {}
+      }
+    },
+    "web-history": {
+      "v": 5,
+      "net": {
+        "a20261": 41600,
+        "a202612": 137575,
+        "b20271": 31600
+      },
+      "snapshotCount": 1,
+      "originalFields": 142,
+      "monthly": [
+        0,
+        0,
+        0
+      ],
+      "reloaded": true,
+      "hourly": {
+        "a20261": [
+          128,
+          26880
+        ],
+        "a202612": [
+          0,
+          48000
+        ],
+        "b20271": [
+          174,
+          34800
+        ]
+      }
+    },
+    "android-all": {
+      "passed": true
+    },
+    "android-annual": {
+      "v": 5,
+      "count": 18,
+      "payrollMonth": "2026-12",
+      "payment": "2027-01-05",
+      "gross2026": 0,
+      "gross2027": 144300,
+      "bonus": 92500,
+      "taxable": 141100,
+      "withheld": 4625,
+      "net": 137575,
+      "version": "8.7.4"
+    },
+    "android-bonus": {
+      "v": 5,
+      "count": 149,
+      "choices": {
+        "fixed": "經常性全薪 $43,000",
+        "base": "本薪／底薪 $34,000",
+        "meal": "本薪＋伙食津貼 $37,000",
+        "custom": "自訂金額"
+      },
+      "examples": [
+        [
+          0.5,
+          18500,
+          0,
+          0,
+          18500
+        ],
+        [
+          1,
+          37000,
+          0,
+          0,
+          37000
+        ],
+        [
+          1.5,
+          55500,
+          0,
+          0,
+          55500
+        ],
+        [
+          2,
+          74000,
+          0,
+          0,
+          74000
+        ],
+        [
+          2.5,
+          92500,
+          4625,
+          0,
+          87875
+        ],
+        [
+          3,
+          111000,
+          5550,
+          0,
+          105450
+        ]
+      ],
+      "archived": {
+        "records": 4,
+        "estimates": 2,
+        "transactions": 5
+      },
+      "layouts": {
+        "total": 80,
+        "styles": [
+          "default",
+          "glass",
+          "autumn",
+          "doodle",
+          "cream",
+          "dusk",
+          "pencil",
+          "studio",
+          "macaron-luxe",
+          "pixel-luxe"
+        ],
+        "palettes": [
+          "horizon",
+          "aurora",
+          "blossom",
+          "opal",
+          "citrus",
+          "synthwave",
+          "afterglow",
+          "ember",
+          "supernova",
+          "riviera",
+          "sorbet",
+          "absinthe",
+          "lagoon",
+          "sunset",
+          "ultraviolet",
+          "reef"
+        ],
+        "widths": [
+          320,
+          390,
+          768,
+          1024,
+          1440
+        ],
+        "failures": {}
+      }
+    },
+    "android-history": {
+      "v": 5,
+      "net": {
+        "a20261": 41600,
+        "a202612": 137575,
+        "b20271": 31600
+      },
+      "snapshotCount": 1,
+      "originalFields": 142,
+      "monthly": [
+        0,
+        0,
+        0
+      ],
+      "reloaded": true,
+      "hourly": {
+        "a20261": [
+          128,
+          26880
+        ],
+        "a202612": [
+          0,
+          48000
+        ],
+        "b20271": [
+          174,
+          34800
+        ]
+      }
+    }
+  },
+  "publicChecks": [
+    {
+      "key": "production-market-ui",
+      "passed": true,
+      "count": 6,
+      "sha256": "b3dcfeffd9ac714d653c654005c95627ebdee0ba21a886677dee5f02b8f866d1"
+    },
+    {
+      "key": "production-otc",
+      "passed": true,
+      "count": 6,
+      "sha256": "b3dcfeffd9ac714d653c654005c95627ebdee0ba21a886677dee5f02b8f866d1"
+    },
+    {
+      "key": "production-quotes-ui",
+      "passed": true,
+      "count": 6,
+      "sha256": "b3dcfeffd9ac714d653c654005c95627ebdee0ba21a886677dee5f02b8f866d1"
+    }
+  ],
+  "regressionProvenance": {
+    "baseline": "8.7.3",
+    "firstRelease": "8.7.4 build 1",
+    "release": "8.7.4 build 2",
+    "marketClosed": true,
+    "physicalAndroidDevice": false,
+    "realTimeSessionTested": false,
+    "installedMarketTest": "synthetic ledger, real public market data"
+  }
+}

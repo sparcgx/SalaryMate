@@ -2,7 +2,7 @@
 
 ## v8.7.4 封裝 2 · 台美股查價與上櫃歷史行情
 
-[開啟正式網站](https://salarymate.sparcgx2420.chatgpt.site/) · [桌面與離線版發行頁](https://github.com/sparcgx/SalaryMate/releases/tag/v8.7.4-desktop.2) · [Android 發行頁](https://github.com/sparcgx/SalaryMate/releases/tag/v8.7.4-android.2) · [測試與建置說明](sites-source/tests/v874/README.md)
+[開啟正式網站](https://salarymate.sparcgx2420.chatgpt.site/) · [桌面與離線版發行頁](https://github.com/sparcgx/SalaryMate/releases/tag/v8.7.4-desktop.2) · [Android 發行頁](https://github.com/sparcgx/SalaryMate/releases/tag/v8.7.4-android.2) · [完整測試報告](sites-source/release-evidence/v8.7.4/) · [PDF](sites-source/release-evidence/v8.7.4/SalaryMate_v8.7.4_Test_Report.pdf) · [測試與建置說明](sites-source/tests/v874/README.md)
 
 | 平台 | 下載 |
 | --- | --- |
