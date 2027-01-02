@@ -1,6 +1,4 @@
-// The Windows job ships the single cross-platform .smupdate. ARM64 gzip
-// can choose a different deflate stream. Pin every uncompressed byte on
-// both hosts and the actual downloadable gzip stream on Windows.
+// Require the exact same artifact, including both gzip headers, on every host.
 import {readFile} from 'node:fs/promises';
 import {gunzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
@@ -32,4 +30,4 @@ for(const file of manifest.files){
   const disk=await readFile(new URL('../'+file.path,path));
   assert.ok(data.equals(disk),file.path);
 }
-if(process.platform==='win32')assert.equal(stats.gzip,'2aa7d740dabaac51f162651a9f4764124bd11e28c9e310e4b6909a880d4b9378');
+assert.equal(stats.gzip,'2aa7d740dabaac51f162651a9f4764124bd11e28c9e310e4b6909a880d4b9378');

@@ -1,6 +1,7 @@
 import {readFile,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {gzipSync} from 'node:zlib';
+import releaseGzip from './v874/release-gzip.cjs';
 import {Script} from 'node:vm';
 import {createHash} from 'node:crypto';
 export const version='8.7.4';
@@ -124,6 +125,6 @@ export async function writeDesktopBridge(stage,bridgeUrl){
   const args=[file,createHash('sha256').update(raw).digest('hex'),raw.length];
   const bridge=await readFile(new URL('./v872/desktop-bridge.js',import.meta.url),'utf8')+'\n;('+installDesktopDownload.toString()+')(...'+JSON.stringify(args)+');\n';
   new Script(bridge,{filename:'web-bridge.js'});
-  await writeFile(join(stage,'offline.gz'),gzipSync(raw,{level:9}));
+  await writeFile(join(stage,'offline.gz'),releaseGzip(gzipSync(raw,{level:9})));
   await writeFile(join(stage,'web-bridge.js'),bridge);
 }

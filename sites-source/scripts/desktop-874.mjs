@@ -39,3 +39,9 @@ const apiFiles=`);
 }
 const interfaces=await read(adapter);
 if(!interfaces.includes('standalone-874.mjs'))await writeFile(file(adapter),once(interfaces,'standalone-873.mjs','standalone-874.mjs'));
+const packer='native-desktop/scripts/build-content-update.cjs';
+const packaging=await read(packer);
+if(!packaging.includes('v874/release-gzip.cjs')){
+  await writeFile(file(packer),once(packaging,'async function write(name,bytes,extra){',
+    "async function write(name,bytes,extra){require('../../scripts/v874/release-gzip.cjs')(bytes);"));
+}
