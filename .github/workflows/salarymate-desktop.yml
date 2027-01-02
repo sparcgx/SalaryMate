@@ -122,6 +122,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # Shared public API dependencies also rebuild the legacy desktop app.
+          # Verify its archived artifacts without ever republishing v7.6.1.
+          if [ "$(node -p "require('./sites-source/native-desktop/package.json').version")" = '7.6.1' ]; then
+            gh release view v7.6.1-desktop.5 --json tagName,isDraft,isPrerelease,assets |
+              jq -e '.tagName=="v7.6.1-desktop.5" and (.isDraft==false) and (.isPrerelease==false) and
+                ([.assets[] | select(.size>0) | .name] |
+                contains(["SalaryMate_v7.6.1_win_x64.exe","SalaryMate_v7.6.1_mac_arm64.dmg","SalaryMate_v7.6.1_content.smupdate"]))'
+            exit 0
+          fi
           current=$(gh api repos/"$GITHUB_REPOSITORY"/git/ref/heads/dev/v5.0.0-dev.2 --jq .object.sha)
           test "$current" = "$GITHUB_SHA" || { echo "Source advanced; do not publish stale installers." >&2; exit 1; }
           tag=v7.6.1-desktop.5

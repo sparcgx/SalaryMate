@@ -1,7 +1,7 @@
 // Official public closing-price snapshot. Never send symbols or holdings upstream.
 export function createTwseCloseLookup(fetcher=fetch, clock=()=>Date.now()) {
   const URL='https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL';
-  const TTL=300000, RETRY_DELAY=60000, TIMEOUT=10000, MAX_BYTES=2*1024*1024, MAX_ROWS=10000;
+  const TTL=300000, RETRY_DELAY=60000, TIMEOUT=3800, MAX_BYTES=2*1024*1024, MAX_ROWS=10000;
   let cache=null, failure=null, pending=null;
   const problem=code=>Object.assign(new Error(code),{code});
   const elapsedWithin=(now,then,limit)=>now>=then&&now-then<limit;
@@ -91,7 +91,9 @@ export function createTwseCloseLookup(fetcher=fetch, clock=()=>Date.now()) {
   return async function lookup() {
     let at;try{at=now();}catch(error){return copy(result(cache?'stale':'unavailable',error.code));}
     if(pending)return copy(await pending);
-    if(cache&&elapsedWithin(at,cache.at,TTL))return copy(result('fresh'));
+    // Break the regular five-minute TTL at Taipei 13:30 (05:30 UTC).
+    const closingDay=ms=>Math.floor((ms-19800000)/86400000);
+    if(cache&&closingDay(at)===closingDay(cache.at)&&elapsedWithin(at,cache.at,TTL))return copy(result('fresh'));
     if(failure&&elapsedWithin(at,failure.at,RETRY_DELAY))return copy(result(cache?'stale':'unavailable',failure.error));
     const work=refresh(at);pending=work;
     try{return copy(await work);}finally{if(pending===work)pending=null;}

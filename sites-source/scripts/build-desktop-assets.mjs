@@ -94,7 +94,7 @@ new vm.Script(startup);await fs.writeFile(path.join(stage,'startup.js'),startup)
 let reference=await fs.readFile(path.join(stage,'reference-tools.js'),'utf8');
 reference=once(reference,'root.SalaryMateReference=','root.SalaryMateClassicReference=');
 reference=once(reference,'root.SalaryMatePortable?.marketOrigin||location.origin',"'salarymate://app'");await fs.writeFile(path.join(stage,'reference-tools.js'),reference);
-const apiFiles=['price-history.mjs','stock-market.mjs','market-hours.mjs','dividend-market.mjs','intraday-nav.mjs','twse-close.mjs','reference-api.mjs','fx-snapshot.mjs','fx-observations.json'];
+const apiFiles=['tpex-archive-874.mjs','tpex-history-874.mjs','market-reader-874.mjs','price-history.mjs','hosted-history-873.mjs','stock-market.mjs','market-hours.mjs','dividend-market.mjs','intraday-nav.mjs','twse-close.mjs','reference-api.mjs','fx-snapshot.mjs','fx-observations.json'];
 await fs.mkdir(path.join(native,'api'),{recursive:true});
 for(const file of apiFiles)await fs.copyFile(path.join(root,'server',file),path.join(native,'api',file));
 // Retired images only. Current and compatibility flight assets remain intact.

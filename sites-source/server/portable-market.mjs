@@ -9,7 +9,7 @@ export function createPortableMarket(handleMarket) {
     ['/api/stocks/portable/lookup','/api/stocks/lookup'],
     ['/api/stocks/portable/dividends','/api/stocks/dividends']
   ]);
-  return async request=>{
+  return async (request,store)=>{
     const url=new URL(request.url),target=routes.get(url.pathname),origin=request.headers.get('origin');
     if(!target)return new Response('Not found',{status:404});
     // Allow local HTML, this host, and the owner's exact GitHub Pages origin only.
@@ -25,7 +25,7 @@ export function createPortableMarket(handleMarket) {
     const to=new URL(target,url.origin);
     if(target==='/api/stocks/history'&&url.search==='?range=120')to.search='?range=120';
     const forwarded=new Request(to,{method:'POST',headers,body:request.body,duplex:'half'});
-    const result=await handleMarket(forwarded),responseHeaders=new Headers(result.headers);
+    const result=await handleMarket(forwarded,store),responseHeaders=new Headers(result.headers);
     for(const [key,value] of Object.entries(cors))responseHeaders.set(key,value);
     return new Response(result.body,{status:result.status,headers:responseHeaders});
   };

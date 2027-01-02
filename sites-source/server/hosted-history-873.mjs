@@ -3,8 +3,8 @@ import {createPriceHistory} from './price-history.mjs';
 // Only the hosted, extended lookup opts into this adapter. All clients already
 // fetch a separate, labelled series on service failure. A fragment returned
 // with HTTP 200 must never suppress that recovery. Never splice providers.
-export function createHostedPriceHistory(read,clock=()=>Date.now(),calendars){
-  const basic=createPriceHistory(read,clock,calendars);
+export function createHostedPriceHistory(read,clock=()=>Date.now(),calendars,openData=null,hints=null){
+  const basic=createPriceHistory(read,clock,calendars,openData,hints);
   const pending=new Map();
   const tp='https://www.tpex.org.tw/www/zh-tw/afterTrading/tradingStock?';
   const unavailable=()=>new Error('上櫃歷史行情部分月份未能取得，請改查備援來源。');
@@ -16,8 +16,8 @@ export function createHostedPriceHistory(read,clock=()=>Date.now(),calendars){
     pending.set(url,job);
     return job;
   }
-  return async function lookup(instrument,extended=false){
-    if(!extended||instrument.market!=='TW')return basic(instrument,extended);
+  return async function lookup(instrument,extended=false,store){
+    if(!extended||instrument.market!=='TW')return basic(instrument,extended,store);
     const symbol=instrument.symbol;
     let missing=false,deadline;
     const guarded=async (url,...options)=>{
@@ -40,7 +40,7 @@ export function createHostedPriceHistory(read,clock=()=>Date.now(),calendars){
       }catch(error){missing=true;throw error}
       finally{clearTimeout(timer)}
     };
-    const history=await createPriceHistory(guarded,clock,calendars)(instrument,true);
+    const history=await createPriceHistory(guarded,clock,calendars,openData,hints)(instrument,true,store);
     // A valid empty month (IPO, suspension or a holiday) is not an outage.
     // If this proves to be a suspended listed instrument, keep its TWSE data.
     // Normal stale/invalid-row handling stays in the shared analysis engine.
