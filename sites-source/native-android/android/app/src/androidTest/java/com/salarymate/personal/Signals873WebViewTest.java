@@ -34,10 +34,48 @@ public class Signals873WebViewTest {
         throw new AssertionError("Did not satisfy " + expression);
     }
 
+    @Test public void batchFallbackAndManualPriceIsolation() throws Exception {
+        try (ActivityScenario<MainActivity> a = ActivityScenario.launch(MainActivity.class)) {
+            waitFor(a,"!!(window.SalaryMateMarket && document.body)");
+            assertEquals("\"8.7.4\"",js(a,"SalaryMateMarket.version"));
+            js(a,"""
+                (async()=>{
+                  const old=window.fetch,now=Date.parse('2027-01-02T01:00Z');
+                  const before=localStorage.getItem('salarymate_v5_full_state');
+                  const calls=[],tw={id:'t',market:'TW',symbol:'6488',currency:'TWD',account:'local-private',quotePrice:123};
+                  const assets=[tw,{...tw,id:'x'}, {...tw,id:'y',priceUpdateMode:'manual',symbol:'0999'},
+                    {id:'a',market:'US',symbol:'AAPL',currency:'USD',quoteFx:32}];
+                  window.batchQA=null;
+                  try{
+                    window.fetch=async (url,options)=>{
+                      calls.push(url+' '+(options.body||''));
+                      const content=url.includes('cnyes')?{data:[
+                        {0:'USS:AAPL:STOCK',6:137,200007:1798750801},
+                        {0:'FX:USDTWD:FOREX',6:33,200007:1798704041}
+                      ]}:{quotes:[{market:'TW',symbol:'6488',currency:'TWD',price:604,
+                      date:'2026-12-31',priceKind:'close',source:'TPEx 上櫃收盤'}],errors:[]};
+                      return new Response(JSON.stringify(content));
+                    };
+                    const result=await SalaryMateMarket.fetchQuotes(assets,{now});
+                    const changed=SalaryMateMarket.applyQuotes(assets,result,{now,auto:true});
+                    window.batchQA=calls.length===2&&calls[1].includes('6488')&&!calls[1].includes('AAPL')&&
+                      !/local-private|0999|quotePrice/.test(calls.join(' '))&&changed.updated.length===3&&
+                      assets[0].quotePrice===604&&assets[1].quotePrice===604&&assets[2].quotePrice===123&&
+                      assets[3].quotePrice===137&&assets[3].quoteFx===33&&
+                      localStorage.getItem('salarymate_v5_full_state')===before;
+                  }catch(e){window.batchQA=String(e)}
+                  finally{window.fetch=old}
+                })();true
+                """);
+            waitFor(a,"window.batchQA!=null");
+            assertEquals("true",js(a,"window.batchQA"));
+        }
+    }
+
     @Test public void activeChartAndDegradedState() throws Exception {
         try (ActivityScenario<MainActivity> a = ActivityScenario.launch(MainActivity.class)) {
             waitFor(a, "!!(window.SMSignals873 && window.SalaryMateInsights && document.body)");
-            assertEquals("\"8.7.3\"", js(a, "SalaryMateInsights.version"));
+            assertEquals("\"8.7.4\"", js(a, "SalaryMateInsights.version"));
             assertEquals("true", js(a, """
                 (() => {
                   const si=SalaryMateInsights;

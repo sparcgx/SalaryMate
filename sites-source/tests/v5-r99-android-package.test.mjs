@@ -12,8 +12,8 @@ test('Android uses its own stable package and signer, with one launcher alongsid
  const gradle=read('native-android/android/app/build.gradle');
  assert.match(gradle,/applicationId "com.sparcgx.salarymate"/);
  const version=JSON.parse(read('native-android/package.json')).version;
- assert.equal(version,'8.7.3');
- assert.match(gradle,/versionCode 8070301/);assert.ok(gradle.includes('versionName "'+version+'"'));
+ assert.equal(version,'8.7.4');
+ assert.match(gradle,/versionCode 8070401/);assert.ok(gradle.includes('versionName "'+version+'"'));
  const signer='258b708bf3925bd85757e675e5dfdb5991533ec6019ff12b172650c11b77cb3a';
  assert.ok(gradle.includes(signer)&&read('scripts/verify-android-apk.py').includes(signer));
  assert.ok(gradle.includes('Wrong Android release signing certificate'));
@@ -39,7 +39,7 @@ test('Android assets preserve the selected release, offline source and integrati
   const bytes=fs.readFileSync(new URL('native-android/www/'+file.path,root));
   assert.equal(bytes.length,file.bytes,file.path);assert.equal(createHash('sha256').update(bytes).digest('hex'),file.sha256,file.path);
   if(multi && file.path==='offline-source.bin'){
-   assert.equal(file.sha256,'0851bbb84eb9eb1e85e5c19a0a6d59850263164079db78f00255f5dee646b47a');
+   assert.equal(file.sha256,'cca8a6fdf6a1cc253f6680ddd6f95e068034c9c33756521e61915ab51d7a33c3');
    assert.deepEqual(bytes,fs.readFileSync(new URL(meta.source,root)));
   }
   else if(multi && file.path.startsWith('art/'))assert.equal(bytes.toString('ascii',8,12),'WEBP');
@@ -69,7 +69,7 @@ test('Android assets preserve the selected release, offline source and integrati
   assert.equal(Object.keys(context.SalaryMateAndroidLooks.examples).length, 10);
   assert.match(context.SalaryMateAndroidLooks.css,/\.g87-grid/);
   assert.ok(html.includes('ORDER.includes(current)'));
-  assert.ok(html.includes('Android v8.7.3'));
+  assert.ok(html.includes('Android v8.7.4'));
   assert.ok(html.includes('從舊版匯入備份') && html.includes('薪伴 SalaryMate'));
   assert.ok(html.includes('請保留舊 App'));
   assert.ok(!html.includes('直接覆蓋安裝'));

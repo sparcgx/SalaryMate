@@ -4,7 +4,7 @@ const {chromium}=require('node:module').createRequire(require('node:path').resol
 const assert=require('assert/strict'),path=require('path');
 const origin='https://salarymate.sparcgx2420.chatgpt.site';
 const previousVersion=process.argv[4]||'7.7.8';
-assert.ok(['7.7.8','8.7.1','8.7.2'].includes(previousVersion));
+assert.ok(['7.7.8','8.7.1','8.7.2','8.7.3'].includes(previousVersion));
 const data={schemaVersion:15,appVersion:'7.7.8',companies:[{id:'ex',name:'覆蓋測試',isCurrent:true,baseSalary:43210,employmentStartDate:'2025-02-01'}],records:[{id:'record',year:2026,month:12,baseSalary:43210,companyId:'ex',payDate:'2026-12-01',note:'測試 7.7.8'}],overtimeLogs:[],leaveRecords:[],compTimeCredits:[],compTimeSettlements:[],yearEndEstimates:[],salaryAdjustments:[],investmentRecords:[],stockPortfolio:{assets:[],transactions:[]},uiPreferences:{selectedYear:2026}};
 (async()=>{
  const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chrome',headless:true,args:['--disable-background-networking','--disable-extensions','--disable-sync','--no-first-run','--disable-component-update']});
@@ -34,7 +34,7 @@ const data={schemaVersion:15,appVersion:'7.7.8',companies:[{id:'ex',name:'覆蓋
    await page.evaluate(({code,data})=>{rawPut('salarymate_v5_full_state',JSON.stringify(data));rawPut('salarymate_ui_choice',code)},{code,data});
    const read=async()=>{await page.waitForFunction(()=>document.querySelector('main')?.innerText.includes('43,210'));return page.evaluate(()=>[SalaryMateShell.current,rawRead('salarymate_v5_full_state'),rawRead('salarymate_ui_choice')]);};
 await page.reload();const before=await read();assert.equal(await page.evaluate(()=>SalaryMateShell.version),previousVersion);
-   folder=path.resolve(process.argv[3]);await page.reload();const after=await read();assert.equal(await page.evaluate(()=>SalaryMateShell.version),'8.7.3');
+   folder=path.resolve(process.argv[3]);await page.reload();const after=await read();assert.equal(await page.evaluate(()=>SalaryMateShell.version),'8.7.4');
    assert.deepEqual(after,before);assert.equal(after[0],code);
    if(code==='v7'){
      failure=true;await page.reload();await page.getByText('切換介面',{exact:true}).click();
@@ -140,7 +140,7 @@ await page.reload();const before=await read();assert.equal(await page.evaluate((
    await verify();
    assert.deepEqual(errors,[]);
    console.log('PASS',code,'two companies, 2026 → 2027, estimates and every original data field on disk after save and restart');
-console.log('PASS',code,previousVersion,'→ 8.7.3 preserves ledger and selected UI',code==='v7'?'· missing bundle recovery and invalid query tested':'');
+console.log('PASS',code,previousVersion,'→ 8.7.4 preserves ledger and selected UI',code==='v7'?'· missing bundle recovery and invalid query tested':'');
    await ctx.close();
  }
  } finally{await browser.close()}

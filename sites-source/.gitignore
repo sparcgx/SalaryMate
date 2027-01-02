@@ -24,3 +24,4 @@ native-desktop/api/
 native-desktop/release/
 native-desktop/content-manifest.json
 native-desktop/.content-base.smupdate
+tests/.qa-v874/

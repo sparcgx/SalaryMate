@@ -1,4 +1,4 @@
-/** Adapt the hash-checked 8.7.3 templates; changes must fail closed on source drift. */
+/** Adapt the hash-checked 8.7.4 templates; changes must fail closed on source drift. */
 function edit(text, anchor, replacement) {
   const index = text.indexOf(anchor);
   if (index < 0 || text.lastIndexOf(anchor) !== index) throw Error('Unexpected Android render code: ' + anchor.slice(0, 72));

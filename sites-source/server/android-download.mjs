@@ -1,5 +1,11 @@
 // Public release bytes are streamed with backpressure; never buffered in the Worker.
 export const androidRelease=Object.freeze({
+ version:'8.7.4',name:'SalaryMate_v8.7.4_Android.apk',bytes:31822985,
+ sha256:'92f6efb5388268eb821f135c0f8773d44d474bcabcaca82ea9b268793c30ab8c',
+ mirror:'a0917fcd07ee43af6d40ece2ae19ab581914f134',
+ parts:Object.freeze([4194304,4194304,4194304,4194304,4194304,4194304,4194304,2462857])
+});
+const android873=Object.freeze({
  version:'8.7.3',name:'SalaryMate_v8.7.3_Android.apk',bytes:31811449,
  sha256:'86848720a53c382a03b97fec46f63c20c45922429e537aacdda024f4cea2bc8f',
  mirror:'10adb717e2304abcb478fe037ce5ec98b2fde174',
@@ -39,7 +45,7 @@ const previousAndroidRelease=Object.freeze({
   sha256:'fb2abe5c70e5e3672a0ea7d12549ab45b4e6a4325fbbe390e0c8b421c74601b9',
   parts:[16777216,16777216,14288267]
 });
-const releases=[androidRelease,android872,android871Build2,android871First,android778,android532,previousAndroidRelease];
+const releases=[androidRelease,android873,android872,android871Build2,android871First,android778,android532,previousAndroidRelease];
 const releaseForPath=pathname=>releases.find(release=>pathname==='/downloads/'+release.name);
 export const isAndroidDownloadPath=pathname=>Boolean(releaseForPath(pathname));
 export async function androidDownload(request,fetcher=fetch){
