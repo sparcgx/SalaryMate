@@ -39,7 +39,7 @@ jobs:
           set -euo pipefail
           node ../scripts/v874/suite.mjs
           node --test ../tests/v871/desktop-backup.test.mjs ../tests/v5-formal-download.test.mjs ../tests/hosted-history-873.test.mjs ../tests/v874/*.test.mjs ../tests/.qa-v874/*.test.mjs ../tests/v5-twse-close-cache.test.mjs ../tests/v5-twse-close-integration.test.mjs ../tests/v5-live-market.test.mjs ../tests/v5-r46-market-sync.test.mjs ../tests/v5-r41-intraday.test.mjs ../tests/v5-investment-insights.test.mjs
-          node -e 'const fs=require("fs"),sha=b=>require("crypto").createHash("sha256").update(b).digest("hex");if(sha(fs.readFileSync("release/SalaryMate_v8.7.4_content.smupdate"))!=="2aa7d740dabaac51f162651a9f4764124bd11e28c9e310e4b6909a880d4b9378")process.exit(1)'
+          node ../scripts/v874/verify-content.mjs
       - name: Run payroll, ledger and new feature tests on the offline build
         env:
           SM_DESKTOP_TEST: '1'
@@ -112,7 +112,7 @@ jobs:
           set -euo pipefail
           node ../scripts/v874/suite.mjs
           node --test ../tests/v871/desktop-backup.test.mjs ../tests/v5-formal-download.test.mjs ../tests/hosted-history-873.test.mjs ../tests/v874/*.test.mjs ../tests/.qa-v874/*.test.mjs ../tests/v5-twse-close-cache.test.mjs ../tests/v5-twse-close-integration.test.mjs ../tests/v5-live-market.test.mjs ../tests/v5-r46-market-sync.test.mjs ../tests/v5-r41-intraday.test.mjs ../tests/v5-investment-insights.test.mjs
-          node -e 'const fs=require("fs"),sha=b=>require("crypto").createHash("sha256").update(b).digest("hex");if(sha(fs.readFileSync("release/SalaryMate_v8.7.4_content.smupdate"))!=="2aa7d740dabaac51f162651a9f4764124bd11e28c9e310e4b6909a880d4b9378")process.exit(1)'
+          node ../scripts/v874/verify-content.mjs
       - name: Verify desktop content and rollback including symbolic links
         run: |
           set -euo pipefail
