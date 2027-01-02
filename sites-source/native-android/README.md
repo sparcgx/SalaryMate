@@ -23,7 +23,7 @@
 
 使用 Node 22.13 以上、Python 3.10 以上、JDK 21、SDK API 36 和 Build Tools 36.0.0。設定 `JAVA_HOME` 和 `ANDROID_HOME`。以下指令從 `sites-source` 開始。Windows 使用 `gradlew.bat`。
 
-1. 準備 [正式版離線檔](https://github.com/sparcgx/SalaryMate/releases/download/v8.7.4-desktop.2/SalaryMate_v8.7.4_offline.html)，執行 `node scripts/prepare-android-874.mjs /path/to/SalaryMate_v8.7.4_offline.html`。若已附上 `releases/web/v8.7.4/SalaryMate.html`，省略路徑即可核對。正式離線檔 SHA-256 必須為 `cca8a6fdf6a1cc253f6680ddd6f95e068034c9c33756521e61915ab51d7a33c3`。
+1. 準備 [正式版離線檔](https://github.com/sparcgx/SalaryMate/releases/download/v8.7.4-desktop.2/SalaryMate_v8.7.4_offline.html)，執行 `node scripts/prepare-android-874.mjs /path/to/SalaryMate_v8.7.4_offline.html`。若已附上 `releases/web/v8.7.4/SalaryMate.html`，省略路徑即可核對。正式離線檔 SHA-256 必須為 `b3dcfeffd9ac714d653c654005c95627ebdee0ba21a886677dee5f02b8f866d1`。
 2. 在 `native-android` 執行 `npm ci --ignore-scripts`、`npm run android:sync`、`npm run android:check`。建置程式會核對離線版雜湊、介面結構和程式安全政策，並產生 Android 資源清單。
 3. 在 `native-android/android` 執行 `./gradlew :app:assembleDebug :app:testReleaseUnitTest :app:lintRelease`。測試版僅供獨立測試，禁止作為正式更新發布。
 4. 正式簽章透過本機安全環境提供 `SALARYMATE_KEYSTORE_FILE`、`SALARYMATE_KEY_ALIAS`、`SALARYMATE_STORE_PASSWORD` 和 `SALARYMATE_KEY_PASSWORD`。密碼和簽章備份不得放進 Git、報告、APK 或網站。Gradle 會核對新版憑證指紋 `258b708bf3925bd85757e675e5dfdb5991533ec6019ff12b172650c11b77cb3a`。
