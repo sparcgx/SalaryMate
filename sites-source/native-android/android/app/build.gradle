@@ -16,7 +16,7 @@ android {
         applicationId "com.sparcgx.salarymate"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 8070401
+        versionCode 8070402
         versionName "8.7.4"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {

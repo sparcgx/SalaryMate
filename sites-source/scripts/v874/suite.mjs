@@ -10,7 +10,7 @@ for(const name of await readdir(base)){
   if(name==='electron.cjs'){
     const previous=String.raw`assert.match(updateTitle,/8\.7\.3/);`;
     if(!suite.includes(previous))throw Error('Check the installed version assertion in the Electron suite');
-    suite=suite.replace(previous,String.raw`assert.match(updateTitle,/\bv8\.7\.4-desktop\.1\b/);`);
+    suite=suite.replace(previous,String.raw`assert.match(updateTitle,/\bv8\.7\.4-desktop\.2\b/);`);
   }
   await writeFile(new URL(name,dest),suite);
 }

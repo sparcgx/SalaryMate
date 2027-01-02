@@ -1,4 +1,4 @@
-name: SalaryMate v8.7.4 verified cross-platform release
+name: SalaryMate v8.7.4 build 2 verified cross-platform release
 on:
   push:
     branches: [dev/v5.0.0-dev.2]
@@ -10,7 +10,7 @@ on:
       - 'sites-source/tests/v874/**'
 env:
   SM_TEST_VERSION: '8.7.4'
-  SM_OFFLINE_SHA256: 'cca8a6fdf6a1cc253f6680ddd6f95e068034c9c33756521e61915ab51d7a33c3'
+  SM_OFFLINE_SHA256: 'b3dcfeffd9ac714d653c654005c95627ebdee0ba21a886677dee5f02b8f866d1'
 permissions:
   contents: read
 concurrency:
@@ -183,22 +183,22 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      PIN: 'a0917fcd07ee43af6d40ece2ae19ab581914f134'
-      APK: 'SalaryMate_v8.7.4_Android.apk'
-      SHA: '92f6efb5388268eb821f135c0f8773d44d474bcabcaca82ea9b268793c30ab8c'
+      PIN: '973f2ac290a0bb424dd9c6703021eada06e4b8fb'
+      APK: 'SalaryMate_v8.7.4_Android_build2.apk'
+      SHA: 'fa47bb10a9b37f255f392c60fc6a60d6cb805d4d7113dd23307291a66305f172'
       CERT: '258b708bf3925bd85757e675e5dfdb5991533ec6019ff12b172650c11b77cb3a'
     steps:
       - uses: actions/checkout@v4
       - name: Reassemble the signed release from immutable parts
         run: |
           set -euo pipefail
-          manifest=sites-source/releases/android/v8.7.4/release.json
+          manifest=sites-source/releases/android/v8.7.4-build2/release.json
           test "$(jq -r .sha256 "$manifest")" = "$SHA"
           test "$(jq -r .certificateSHA256 "$manifest")" = "$CERT"
           test "$(jq -r '.parts|length' "$manifest")" = 8
           mkdir output
           for index in {0..7}; do
-            part="apk/data/v8.7.4-0$index.bin"
+            part="apk/data/v8.7.4-build2-0$index.bin"
             test "$(jq -r ".parts[$index].path" "$manifest")" = "$part"
             curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' -H 'Accept-Encoding: identity' --retry 4 --max-time 120 \
               -o chunk "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$PIN/$part"
@@ -206,7 +206,7 @@ jobs:
             echo "$(jq -r ".parts[$index].sha256" "$manifest")  chunk" | sha256sum -c -
             cat chunk >> "output/$APK"
           done
-          cp sites-source/releases/android/v8.7.4/SHA256SUMS.txt output/
+          cp sites-source/releases/android/v8.7.4-build2/SHA256SUMS.txt output/
           (cd output && sha256sum -c SHA256SUMS.txt)
       - name: Verify package, signing continuity and bundled offline source
         env:
@@ -237,7 +237,10 @@ jobs:
           old=SalaryMate_v8.7.3_Android.apk
           gh release download v8.7.3-android.1 --pattern "$old"
           verify_apk "$old" 86848720a53c382a03b97fec46f63c20c45922429e537aacdda024f4cea2bc8f 31811449 8070301 8.7.3
-          verify_apk "output/$APK" "$SHA" 31822985 8070401 8.7.4
+          old=SalaryMate_v8.7.4_Android.apk
+          gh release download v8.7.4-android.1 --pattern "$old"
+          verify_apk "$old" 92f6efb5388268eb821f135c0f8773d44d474bcabcaca82ea9b268793c30ab8c 31822985 8070401 8.7.4
+          verify_apk "output/$APK" "$SHA" 31824389 8070402 8.7.4
           unzip -p "output/$APK" assets/public/offline-source.bin > offline.html
           echo "$SM_OFFLINE_SHA256  offline.html" | sha256sum -c -
       - uses: actions/upload-artifact@v4
@@ -269,7 +272,7 @@ jobs:
           sha256sum -c SHA256SUMS-win32-x64.txt
           sha256sum -c SHA256SUMS-darwin-arm64.txt
           echo "$SM_OFFLINE_SHA256  SalaryMate_v8.7.4_offline.html" | sha256sum -c -
-          echo "92f6efb5388268eb821f135c0f8773d44d474bcabcaca82ea9b268793c30ab8c  android/SalaryMate_v8.7.4_Android.apk" | sha256sum -c -
+          echo "fa47bb10a9b37f255f392c60fc6a60d6cb805d4d7113dd23307291a66305f172  android/SalaryMate_v8.7.4_Android_build2.apk" | sha256sum -c -
           (cd android && sha256sum -c SHA256SUMS.txt)
       - name: Check both drafts and compare every SHA-256 before making either version public
         env:
@@ -281,18 +284,20 @@ jobs:
             test "$(gh api "repos/$GH_REPO/git/ref/heads/dev/v5.0.0-dev.2" --jq .object.sha)" = "$GITHUB_SHA"
           }
           check_source
-          android=v8.7.4-android.1
-          desktop=v8.7.4-desktop.1
-          apk=SalaryMate_v8.7.4_Android.apk
+          android=v8.7.4-android.2
+          desktop=v8.7.4-desktop.2
+          apk=SalaryMate_v8.7.4_Android_build2.apk
           sha256sum SalaryMate_v8.7.4_{win_x64.exe,mac_arm64.dmg,content.smupdate,content.json,offline.html} > SHA256SUMS.txt
           cat > android.md <<'NOTES'
-          **薪伴 SalaryMate · Android 7.0 以上 · 版本碼 8070401**
+          **薪伴 SalaryMate · Android 7.0 以上 · 版本碼 8070402**
 
           5.0、6.0、7.0 同步修正上櫃歷史查詢經常出現的 HTTP 503。優先查櫃買日報，按交易日補入資料，保留月報和 FinMind 備援。台美股分批查價，保留已成功與手動維護的價格，缺價才補查。
 
-          已安裝薪伴 v8.7.1～v8.7.3 可直接更新。建議先另存 JSON。v7.7.8 與更早版本使用舊套件，請保留舊 App 並先匯出，再於薪伴匯入核對。
+          封裝 2 修正 5.0 合併相同備份時，重複加入沒有識別碼的舊年終設定。已有紀錄不會刪除。
 
-          [安裝與搬移](https://salarymate.sparcgx2420.chatgpt.site/downloads/android/) · [保留 v8.7.3](https://github.com/sparcgx/SalaryMate/releases/tag/v8.7.3-android.1) · [電腦與離線網頁](https://github.com/sparcgx/SalaryMate/releases/tag/v8.7.4-desktop.1)
+          已安裝薪伴 v8.7.1～v8.7.3 及 v8.7.4 封裝 1 可直接更新。建議先另存 JSON。v7.7.8 與更早版本使用舊套件，請保留舊 App 並先匯出，再於薪伴匯入核對。
+
+          [安裝與搬移](https://salarymate.sparcgx2420.chatgpt.site/downloads/android/) · [保留封裝 1](https://github.com/sparcgx/SalaryMate/releases/tag/v8.7.4-android.1) · [保留 v8.7.3](https://github.com/sparcgx/SalaryMate/releases/tag/v8.7.3-android.1) · [電腦與離線網頁](https://github.com/sparcgx/SalaryMate/releases/tag/v8.7.4-desktop.2)
 
           資料來源為金融監督管理委員會證券期貨局／證券櫃檯買賣中心 2026 年「[上櫃股票收盤行情](https://data.gov.tw/dataset/11371)」。本版整理 4 月 13 日至 12 月 31 日的公開收盤資料。此開放資料依[政府資料開放授權條款](https://data.gov.tw/license)（Open Government Data License）進行公眾釋出，使用者於遵守本條款各項規定之前提下，得利用之。
           NOTES
@@ -301,9 +306,10 @@ jobs:
 
           - 修正「股票投資 → 智慧分析」上櫃逐月查詢不穩定的問題。優先讀取櫃買每日收盤行情，按需補入新交易日，保留月報與 FinMind 整段備援。
           - 5.0、6.0、7.0 都採用分批查價，共用重複查詢。部分來源逾時仍可收到已完成的報價，保留手動價格和歷史紀錄。
+          - 封裝 2 修正 5.0 重複合併同一份備份時重複加入無識別碼的舊年終設定，保留所有已有紀錄與不同內容。
           - 核對交易日、代號、幣別和報價時間。未還原收盤價可能受除權息影響。離線時可查閱先前選擇保存的資料，更新行情需要網路。
 
-          [正式站](https://salarymate.sparcgx2420.chatgpt.site/) · [薪伴 Android APK](https://github.com/sparcgx/SalaryMate/releases/tag/v8.7.4-android.1) · [保留 v8.7.3](https://github.com/sparcgx/SalaryMate/releases/tag/v8.7.3-desktop.1)
+          [正式站](https://salarymate.sparcgx2420.chatgpt.site/) · [薪伴 Android APK](https://github.com/sparcgx/SalaryMate/releases/tag/v8.7.4-android.2) · [保留封裝 1](https://github.com/sparcgx/SalaryMate/releases/tag/v8.7.4-desktop.1) · [保留 v8.7.3](https://github.com/sparcgx/SalaryMate/releases/tag/v8.7.3-desktop.1)
 
           建議先另存完整 JSON。Windows x64 未經發行者簽章。Mac M 系列 ARM64 DMG 採臨時簽章，未經 Apple 公證。可在桌面更新中心匯入 .smupdate。SHA256SUMS.txt 可核對檔案。
 
@@ -353,8 +359,8 @@ jobs:
             done
             return 1
           }
-          prepare_release "$android" '薪伴 SalaryMate v8.7.4 · Android 台美股查價更新' android.md "android/$apk" android/SHA256SUMS.txt
-          prepare_release "$desktop" 'SalaryMate v8.7.4 · 台美股查價與上櫃歷史行情' desktop.md SalaryMate_v8.7.4_* SHA256SUMS*.txt verification-*.json
+          prepare_release "$android" '薪伴 SalaryMate v8.7.4 封裝 2 · Android 台美股查價更新' android.md "android/$apk" android/SHA256SUMS.txt
+          prepare_release "$desktop" 'SalaryMate v8.7.4 封裝 2 · 台美股查價與上櫃歷史行情' desktop.md SalaryMate_v8.7.4_* SHA256SUMS*.txt verification-*.json
           check_source
           if jq -e .draft "$android.json" >/dev/null; then
             gh release edit "$android" --draft=false --latest=false

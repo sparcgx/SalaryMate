@@ -1,22 +1,25 @@
 # SalaryMate
 
-## v8.7.4 台美股查價與上櫃歷史行情
+## v8.7.4 封裝 2 · 台美股查價與上櫃歷史行情
 
-[開啟正式網站](https://salarymate.sparcgx2420.chatgpt.site/) · [桌面與離線版發行頁](https://github.com/sparcgx/SalaryMate/releases/tag/v8.7.4-desktop.1) · [Android 發行頁](https://github.com/sparcgx/SalaryMate/releases/tag/v8.7.4-android.1) · [測試與建置說明](sites-source/tests/v874/README.md)
+[開啟正式網站](https://salarymate.sparcgx2420.chatgpt.site/) · [桌面與離線版發行頁](https://github.com/sparcgx/SalaryMate/releases/tag/v8.7.4-desktop.2) · [Android 發行頁](https://github.com/sparcgx/SalaryMate/releases/tag/v8.7.4-android.2) · [測試與建置說明](sites-source/tests/v874/README.md)
 
 | 平台 | 下載 |
 | --- | --- |
-| Windows x64 | [EXE 安裝包](https://github.com/sparcgx/SalaryMate/releases/download/v8.7.4-desktop.1/SalaryMate_v8.7.4_win_x64.exe) |
-| Mac M 系列 | [ARM64 DMG](https://github.com/sparcgx/SalaryMate/releases/download/v8.7.4-desktop.1/SalaryMate_v8.7.4_mac_arm64.dmg) |
-| 薪伴 Android | [APK](https://github.com/sparcgx/SalaryMate/releases/download/v8.7.4-android.1/SalaryMate_v8.7.4_Android.apk) · [更新與搬移帳本](https://salarymate.sparcgx2420.chatgpt.site/downloads/android/) |
-| 單一離線網頁 | [HTML](https://github.com/sparcgx/SalaryMate/releases/download/v8.7.4-desktop.1/SalaryMate_v8.7.4_offline.html) |
-| 桌面內容更新 | [在桌面更新中心匯入 .smupdate](https://github.com/sparcgx/SalaryMate/releases/download/v8.7.4-desktop.1/SalaryMate_v8.7.4_content.smupdate) |
+| Windows x64 | [EXE 安裝包](https://github.com/sparcgx/SalaryMate/releases/download/v8.7.4-desktop.2/SalaryMate_v8.7.4_win_x64.exe) |
+| Mac M 系列 | [ARM64 DMG](https://github.com/sparcgx/SalaryMate/releases/download/v8.7.4-desktop.2/SalaryMate_v8.7.4_mac_arm64.dmg) |
+| 薪伴 Android | [APK](https://github.com/sparcgx/SalaryMate/releases/download/v8.7.4-android.2/SalaryMate_v8.7.4_Android_build2.apk) · [更新與搬移帳本](https://salarymate.sparcgx2420.chatgpt.site/downloads/android/) |
+| 單一離線網頁 | [HTML](https://github.com/sparcgx/SalaryMate/releases/download/v8.7.4-desktop.2/SalaryMate_v8.7.4_offline.html) |
+| 桌面內容更新 | [在桌面更新中心匯入 .smupdate](https://github.com/sparcgx/SalaryMate/releases/download/v8.7.4-desktop.2/SalaryMate_v8.7.4_content.smupdate) |
 
 - **上櫃歷史收盤**　在 5.0、6.0、7.0 開啟「股票投資 → 智慧分析」。先以櫃買中心日報建立走勢，後續按交易日補入。仍可使用交易所月報與 FinMind 備援，缺價不補零。圖表使用未還原收盤價。
 - **台美股更新**　分批取得報價，相同查詢可共用資料。單一來源逾時保留其餘已完成的報價，只對缺少的項目補查。手動維護的價格、薪資和交易紀錄維持原樣。
-- **更新與備份**　安裝前建議匯出 JSON。薪伴 v8.7.1～v8.7.3 可直接安裝新版 APK。v7.7.8 及更早版本使用不同套件，請留著舊版，匯出後再於薪伴匯入。Windows 安裝包未經發行者簽章，Mac 採臨時簽章，未經 Apple 公證。
+- **合併備份**　5.0 再次匯入同一份備份時，不再重複加入缺少識別碼、內容相同的年終設定。已有紀錄和不同內容均會保留。
+- **更新與備份**　安裝前建議匯出 JSON。薪伴 v8.7.1～v8.7.3 及 v8.7.4 封裝 1 可直接安裝新版 APK。v7.7.8 及更早版本使用不同套件，請留著舊版，匯出後再於薪伴匯入。Windows 安裝包未經發行者簽章，Mac 採臨時簽章，未經 Apple 公證。
 
-更新即時行情需要網路。遇休市或來源暫未發布時，請核對畫面標示的交易日期。[上櫃資料來源與授權](sites-source/tests/v874/README.md#上櫃資料來源與授權) · [桌面檔案校驗碼](https://github.com/sparcgx/SalaryMate/releases/download/v8.7.4-desktop.1/SHA256SUMS.txt) · [Android 校驗碼](https://github.com/sparcgx/SalaryMate/releases/download/v8.7.4-android.1/SHA256SUMS.txt)
+更新即時行情需要網路。遇休市或來源暫未發布時，請核對畫面標示的交易日期。[上櫃資料來源與授權](sites-source/tests/v874/README.md#上櫃資料來源與授權) · [桌面檔案校驗碼](https://github.com/sparcgx/SalaryMate/releases/download/v8.7.4-desktop.2/SHA256SUMS.txt) · [Android 校驗碼](https://github.com/sparcgx/SalaryMate/releases/download/v8.7.4-android.2/SHA256SUMS.txt)
+
+保留封裝 1 的[桌面與離線版](https://github.com/sparcgx/SalaryMate/releases/tag/v8.7.4-desktop.1)及 [Android APK](https://github.com/sparcgx/SalaryMate/releases/tag/v8.7.4-android.1)。
 
 ## v8.7.3 智慧分析與持股風險
 

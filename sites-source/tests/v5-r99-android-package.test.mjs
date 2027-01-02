@@ -13,7 +13,7 @@ test('Android uses its own stable package and signer, with one launcher alongsid
  assert.match(gradle,/applicationId "com.sparcgx.salarymate"/);
  const version=JSON.parse(read('native-android/package.json')).version;
  assert.equal(version,'8.7.4');
- assert.match(gradle,/versionCode 8070401/);assert.ok(gradle.includes('versionName "'+version+'"'));
+ assert.match(gradle,/versionCode 8070402/);assert.ok(gradle.includes('versionName "'+version+'"'));
  const signer='258b708bf3925bd85757e675e5dfdb5991533ec6019ff12b172650c11b77cb3a';
  assert.ok(gradle.includes(signer)&&read('scripts/verify-android-apk.py').includes(signer));
  assert.ok(gradle.includes('Wrong Android release signing certificate'));
@@ -39,7 +39,7 @@ test('Android assets preserve the selected release, offline source and integrati
   const bytes=fs.readFileSync(new URL('native-android/www/'+file.path,root));
   assert.equal(bytes.length,file.bytes,file.path);assert.equal(createHash('sha256').update(bytes).digest('hex'),file.sha256,file.path);
   if(multi && file.path==='offline-source.bin'){
-   assert.equal(file.sha256,'cca8a6fdf6a1cc253f6680ddd6f95e068034c9c33756521e61915ab51d7a33c3');
+   assert.equal(file.sha256,'b3dcfeffd9ac714d653c654005c95627ebdee0ba21a886677dee5f02b8f866d1');
    assert.deepEqual(bytes,fs.readFileSync(new URL(meta.source,root)));
   }
   else if(multi && file.path.startsWith('art/'))assert.equal(bytes.toString('ascii',8,12),'WEBP');

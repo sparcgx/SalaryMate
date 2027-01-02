@@ -50,7 +50,7 @@ export async function run(page) {
       assert.match(history,/本薪＋伙食津貼/);
     }else assert.match(version,/本薪＋伙食津貼/);
     for(const type of ['win_x64.exe','mac_arm64.dmg']){
-      const tag=build!=='8.7.1'?'v'+build+'-desktop.1':'v8.7.1-desktop.2';
+      const tag='v'+build+'-desktop.'+(['8.7.1','8.7.4'].includes(build)?2:1);
       assert(links.includes('https://github.com/sparcgx/SalaryMate/releases/download/'+tag+'/SalaryMate_v'+build+'_'+type));
     }
     reports.push({v,count:build==='8.7.4'?18:build==='8.7.3'?16:build==='8.7.2'?14:12,payrollMonth:'2026-12',payment:'2027-01-05',gross2026:0,gross2027:144300,bonus:92500,taxable:141100,withheld:4625,net:137575,version:build});

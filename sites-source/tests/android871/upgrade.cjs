@@ -4,7 +4,7 @@ const {chromium}=require('node:module').createRequire(require('node:path').resol
 const assert=require('assert/strict'),path=require('path');
 const origin='https://salarymate.sparcgx2420.chatgpt.site';
 const previousVersion=process.argv[4]||'7.7.8';
-assert.ok(['7.7.8','8.7.1','8.7.2','8.7.3'].includes(previousVersion));
+assert.ok(['7.7.8','8.7.1','8.7.2','8.7.3','8.7.4'].includes(previousVersion));
 const data={schemaVersion:15,appVersion:'7.7.8',companies:[{id:'ex',name:'覆蓋測試',isCurrent:true,baseSalary:43210,employmentStartDate:'2025-02-01'}],records:[{id:'record',year:2026,month:12,baseSalary:43210,companyId:'ex',payDate:'2026-12-01',note:'測試 7.7.8'}],overtimeLogs:[],leaveRecords:[],compTimeCredits:[],compTimeSettlements:[],yearEndEstimates:[],salaryAdjustments:[],investmentRecords:[],stockPortfolio:{assets:[],transactions:[]},uiPreferences:{selectedYear:2026}};
 (async()=>{
  const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chrome',headless:true,args:['--disable-background-networking','--disable-extensions','--disable-sync','--no-first-run','--disable-component-update']});

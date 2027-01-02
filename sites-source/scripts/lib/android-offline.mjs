@@ -6,7 +6,7 @@ import {optimizePortfolioShell, optimizePortfolioUI} from './android-portfolio-p
 import {optimizeRenderShell, optimizeRenderUI} from './android-render-perf.mjs';
 
 const sha = (bytes, format = 'hex') => createHash('sha256').update(bytes).digest(format);
-const approvedSource = 'cca8a6fdf6a1cc253f6680ddd6f95e068034c9c33756521e61915ab51d7a33c3';
+const approvedSource = 'b3dcfeffd9ac714d653c654005c95627ebdee0ba21a886677dee5f02b8f866d1';
 
 // Fail the build if the input changes so a future release cannot silently lose
 // its Android adapters. The original file is also available for offline export.
@@ -152,7 +152,7 @@ export function buildOffline(root, dir, version) {
   ].join('\n'));
   shell = once(shell,'三個介面共用這台裝置瀏覽器裡的帳本。','三個介面共用這台裝置上 App 裡的帳本。');
   shell = once(shell,'換裝置、換瀏覽器或清除瀏覽資料前','換裝置、移除 App 或清除資料前');
-  shell = once(shell,'薪伴 v8.7.4 · 可更新 v8.7.1～v8.7.3，保留舊版下載','APK v8.7.4 · 可直接更新薪伴 v8.7.1～v8.7.3');
+  shell = once(shell,'薪伴 v8.7.4 封裝 2 · 可更新 v8.7.1 起的同套件，保留舊版下載','APK v8.7.4 封裝 2 · 可直接更新薪伴 v8.7.1 起的同套件');
   shell = once(shell,'三種介面共用同一份資料，之後可以在每個介面的設定裡隨時切換。預設儲存在本機，可自行配對並手動同步加密帳本。',
     '三種介面共用同一份本機帳本，可隨時切換。');
   // Start in the classic layout so both plain and encrypted backups go through
@@ -179,10 +179,10 @@ export function buildOffline(root, dir, version) {
   shell = once(shell,'7.0、6.0、5.0 三個介面整合在同一個檔案，預設在本機儲存，跨裝置同步需自行啟用。',
     'Android 版，三個介面共用本機帳本。跨裝置同步需自行啟用。');
   shell = once(shell,"{ label: '檔案名稱', value: esc(fileName) }",
-    "{ label: 'Android 安裝檔', value: 'SalaryMate_v' + VERSION + '_Android.apk' }");
+    "{ label: 'Android 安裝檔', value: 'SalaryMate_v' + VERSION + '_Android_build2.apk' }");
   shell = once(shell, 'class="sx-brand">SalaryMate 個人薪資帳本', 'class="sx-brand">薪伴 SalaryMate');
   shell = once(shell, 'SalaryMate v8.7.4 · 選擇介面', '薪伴 SalaryMate v8.7.4 · 選擇介面');
-  const performanceNote = '薪伴 SalaryMate · Android v8.7.4 可直接更新薪伴 v8.7.1～v8.7.3。更早的舊套件可並存，請先備份再匯入。';
+  const performanceNote = '薪伴 SalaryMate · Android v8.7.4 封裝 2 可直接更新薪伴 v8.7.1 至 v8.7.4 封裝 1。更早的舊套件可並存，請先備份再匯入。';
   shell = once(shell, '  var UI_INFO = {', [
     '  RELEASES[0][4].push(' + JSON.stringify(performanceNote) + ');',
     '  var UI_INFO = {'
@@ -231,9 +231,9 @@ export function buildOffline(root, dir, version) {
       ui = once(ui,'const ok = commitStateMutation(() => {\n        SMYearEnd871.remember(',
         'const ok = window.SalaryMateMobile.saveEstimate(draft,true,()=>commitStateMutation(() => {\n        SMYearEnd871.remember(');
       ui = once(ui,"}, '年終規則儲存失敗。原本資料保持不變。');", "}, '年終規則儲存失敗。原本資料保持不變。'));");
-      const items = '"TPEx history and faster quote refreshes"],"items":[';
+      const items = '"TPEx history and faster quote refreshes · Build 2"],"items":[';
       ui = once(ui,items,items + JSON.stringify([performanceNote,
-        'Android v8.7.4 updates SalaryMate v8.7.1 through v8.7.3 in place. Keep earlier packages until you have backed up and migrated your ledger.']) + ',');
+        'Android v8.7.4 build 2 updates SalaryMate v8.7.1 through v8.7.4 build 1 in place. Keep earlier packages until you have backed up and migrated your ledger.']) + ',');
       const legal = ui.match(/<script data-module="legal-data.js">([\s\S]*?)<\/script>/);
       if (!legal?.[1].includes('window.SalaryMateLegal')) throw Error('Missing bundled legal information');
       new Script(legal[1]);

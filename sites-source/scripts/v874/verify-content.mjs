@@ -13,10 +13,10 @@ const {manifest,entries,base}=JSON.parse(raw.toString('utf8'));
 const stats={host:process.platform,arch:process.arch,zlib:process.versions.zlib,
  gzip:sha(bytes),gzipBytes:bytes.length,raw:sha(raw),rawBytes:raw.length,files:entries.length,contentHash:manifest.contentHash};
 console.log(JSON.stringify(stats));
-assert.equal(stats.raw,'fdfacde837d4ff670109113707b3f1328a7999094adf58548438115d99b972ea');
-assert.equal(manifest.contentHash,'a80c86a4d128c65b2702a30272ce9730ece2a52dbb220e949d49e581c16a3851');
+assert.equal(stats.raw,'0f5111e62102d879342815845172b20fcc9c90fa5af1f7e4514aa6d3f5dd0766');
+assert.equal(manifest.contentHash,'0c4be45d2aac336ad6d4914e0e8dba501005776b2a1912df90f7739afdd550dc');
 assert.equal(base,null);
-assert.equal(manifest.tag,'v8.7.4-desktop.1');
+assert.equal(manifest.tag,'v8.7.4-desktop.2');
 assert.equal(metadata.contentHash,manifest.contentHash);
 assert.equal(metadata.runtimeId,manifest.runtimeId);
 assert.deepEqual(metadata.packages,[{name:'SalaryMate_v8.7.4_content.smupdate',size:bytes.length,sha256:stats.gzip,kind:'full'}]);
@@ -30,4 +30,4 @@ for(const file of manifest.files){
   const disk=await readFile(new URL('../'+file.path,path));
   assert.ok(data.equals(disk),file.path);
 }
-assert.equal(stats.gzip,'2aa7d740dabaac51f162651a9f4764124bd11e28c9e310e4b6909a880d4b9378');
+assert.equal(stats.gzip,'67415cba99c06a66740b41e45cca6c16191827463bd32a0815adaa3b9eda1a52');

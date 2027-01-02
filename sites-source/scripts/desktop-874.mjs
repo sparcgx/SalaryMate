@@ -20,8 +20,8 @@ for(const name of ['native-desktop/package.json','native-desktop/package-lock.js
   pkg.version=version;
   if(pkg.packages)pkg.packages[''].version=version;
   if(pkg.build){
-    pkg.desktopRelease=1;
-    pkg.build.buildVersion='8740001';
+    pkg.desktopRelease=2;
+    pkg.build.buildVersion='8740002';
     pkg.build.dmg.title='SalaryMate v'+version;
     pkg.description='SalaryMate v'+version+' 個人薪資與投資管理';
   }

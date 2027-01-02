@@ -84,7 +84,7 @@ with ZipFile(apk) as archive:
             'android.permission.USE_FINGERPRINT', 'com.sparcgx.salarymate.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'}
         assert manifest['source'] == f"releases/web/v{manifest['version']}/SalaryMate.html"
         assert archive.read('assets/public/offline-source.bin') == (root / manifest['source']).read_bytes()
-        assert hashlib.sha256(archive.read('assets/public/offline-source.bin')).hexdigest() == 'cca8a6fdf6a1cc253f6680ddd6f95e068034c9c33756521e61915ab51d7a33c3'
+        assert hashlib.sha256(archive.read('assets/public/offline-source.bin')).hexdigest() == 'b3dcfeffd9ac714d653c654005c95627ebdee0ba21a886677dee5f02b8f866d1'
         assert archive.read('assets/public/android-mobile.js') == (root / 'scripts/lib/android-mobile.js').read_bytes()
         assert archive.read('assets/public/android-legacy-backup.js') == (root / 'scripts/lib/android-legacy-backup.js').read_bytes()
         assert index.index('android-runtime.js') < index.index('android-legacy-backup.js') < index.index('android-mobile.js') < index.index('id="smx-shell"')

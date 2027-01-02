@@ -3,13 +3,14 @@ import {Script} from 'node:vm';
 import {hash} from '../standalone-874.mjs';
 import {release} from './release.mjs';
 import {quotes874,classicMarket874} from './adapt.mjs';
+import {additionalEstimates874} from './legacy-year.mjs';
 export function once(source,from,to){
   const parts=source.split(from);
   assert.equal(parts.length,2,'Unexpected v8.7.3 anchor '+from.slice(0,85));
   return parts.join(to);
 }
 function version(s){
-  return s.replaceAll('v8.7.3','v8.7.4').replaceAll("version: '8.7.3'","version: '8.7.4'").replaceAll("= '8.7.3';","= '8.7.4';")
+  return s.replaceAll('v8.7.3','v8.7.4').replaceAll('v8.7.4-desktop.1','v8.7.4-desktop.2').replaceAll("version: '8.7.3'","version: '8.7.4'").replaceAll("= '8.7.3';","= '8.7.4';")
     .replaceAll("SalaryMateReleaseHistory.render('8.7.3')","SalaryMateReleaseHistory.render('8.7.4')")
     .replaceAll('SalaryMateReleaseHistory.render("8.7.3")','SalaryMateReleaseHistory.render("8.7.4")');
 }
@@ -25,7 +26,7 @@ function classic(src,desktop){
   const marker='{"version":"8.7.3","date":"2027-01-02"';
   const prev=src.split('\n').find(line=>line.trimStart().startsWith(marker)).trim();
   assert.ok(prev.endsWith('},'));
-  const row=desktop?{...release,package:1,tag:'v8.7.4-desktop.1'}:release;
+  const row=desktop?{...release,package:2,tag:'v8.7.4-desktop.2'}:release;
   const s=version(once(src,prev,'/*SM874_HISTORY*/'));
   const output=once(s,'/*SM874_HISTORY*/',JSON.stringify(row)+',\n  '+prev);
   // Desktop classic also has the integration embedded into startup.js.
@@ -35,9 +36,12 @@ function classic(src,desktop){
 export function patchDesktop874(src){return classic(src,true)}
 function patchShell(shell){
   let s=quotes874(history(shell));
+  s=once(s,'function unionById(base, add) {',additionalEstimates874.toString()+'\n  function unionById(base, add) {');
+  s=once(s,'out[k] = mergeList(b, a);',"out[k] = mergeList(b, k==='yearEndEstimates' && current==='v5' ? additionalEstimates874(b,a) : a);");
   const old="${link(release+'tag/v8.7.2-desktop.1','v8.7.2 桌面與 HTML')}${link(release+'tag/v8.7.2-android.1','v8.7.2 Android')}";
   s=once(s,old,old.replaceAll('8.7.2','8.7.3')+old);
   s=s.replaceAll('v8.7.1／v8.7.2','v8.7.1～v8.7.3');
+  s=once(s,'薪伴 v8.7.4 · 可更新 v8.7.1～v8.7.3，保留舊版下載','薪伴 v8.7.4 封裝 2 · 可更新 v8.7.1 起的同套件，保留舊版下載');
   s=once(s,".test(h.sourceUrl||'')?h.sourceUrl:'';",".test(h.sourceUrl||'')||h.sourceUrl==='https://data.gov.tw/dataset/11371'?h.sourceUrl:'';");
   s=once(s,'先查詢公開行情服務，無法連線時嘗試 FinMind 每日收盤。臨時休市以已確認的交易日曆為準。',
     '上櫃行情優先採用櫃買日報，保留官方月報與 FinMind 備援。歷史收盤以同一來源的完整序列為準。臨時休市以已確認的交易日曆為準。</p><p>金融監督管理委員會證券期貨局／證券櫃檯買賣中心「<a href="https://data.gov.tw/dataset/11371" target="_blank" rel="noopener noreferrer">上櫃股票收盤行情</a>」（2026 年起，日期見圖表）。此開放資料依<a href="https://data.gov.tw/license" target="_blank" rel="noopener noreferrer">政府資料開放授權條款</a>（Open Government Data License）進行公眾釋出，使用者於遵守本條款各項規定之前提下，得利用之。');
